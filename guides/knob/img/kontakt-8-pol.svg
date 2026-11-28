@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="560" viewBox="0 0 1140 560">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="34" font-family="Helvetica, Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold" fill="#1b1b1b">Rattens 8-poliga kontakt (stiftlist som sticks i kortets hylslist)</text>
+<text x="20" y="58" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#444">Bryt av 8 stift från en 2,54 mm stiftlist. Löd trådarna på de korta ändarna och trä krympslang över varje.</text>
+<rect x="70" y="168" width="955" height="44" rx="4" fill="#111" stroke="#000" stroke-width="2"/>
+<rect x="101" y="181" width="18" height="18" rx="2" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="110" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b1b1b">1</text>
+<text x="110" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111">VBUS</text>
+<polyline points="110,199 110.0,250 110.0,310" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="110,199 110.0,250 110.0,310" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110.0" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">från dioden</text>
+<rect x="226" y="181" width="18" height="18" rx="2" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="235" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b1b1b">2</text>
+<text x="235" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111">GND</text>
+<polyline points="235,199 175.0,250 175.0,340" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="235,199 175.0,250 175.0,340" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="175.0" y="362" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">Qwiic svart</text>
+<polyline points="235,199 235.0,250 235.0,395" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="235,199 235.0,250 235.0,395" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="235.0" y="417" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">brytarnas COM</text>
+<polyline points="235,199 295.0,250 295.0,450" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="235,199 295.0,250 295.0,450" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="295.0" y="472" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">pogo −</text>
+<rect x="351" y="181" width="18" height="18" rx="2" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="360" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b1b1b">3</text>
+<text x="360" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111">3V3</text>
+<polyline points="360,199 360.0,250 360.0,310" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="360,199 360.0,250 360.0,310" fill="none" stroke="#f08c00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="360.0" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">Qwiic röd</text>
+<rect x="476" y="181" width="18" height="18" rx="2" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="485" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b1b1b">4</text>
+<text x="485" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111">GPIO44</text>
+<polyline points="485,199 485.0,250 485.0,310" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="485,199 485.0,250 485.0,310" fill="none" stroke="#8d99ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="485.0" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">brytarnas NO</text>
+<rect x="601" y="181" width="18" height="18" rx="2" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="610" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b1b1b">5</text>
+<text x="610" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#999">GPIO43</text>
+<text x="610.0" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#999">tomt</text>
+<rect x="726" y="181" width="18" height="18" rx="2" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="735" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b1b1b">6</text>
+<text x="735" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111">GPIO17</text>
+<polyline points="735,199 735.0,250 735.0,310" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="735,199 735.0,250 735.0,310" fill="none" stroke="#1f6fd1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="735.0" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">Qwiic blå (SDA)</text>
+<rect x="851" y="181" width="18" height="18" rx="2" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="860" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b1b1b">7</text>
+<text x="860" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111">GPIO18</text>
+<polyline points="860,199 860.0,250 860.0,310" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="860,199 860.0,250 860.0,310" fill="none" stroke="#e9c400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="860.0" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">Qwiic gul (SCL)</text>
+<rect x="976" y="181" width="18" height="18" rx="2" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="985" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b1b1b">8</text>
+<text x="985" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111">GPIO16</text>
+<polyline points="985,199 985.0,250 985.0,310" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="985,199 985.0,250 985.0,310" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="985,199 985.0,250 985.0,310" fill="none" stroke="#555" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="985.0" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">TMAG INT</text>
+<text x="20" y="500" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#444">Stift 2 (GND) får tre trådar: tvinna ihop dem, löd fast på stiftet, krympslang över. Stift 5 lämnas tomt.</text>
+<text x="20" y="524" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#b00">Innan kontakten sticks in: mät med USB-C i att stift 1 och 2 på kortet ger cirka 5 V. Då vet du åt vilket håll listen sitter.</text>
+</svg>

@@ -1,0 +1,295 @@
+# Bygg ratten och dockan
+
+Ratten är en trådlös vridratt med en rund pekskärm i mitten och en stor
+utskriven ring runt den. Den har eget batteri och laddas i **dockan**, en liten
+kloss med en 45°-ficka. Dockan är också **hubben**: XIAO-kortet från Prospectorn
+sitter i den, med sin USB-C mot datorn. Tangentbordet, ratten och ljuslisten
+pratar alla med dockan, och datorn ser bara ett vanligt USB-tangentbord.
+
+**Läget (2026-11-28):** elektroniken är bestämd och ritad här. **Rattens och
+dockans skal är inte färdigritade** (dockan ska göras om för XIAO:n), så kapitlen
+om att montera i skalet kommer senare. Det här kan du göra nu: köpa delar, testa
+korten på bordet och löda kontakterna.
+
+---
+
+## Innehåll
+
+1. [Så hänger det ihop](#1-så-hänger-det-ihop)
+2. [Delar](#2-delar)
+3. [Verktyg och säkerhet](#3-verktyg-och-säkerhet)
+4. [Kontrollera skärmkortet](#4-kontrollera-skärmkortet)
+5. [Bänktest: sensorn och en magnet](#5-bänktest-sensorn-och-en-magnet)
+6. [Haptiken: DRV2605L och LRA](#6-haptiken-drv2605l-och-lra)
+7. [Tryckbrytarna](#7-tryckbrytarna)
+8. [Laddningen: pogo och diod](#8-laddningen-pogo-och-diod)
+9. [Batteriet](#9-batteriet)
+10. [Den 8-poliga kontakten](#10-den-8-poliga-kontakten)
+11. [Dockan](#11-dockan)
+12. [Det som återstår](#12-det-som-återstår)
+
+---
+
+## 1. Så hänger det ihop
+
+![Rattens koppling](img/koppling-ratten.svg)
+
+- **Waveshare ESP32-S3-Touch-AMOLED-1.75** är rattens hjärna och skärm: ESP32-S3
+  med Bluetooth, 466 × 466 AMOLED med touch, batteriladdning (AXP2101) och en
+  rörelsesensor (QMI8658). På baksidan sitter en **8-polig hylslist**: allt
+  annat kopplas dit.
+- **TMAG5273** är en 3D-magnetsensor. Den läser vinkeln på de 24 små magneterna i
+  ringens undersida: så vet ratten hur mycket du vrider. Inga delar nöts.
+- **DRV2605L + LRA** ger klickkänslan: en liten linjär vibrator som "knäpper"
+  för varje steg.
+- **Tre mikrobrytare** under ringen: tryck ner hela ratten för att klicka.
+- **Magnetiska pogo-kontakter** i botten laddar ratten när den står i dockan.
+  En **diod** ser till att USB-kabelns 5 V aldrig hamnar på de öppna
+  kontakterna.
+- **LiPo 3000 mAh** i den fyrkantiga basen.
+
+Sensorn och haptikkortet delar en egen I2C-buss på stift 6/7 (GPIO17/18), skild
+från kortets egen buss. Det behövs: pekskärmens chip och DRV2605L har samma fasta
+adress (0x5A).
+
+**Hylslistens stift** (kontrollerade mot Waveshares egen dokumentation):
+
+| Stift | Namn | Används till |
+|---|---|---|
+| 1 | VBUS | Laddning in från dockan (via dioden) |
+| 2 | GND | Jord: Qwiic, brytarna, pogo − |
+| 3 | 3V3 | Matar sensorn och haptikkortet |
+| 4 | GPIO44 | Tryckbrytarna |
+| 5 | GPIO43 | Används inte |
+| 6 | GPIO17 | SDA (Qwiic blå) |
+| 7 | GPIO18 | SCL (Qwiic gul) |
+| 8 | GPIO16 | Sensorns INT (väcker kortet) |
+
+---
+
+## 2. Delar
+
+**Ratten**
+
+| Del | Antal | Var | Art.nr / sök | ca kr | Läge |
+|---|---|---|---|---|---|
+| Waveshare ESP32-S3-Touch-AMOLED-1.75, **utan GPS och utan skal** | 1 | Amazon.se (478 kr) eller Electrokit | `B0F7XTJ1ZL` / 41036508 (499 kr, i lager 11-28) | 478–499 | |
+| TMAG5273 **A2**, Adafruit, Qwiic | 1 | Electrokit | 41036412 | 92 | |
+| Qwiic → 4 st Dupont **hane**, 150 mm | 1 | Electrokit | 41015942 | 15–25 | Till bänktestet, klipps senare |
+| Qwiic-kabel 100 mm | 1 | Electrokit | 41032085 | 18 | Sensor → haptikkortet |
+| DRV2605L, Adafruit 2305 (Qwiic) | 1 | DigiKey | 1528-1346-ND | — | **Beställd 2026-11-21** |
+| LRA Vybronics VG1040003D | 1 | DigiKey | 1670-VG1040003D-ND | — | **Beställd 2026-11-21** |
+| Magneter Ø5 × 2 mm N52, axiellt magnetiserade | 30 | supermagnete.se eller AliExpress | `S-05-02-N52N` | 40–120 | Köp alla på en gång |
+| Kullager 6810-ZZ | 1 | Amazon.se | | 85–169 | ZZ, inte 2RS |
+| LiPo ~3000 mAh, högst 8,5 × 60 × 86 mm, **MX1.25-kontakt**, med skyddskrets | 1 | AliExpress | `805080 lipo 3000mAh` | 100–150 | Electrokits 3000 mAh har JST-PH och passar inte direkt |
+| Magnet-pogo 2-pol **hona** | 1 | Electrokit | 41035992 | 17 | I rattens botten |
+| Diod 1N5819 (Schottky 1 A) | 1 (köp 3) | Electrokit | 41013389 | 0,75 | |
+| Stiftlist 2,54 mm 1 × 40 | 1 | Electrokit | 41016411 | 7 | Blir den 8-poliga kontakten |
+| Stålkulor 3 mm | 220 | | | | **Beställda** |
+| Mikrobrytare Omron D2FC-F-7N | 3 | | | 0 | **Har du** |
+| Silikonfötter Ø12 mm | 4 | Clas Ohlson/Biltema | | 20 | |
+
+**Dockan**
+
+| Del | Antal | Var | Art.nr | ca kr | Läge |
+|---|---|---|---|---|---|
+| XIAO nRF52840 | 1 | från Prospectorn | — | 0 | **Har du** |
+| Magnet-pogo 2-pol **hane** (fjädrande) | 1 | Electrokit | 41035991 | 25 | |
+| Polyswitch 0,75 A | 1 | Electrokit | 41012197 | 6 | Skyddar datorns USB-port |
+| Dina egna starka magneter | 2 + 2 | | | 0 | **Har du**, mät dem |
+| Silikonfötter Ø10 mm | 4 | | | 20 | |
+
+Plus tunn tråd (28–30 AWG) i flera färger och krympslang, som du har.
+
+---
+
+## 3. Verktyg och säkerhet
+
+Samma verktyg som för ljuslisten ([lista](../lightbar/README.md#3-verktyg)):
+lödpenna, tenn, avbitare, multimeter med summer, krympslang, varmlim, CA-lim.
+
+**LiPo-batteriet** är den enda farliga delen:
+
+- **Kortslut aldrig** batteriets trådar. Klipp aldrig båda trådarna samtidigt
+  med samma avbitare: klipp en i taget.
+- Stick aldrig hål på det, böj det inte och klämm det inte i skalet.
+- Ladda det **bara genom kortet** (AXP2101 sköter laddningen).
+- Ett batteri som sväller ska tas ur och lämnas på återvinningen.
+- Köp ett med **skyddskrets** (PCM): ett litet kort under tejpen vid trådarna.
+
+---
+
+## 4. Kontrollera skärmkortet
+
+Innan något kopplas in:
+
+1. [ ] Sätt USB-C i kortet (från datorn eller en laddare). Skärmen ska visa
+   Waveshares demo.
+2. [ ] Mät med multimetern i hylslisten (stick in mätspetsarna eller två
+   Dupont-trådar):
+   - **stift 1 till 2: cirka 5 V** (VBUS)
+   - **stift 3 till 2: cirka 3,3 V**
+3. [ ] Notera **vilken ände som är stift 1**. Rita en prick med tusch på kortet
+   vid stift 1. Resten av guiden utgår från den.
+4. [ ] Dra ur USB-C.
+
+---
+
+## 5. Bänktest: sensorn och en magnet
+
+Ingen lödning. Syftet är att se att sensorn svarar och att en magnet ger en
+vinkel.
+
+1. [ ] Koppla Qwiic → Dupont hane-kabeln: Qwiic-änden i en av TMAG-kortets
+   kontakter, Dupont-stiften i hylslisten:
+   - **svart → stift 2** (GND)
+   - **röd → stift 3** (3,3 V, **inte** stift 1, som är 5 V)
+   - **blå → stift 6** (SDA, GPIO17)
+   - **gul → stift 7** (SCL, GPIO18)
+2. [ ] En lös Dupont-tråd från TMAG-kortets **INT** till **stift 8** (GPIO16).
+   På Adafruit-kortet är INT en platta längs kanten: en kort tråd lödd där
+   räcker.
+3. [ ] Testprogrammet (läser vinkeln och visar den på skärmen) **är inte skrivet
+   än**: det blir första biten firmware när delarna har kommit. Säg till.
+4. [ ] När det finns: håll en magnet 1–2 mm över sensorn och vrid den. Vinkeln
+   ska gå runt ett varv per magnetpar.
+
+---
+
+## 6. Haptiken: DRV2605L och LRA
+
+LRA:n har två små **kontaktytor**, inga trådar. De är känsliga för värme.
+
+1. [ ] Klipp två tunna trådar (28–30 AWG), 6–8 cm. Förtenna ändarna.
+2. [ ] Förtenna LRA:ns två ytor snabbt (1 sekund, lite tenn).
+3. [ ] Lägg tråden mot ytan och värm 1 sekund. Låt svalna innan nästa.
+4. [ ] Den andra änden till DRV2605L-kortets **motorplattor** (märkta `-` och
+   `+`). Polariteten spelar ingen roll för en LRA.
+5. [ ] Qwiic-kabeln (100 mm) från TMAG-kortets andra kontakt till DRV2605L-kortet.
+   Nu sitter de i kedja: hylslisten → sensorn → haptikkortet.
+6. [ ] Svarar inte DRV2605L senare i testet: löd en tråd från kortets `EN` till
+   3,3 V.
+
+---
+
+## 7. Tryckbrytarna
+
+Tre Omron D2FC under pressplattan, **parallellt**: ett tryck var som helst på
+ratten sluter minst en av dem. Använd bara **COM** och **NO** på varje brytare
+(NC lämnas).
+
+1. [ ] Löd en svart tråd från COM till COM till COM (alla tre ihop).
+2. [ ] Löd en grå tråd från NO till NO till NO.
+3. [ ] Svart → **stift 2** (GND), grå → **stift 4** (GPIO44). Firmware slår på
+   den interna pull-up-resistorn, så inga fler delar behövs.
+
+Varför GPIO44 och inte 43? GPIO43 skickar startmeddelanden när kortet bootar.
+En nedtryckt brytare på det stiftet skulle kortsluta en utgång.
+
+---
+
+## 8. Laddningen: pogo och diod
+
+![Dockan](img/dockan.svg)
+
+**I ratten** sitter pogo-**honan** (de platta ytorna), jäms med botten. **I
+dockan** sitter **hanen** (fjädrande stift).
+
+1. [ ] **Dioden** 1N5819 har en **ljus rand** i ena änden (katoden). Randen ska
+   peka **mot kortet**.
+2. [ ] Pogo-honans **+** → diodens ände *utan* rand. Diodens **randände →
+   stift 1** (VBUS).
+3. [ ] Pogo-honans **−** → **stift 2** (GND).
+4. [ ] Krympslang över dioden och skarvarna.
+
+Så fungerar det: dockan ger 5 V, dioden släpper igenom (cirka 4,7 V kommer
+fram), och kortets AXP2101 laddar batteriet. Sitter USB-kabeln i ratten
+samtidigt spärrar dioden åt andra hållet, så kabelns 5 V hamnar aldrig på de
+öppna kontakterna i botten.
+
+**Polariteten:** magneterna i pogo-paret drar bara åt ett håll. Testa paret
+innan du limmar: anslut, mät att + i dockan når + i ratten.
+
+---
+
+## 9. Batteriet
+
+1. [ ] **Kontrollera polariteten** innan du kopplar in: säljare koppar
+   MX1.25-kontakten åt båda hållen. Mät batteriets kontakt (röd mätsond på den
+   tråd som ska vara +) och jämför med **märkningen vid kortets
+   batterikontakt** (`+` / `−` eller `BAT+`).
+2. [ ] Är den omvänd: flytta stiften i kontakten (lyft den lilla plastfliken med
+   en nål och dra ut stiftet), **ett i taget**, eller köp ett annat batteri.
+   Löd aldrig om ett batteri som inte har skyddskrets.
+3. [ ] Koppla in. Kortet ska starta på batteri utan USB.
+
+---
+
+## 10. Den 8-poliga kontakten
+
+När bänktesterna fungerar byts lösa Dupont-trådar mot en egen kontakt: 8 stift
+från en stiftlist, med alla trådar lödda på. Den sticks i kortets hylslist och
+går att dra ut om kortet behöver bytas.
+
+![Den 8-poliga kontakten](img/kontakt-8-pol.svg)
+
+1. [ ] Bryt av **8 stift** från stiftlisten (bryt vid stift 9 med en tång).
+2. [ ] Klipp Dupont-ändarna av Qwiic-kabeln och avisolera 3 mm.
+3. [ ] Löd varje tråd på den **korta** änden av stiften (den långa änden sticks
+   i hylslisten), krympslang över varje lödning:
+
+   | Stift | Trådar |
+   |---|---|
+   | 1 VBUS | från dioden (randänden) |
+   | 2 GND | Qwiic svart + brytarnas COM + pogo − (tvinna ihop alla tre) |
+   | 3 3V3 | Qwiic röd |
+   | 4 GPIO44 | brytarnas NO |
+   | 5 GPIO43 | tomt |
+   | 6 GPIO17 | Qwiic blå |
+   | 7 GPIO18 | Qwiic gul |
+   | 8 GPIO16 | TMAG INT |
+
+4. [ ] **Innan du sticker in den:** mät med USB-C i kortet att stift 1 och 2 på
+   kortet ger 5 V. Vänd kontakten så att dess stift 1 hamnar där.
+5. [ ] Hylslisten sticker cirka 8 mm upp från kortet. Modellen räknar med 6 mm:
+   det kollas när skalet ritas.
+
+---
+
+## 11. Dockan
+
+Dockan blir hubben: XIAO:n från Prospectorn kör tangentbordets dongel-firmware
+(ZMK), med USB-C mot datorn. Ratten och ljuslisten kopplar upp sig mot den som
+"extra halvor" av tangentbordet.
+
+1. [ ] **Ta loss XIAO:n** från Prospector-skärmen (avlöd trådarna, eller dra ur
+   den om den sitter i en sockel). Skärmen behövs inte längre.
+2. [ ] Sätt USB-C i XIAO:n och **mät 5V till GND: cirka 5 V**. Dra ur.
+3. [ ] Löd en röd tråd från **5V** till ena benet på **polyswitchen 0,75 A**,
+   och en röd från andra benet till pogo-hanens **+**.
+4. [ ] Svart tråd från **GND** till pogo-hanens **−**.
+5. [ ] Krympslang över säkringen och skarvarna.
+6. [ ] Mät med USB-C i: pogo + till − ska ge 5 V. Kortslut **inte** för att
+   testa säkringen.
+
+Varför säkringen? Pogo-stiften är magnetiska och sitter öppet. Fastnar ett gem
+eller en skruv på dem kortsluts datorns USB-port. Säkringen löser ut och
+återställer sig själv när det är borta.
+
+**Firmware:** XIAO:n behöver ett nytt bygge av dongeln utan Prospector-skärmen,
+och med plats för tre halvor (tangentbordet, ratten, ljuslisten). Det görs i
+firmware-steget.
+
+---
+
+## 12. Det som återstår
+
+- [ ] **Dockan ritas om**: ficka för XIAO:n med USB-C:n i baksidan, pogo-hanen,
+      dina magneter (mät dem: diameter × tjocklek).
+- [ ] **Rattens skal** till utskrift (i dag bara en modell för bilderna).
+- [ ] Montering i skalet: ringen, lagret, magneterna, stålkulorna,
+      pressplattan, batteriet. Kommer som egna kapitel här.
+- [ ] Firmware: testprogram för sensorn (steg 5), sedan rattens riktiga program
+      och dongeln utan skärm.
+
+*Kopplingsbilderna ritas av `guides/diagrams.py`; ändra där och kör om.*

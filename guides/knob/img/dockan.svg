@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="34" font-family="Helvetica, Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold" fill="#1b1b1b">Dockan: XIAO nRF52840 = hubben</text>
+<text x="20" y="58" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#444">XIAO:n sitter med sin USB-C i dockans baksida. Kabeln går till datorn och bär både tangentbordet och laddningen.</text>
+<rect x="380" y="120" width="200" height="260" rx="14" fill="#3d5a99" stroke="#1d2f5a" stroke-width="3"/>
+<rect x="440" y="100" width="80" height="40" rx="8" fill="#b8bec7" stroke="#6b7280" stroke-width="2"/>
+<text x="480" y="126" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1b1b1b">USB-C</text>
+<text x="480" y="260" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#fff">XIAO</text>
+<text x="480" y="282" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#fff">nRF52840</text>
+<rect x="372" y="152" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="396" y="165" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#ccc">D0</text>
+<rect x="572" y="152" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="564" y="165" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">5V</text>
+<rect x="372" y="184" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="396" y="197" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#ccc">D1</text>
+<rect x="572" y="184" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="564" y="197" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">GND</text>
+<rect x="372" y="216" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="396" y="229" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#ccc">D2</text>
+<rect x="572" y="216" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="564" y="229" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#ccc">3V3</text>
+<rect x="372" y="248" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="396" y="261" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#ccc">D3</text>
+<rect x="572" y="248" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="564" y="261" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#ccc">D10</text>
+<rect x="372" y="280" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="396" y="293" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#ccc">D4</text>
+<rect x="572" y="280" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="564" y="293" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#ccc">D9</text>
+<rect x="372" y="312" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="396" y="325" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#ccc">D5</text>
+<rect x="572" y="312" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="564" y="325" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#ccc">D8</text>
+<rect x="372" y="344" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="396" y="357" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#ccc">D6</text>
+<rect x="572" y="344" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="564" y="357" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#ccc">D7</text>
+<rect x="680" y="142" width="60" height="36" rx="10" fill="#f5d000" stroke="#8a7a00" stroke-width="2"/>
+<text x="710" y="165" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1b1b1b">PTC</text>
+<text x="710" y="130" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#444">0,75 A (41012197)</text>
+<polyline points="588,160 680,160" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="588,160 680,160" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="800" y="200" width="170" height="120" rx="10" fill="#f3f3f3" stroke="#555" stroke-width="2.5"/>
+<text x="885.0" y="224" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b1b1b">Magnet-pogo</text>
+<text x="885.0" y="243" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#444">hane (fjädrande)</text>
+<text x="830" y="300" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#d62828">+</text>
+<text x="940" y="300" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#1b1b1b">−</text>
+<polyline points="740,160 780,160 780,280 815,280" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="740,160 780,160 780,280 815,280" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="588,192 760,192 760,330 955,330 955,300" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="588,192 760,192 760,330 955,330 955,300" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="420" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#444">Mät först: 5 V mellan 5V och GND med USB-C i. PTC-säkringen skyddar datorns port om något</text>
+<text x="20" y="440" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#444">av metall fastnar på de magnetiska kontakterna och kortsluter dem.</text>
+<text x="20" y="462" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#444">Polerna: magneterna i pogo-paret passar bara åt ett håll, så + kan inte hamna mot −.</text>
+</svg>

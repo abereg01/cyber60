@@ -16,8 +16,9 @@ parked for later.
 | **Keyboard** (`config/`, `boards/4pplet/`) | ZMK config for the Cyber60 rev E (nRF52840). The base layer copies the Rama M60-A, so muscle memory carries over | in use, as the dongle's peripheral |
 | **Prospector dongle** (`boards/shields/prospector_*`) | XIAO BLE + 1.69" screen: holds the keymap, draws the Shoko screen, runs ZMK Studio | in use |
 | **Desk screen** (`pi/`) | Raspberry Pi 4 + official 7" Touch Display: the Shoko screen, a 3D corgi, Spotify, Shelly lights, a password vault, updates over USB | runs on the Pi; parked 2026-11-05, keyboard link half built |
-| **Cases** (`case/`) | `case/3d/`: a giant Shoko keycap for the Prospector. `case/monitor/`: the Prospector taped under the monitor, only the screen showing. `case/deck/`: a picture-frame case for the desk screen. `case/stand/`: a stand to put the keyboard and trackpad away on their edges. `case/trackpad/`: a Magic Trackpad tray with a wrist rest | designed; test prints next |
-| **Desk knob** ([KNOB.md](KNOB.md), `case/knob/`) | Battery Bluetooth knob: a big printed ring with a finger dimple turning round a round touch screen, a square battery base, and a small 45° slot dock | concept renders + shopping list; nothing bought |
+| **3D prints** (`3dprints/`) | `3dprints/knob/`, `3dprints/lightbar/` (700 mm light bar with a presence radar in its end pod), `3dprints/trackpad/` (Magic Trackpad tray with a wrist rest), `3dprints/3d/` (the Shoko keycap case; its `tools/` are shared by every model). No longer needed, kept in `3dprints/old/`: `monitor/` (Prospector under the monitor), `deck/` (desk screen case), `stand/` | designed; test prints next |
+| **Build guides** ([`guides/`](guides/README.md), Swedish) | Step by step with wiring pictures: the light bar (with the radar), the knob and its dock | light bar complete; knob: electronics, assembly after the dock rework |
+| **Desk knob** ([KNOB.md](KNOB.md), `3dprints/knob/`) | Battery Bluetooth knob: a big printed ring with a finger dimple turning round a round touch screen, a square battery base, and a small 45° slot dock | concept renders + shopping list; nothing bought |
 
 ## How it fits together
 
@@ -159,11 +160,12 @@ tools/                  build.sh, draw.sh, make-passwords.py, shoko/ (screen ass
 draw/                   the keymap drawing's sources (keymap-drawer); screen previews are generated, not in git
 img/                    the pictures in this README
 pi/                     the desk screen: app/ (LVGL), image/ (SD card), tools/
-case/3d/                the Prospector's keycap case (parametric, manifold3d)
-case/monitor/           the Prospector's under-monitor case (same tools)
-case/deck/              the desk screen's case
-case/stand/             keyboard + trackpad storage stand
-case/trackpad/          Magic Trackpad tray with wrist rest
+3dprints/knob/          the desk knob + dock (concept model, renders)
+3dprints/lightbar/      the 700 mm light bar: generator, firmware (fw/), BLE spec; print files stay local (licence)
+3dprints/trackpad/      Magic Trackpad tray with wrist rest
+3dprints/3d/            the Prospector's keycap case; tools/ = the shared CAD + render tools
+3dprints/old/           no longer needed: monitor/ (Prospector under the monitor), deck/, stand/
+guides/                 build guides in Swedish; diagrams.py draws their wiring pictures
 docs/spotify/           the GitHub Pages hop for the desk screen's Spotify login
 ```
 
@@ -177,7 +179,7 @@ Items 1 to 4 wait until the desk screen comes back.
    vault goes live with it, and the old macros go.
 2. **A real Shelly bulb** for the Lights page (tested so far against a
    stand-in for the Shelly cloud).
-3. **The desk screen's case** (`case/deck/README.md` lists the measurements).
+3. **The desk screen's case** (`3dprints/old/deck/README.md` lists the measurements).
 4. A read-only system on the Pi, so pulling the plug can never damage it.
 5. Keymap odds and ends: the `&none` keys marked TODO in the keymap, and
    whether the M60-A's `~/.` macro comes along. (Del got its home on

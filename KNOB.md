@@ -11,6 +11,12 @@ in a charging stand.
 **Status (2026-11-06): concept only.** Renders to look at and tweak, plus
 the shopping list. Nothing has been bought, and there are no print files yet.
 
+> **2026-11-28:** the dock becomes the **hub**: the Prospector's XIAO nRF52840 moves into it
+> (USB-C to the computer, the keyboard's dongle), and the knob and the light bar join it as extra
+> ZMK halves. The dock gets redrawn for that next. Wiring, parts and bench tests for the knob and
+> the dock, in Swedish: [`guides/knob/`](guides/knob/README.md). This file gets restructured in
+> the repo overhaul.
+
 ![Hero](img/knob/hero.png)
 
 | In the 45° dock | Same view, knob taken out |
@@ -20,8 +26,8 @@ the shopping list. Nothing has been bought, and there are no print files yet.
 
 ![Exploded, labelled](img/knob/exploded-labelled.png)
 
-These are copies in `img/knob/`. `case/knob/build.sh` writes every render
-to `case/knob/renders/` (not in git), including `front`, `top`, `cutaway`,
+These are copies in `img/knob/`. `3dprints/knob/build.sh` writes every render
+to `3dprints/knob/renders/` (not in git), including `front`, `top`, `cutaway`,
 `dock-back` and `screen-ui` (the mock screen), and refreshes these copies.
 
 ## To do
@@ -150,7 +156,7 @@ approximate: it blends RGB into the white). Buy the **IP30** version for the tub
 bar works from its own USB-C socket as soon as the pod is wired, and the knob
 only adds the Bluetooth link.
 
-The bar's own files, fit check and printing notes are in `case/lightbar/README.md`.
+The bar's own files, fit check and printing notes are in `3dprints/lightbar/README.md`.
 
 ### Order list by store
 
@@ -247,14 +253,14 @@ Order total 415 kr + VAT/customs (placed 2026-11-21). The Adafruit board has Qwi
 
 ## Tweaking the renders
 
-Everything is in `case/knob/knob.py`, with the parameters at the top: ring
+Everything is in `3dprints/knob/knob.py`, with the parameters at the top: ring
 size and height, dimple size and position, base width and height, the
 dock's angle, width and slot depth, colours. Then run:
 
 ```sh
-case/knob/build.sh        # model + mock screen + renders, ~1 min (Docker on OMV)
+3dprints/knob/build.sh        # model + mock screen + renders, ~1 min (Docker on OMV)
 ```
 
-`case/knob/report.json` must show 0 for every check (no parts overlapping).
-The mock screen comes from `case/knob/ui.py`. The render tools are shared
-with the other cases (`case/3d/tools/`).
+`3dprints/knob/report.json` must show 0 for every check (no parts overlapping).
+The mock screen comes from `3dprints/knob/ui.py`. The render tools are shared
+with the other cases (`3dprints/3d/tools/`).
