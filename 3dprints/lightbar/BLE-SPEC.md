@@ -1,4 +1,4 @@
-# Light bar BLE spec, v1
+# Light bar BLE spec, v1.1 (firmware 0.3.0: presence radar added)
 
 How the KNOB (or a phone) talks to the light bar's ESP32-C3. The bar is a BLE
 **peripheral**, the knob is the **central**. Firmware: `fw/`. All numbers are
@@ -64,6 +64,64 @@ byte 1, write all 8 bytes back).
 ### Info, `…0005`: read (text)
 
 ASCII, for example `lightbar 0.2.0 sk6812-rgbw n=42`. Version, strip type, LED count.
+
+### Info, `…0005`, now also carries the Bluetooth address
+
+`lightbar 0.3.0 sk6812-rgbw n=42 radar=ld2410c mac=aa:bb:cc:dd:ee:ff`. The Shelly script needs the `mac`.
+
+## Presence (firmware 0.3.0)
+
+The C3 reads the LD2410C radar (UART1, GPIO3 RX / GPIO4 TX, 256000 baud, engineering mode) and
+decides PRESENT → WARNING → AWAY (rules in `fw/src/presence.h`). **All actions are off by
+default**: the first week only logs what it would have done.
+
+### Presence status, `…0006`: read, notify (16 bytes, twice a second)
+
+| Byte | Field | Meaning |
+|---|---|---|
+| 0 | `state` | 0 present, 1 warning, 2 away |
+| 1 | `flags` | bit 0 radar frames arriving, bit 1 radar sees someone in the zone, bit 2 any action enabled, bit 3 the radar's OUT pin |
+| 2 | `target` | the radar's own target state: 0 nobody, 1 moving, 2 still, 3 both |
+| 4–5 | `nearest_cm` | nearest target (u16), 0xFFFF = nobody |
+| 6, 7 | `move_e`, `still_e` | energy of the moving / still target, 0–100 |
+| 8–9 | `quiet_s` | seconds since the last sign of you (u16) |
+| 10–13 | `frames` | radar frames parsed (u32) |
+| 14–15 | `bad` | frames thrown away (u16) |
+
+### Presence config, `…0007`: read, write (6 bytes), saved
+
+| Byte | Field | Range | Default |
+|---|---|---|---|
+| 0–1 | `away_s` | 30–7200 | 300: quiet time before the warning |
+| 2 | `warn_s` | 5–120 | 30: the warning (dimmed) before AWAY |
+| 3–4 | `zone_cm` | 50–600 | 150: targets further away don't count |
+| 5 | `flags` | bits | 0. bit 0: switch the light off when away and back on when you return; bit 1: broadcast presence for the Shelly plug (BTHome); bit 2: dim to 30 % during the warning; bit 3: lock the PC (needs the dock, not wired yet) |
+
+### Presence command, `…0008`: write (1 or 3 bytes: op, u16 argument)
+
+| op | Does |
+|---|---|
+| 1 | activity: a key or the knob was used (the dock will send this) |
+| 2 | stay for `argument` minutes (0 = stop staying) |
+| 3 | leave now: away at once, the radar ignored for 20 s |
+| 4 / 5 | radar Bluetooth off / on (the radar restarts) |
+| 6 / 7 | radar distance gates 0.2 m / 0.75 m (the radar restarts) |
+| 8 | restart the radar |
+
+### Log, `…0009`: read (text)
+
+The last 12 events, `hh:mm:ss text` per line (uptime, not clock time).
+
+### Gates, `…000a`: read (20 bytes)
+
+`max_move_gate`, `max_still_gate`, then moving energy for gates 0–8, then still energy for gates 0–8.
+
+### The broadcast for the Shelly plug
+
+With flag bit 1 on, the advertisement carries BTHome v2 service data (UUID 0xFCD2, not encrypted):
+`40 00 <packet id> 25 <presence 0/1>`. The packet id changes on every change. The Shelly script in
+`fw/shelly/lightbar-presence.js` switches the plug on it. The device name moved to the scan
+response to make room; the 128-bit service UUID stays in the advertisement.
 
 ## Hardware behind it
 

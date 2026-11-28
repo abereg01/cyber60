@@ -11,7 +11,7 @@ top. Here it is **700 mm** instead of 350, runs on **USB-C**, and is meant to be
 steered by the KNOB over Bluetooth (brightness, white temperature, colour).
 
 **Status (2026-11-28): print files, parts list and build guide.** Nothing is
-printed. Firmware v0.2 drives the light; the radar is wired but not read yet (v0.3).
+printed. Firmware **0.3.0** drives the light and reads the radar (compiles, host-tested, never run on hardware); it starts in log-only mode.
 
 ## Her files are not in this repo
 
@@ -45,7 +45,7 @@ end to end; the pod is a dark stub at the left end with a small white window.
 |---|---|---|
 | `lightbar-pod.stl` | Controller pod (print standing, open end down) | no (her cap plug) |
 | `lightbar-cap.stl` | USB-C end cap (print flange down) | no (her outline) |
-| `lightbar-radar-window.stl` | Radar window, 23.6 × 16.0 × 1.2 mm, print flat in the **diffuser's white/natural** filament (black is often carbon-filled and soaks up 24 GHz) | no (kept with the rest) |
+| `lightbar-radar-window.stl` | Radar window, 23.6 × 16.0 × 1.2 mm, print flat in the diffuser's white/natural or in clear filament (black is often carbon-filled and soaks up 24 GHz) | **yes**: a plain box of ours, nothing of hers |
 | `Monitor_Light_Bar-700.3mf` | Her project made 700 mm: plate 1 tubes (her 3 + 2 new), plate 2 mount + 4 joiners, plate 3 pod + cap + radar window + 3 diffusers (fixed 2026-11-28: the pod and cap used to stand on the diffusers) | no (her geometry) |
 | `renders/` | `pod-window`, `pod-cutaway`, `pod-exploded` (cropped copies go to the guide) | no (rebuilt) |
 | `lightbar-tube-175.stl`, `lightbar-diffuser-233.stl`, `Monitor+Light+Bar+-+Diffuser-700.stl` | The pieces on their own, for any slicer | no |
@@ -120,7 +120,14 @@ bridges about 25 mm, which is fine at 2 mm thick. Glue the joiners and the pod's
 plug with CA glue only after a dry fit, and **dry-fit the diffuser through all
 the tubes** before gluing.
 
-## Firmware and BLE (v0.2.0, 2026-11-20; host-tested and compiles, **never run on the board**)
+## Firmware and BLE (v0.3.0, 2026-11-28; host-tested and compiles, **never run on the board**)
+
+- **0.3.0 adds the radar:** `src/ld2410.h` (LD2410C frames + commands), `src/presence.h` (present →
+  warning → away; fails towards present: a silent radar counts as you being there), tests in
+  `test/test_radar.cpp`. New characteristics 0006–000a (status, config, commands, log, gates), a
+  BTHome presence broadcast for the Shelly plug, and `fw/shelly/lightbar-presence.js` for the plug.
+  **Every action is off by default** (log only); `lightbar-ble.py pconfig` turns them on. The PC lock
+  waits for the dock. The Swedish guide's chapter 11 walks through it.
 
 - Protocol: [`BLE-SPEC.md`](BLE-SPEC.md). Firmware: `fw/` (PlatformIO, Arduino core +
   NimBLE + Adafruit NeoPixel). `src/light.h` holds all the logic (state, relative steps,
@@ -143,9 +150,8 @@ the tubes** before gluing.
 
 ## What this still needs (not done)
 
-1. **Radar + presence (v0.3):** read the LD2410C on UART1 (GPIO3/4, 256000 baud), fuse it
-   with key/knob activity from the dock, switch the Shelly plug and ask the dock for Win+L.
-   Log-only for the first week.
+1. **Radar + presence:** done in 0.3.0 except the PC lock (Win+L through the dock) and key/knob
+   activity from the dock (the command exists: op 1). Run it on the real radar and tune.
 2. **The bar joins the dock** as a third ZMK half (the dock is the hub since 2026-11-28), so the
    knob's Light mode goes through the dongle instead of a direct knob → bar link; the BLE spec
    changes with it.

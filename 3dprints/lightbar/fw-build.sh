@@ -7,7 +7,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 CACHE=${LIGHTBAR_PIO_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/pio-lightbar}
 export DOCKER_CONFIG=${DOCKER_CONFIG:-/srv/mergerfs/pool/docker/appdata/.docker-config}
 echo "==> host tests"
-docker run --rm -v "$HERE/fw":/w:ro -w /w gcc:13 sh -c 'g++ -std=c++17 -Wall -Isrc test/test_light.cpp -o /tmp/t && /tmp/t'
+docker run --rm -v "$HERE/fw":/w:ro -w /w gcc:13 sh -c 'for t in test/*.cpp; do g++ -std=c++17 -Wall -Wextra -Isrc "$t" -o /tmp/t && /tmp/t || exit 1; done'
 [ "${1:-all}" = test ] && exit 0
 echo "==> firmware build"
 mkdir -p "$CACHE/home" "$CACHE/work"
