@@ -6,11 +6,11 @@ kloss med en 45°-ficka. Dockan är också **hubben**: XIAO-kortet från Prospec
 sitter i den, med sin USB-C mot datorn. Tangentbordet, ratten och ljuslisten
 pratar alla med dockan, och datorn ser bara ett vanligt USB-tangentbord.
 
-**Läget (2026-11-28):** elektroniken är bestämd, och **dockan är omritad som hubb**
-(XIAO-fack, pogo-hane, magneter 10 × 1,6). Modellen är kontrollerad (inga delar
-krockar, pogo-stiften når honan), men skalen är ännu inte gjorda till utskriftsfiler,
-så kapitlen om att montera i skalet kommer senare. Det här kan du göra nu: köpa delar, testa
-korten på bordet och löda kontakterna.
+**Läget (2026-11-28):** elektroniken är bestämd, dockan är omritad som hubb, och
+**utskriftsfilerna finns** (kapitel 13). Modellen är kontrollerad: inga delar krockar
+och pogo-stiften når honan. Inget är utskrivet eller provat än, och **skärmkortets mått
+är fortfarande antagna**: mät ditt kort innan du skriver ut ramen och pressplattan.
+Monteringen steg för steg finns i kapitel 15.
 
 ![Ratten i dockan](img/hero-dock.png)
 
@@ -137,6 +137,8 @@ adress (0x5A).
 | Stålkulor 3 mm | 220 | | | | **Beställda** |
 | Mikrobrytare Omron D2FC-F-7N | 3 | | | 0 | **Har du** |
 | Silikonfötter Ø12 mm | 4 | Clas Ohlson/Biltema | | 20 | |
+| Gänginsatser M3 (för värme), ca Ø4,6 × 5,7 | 4 | | | 0 | **Har du** (smälts in i basens hörn) |
+| Skruv M3 × 16, kullrigt huvud | 4 | | | 0 | **Har du** (toppringen → pelarna → insatserna) |
 
 **Dockan**
 
@@ -343,11 +345,12 @@ firmware-steget.
 
 ## 12. Det som återstår
 
-- [ ] **Dockan ritas om**: ficka för XIAO:n med USB-C:n i baksidan, pogo-hanen,
-      dina magneter (mät dem: diameter × tjocklek).
-- [ ] **Rattens skal** till utskrift (i dag bara en modell för bilderna).
-- [ ] Montering i skalet: ringen, lagret, magneterna, stålkulorna,
-      pressplattan, batteriet. Kommer som egna kapitel här.
+- [x] Dockan omritad som hubb (XIAO, pogo-hane, magneter 10 × 1,6).
+- [x] Utskriftsfiler för ratten och dockan (kapitel 13) och montering steg för steg (kapitel 15).
+- [ ] **Mät skärmkortet** (glasets och kortets diameter, höjden på delarna baktill) och
+      rätta `GLASS_D`, `PCB_D`, `PARTS_H` i `knob.py` innan ramen och plattan skrivs ut.
+- [ ] Var 8-poliga hylslisten sitter på kortet: modellen gissar (kontakten hänger ner i stolpen).
+- [ ] Provutskrifter: ringen på lagret, pressplattan i toppringen (klick + fjädring).
 - [ ] Firmware: testprogram för sensorn (steg 5), sedan rattens riktiga program
       och dongeln utan skärm.
 

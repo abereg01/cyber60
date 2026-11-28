@@ -1,6 +1,6 @@
 # Monitor light bar, 700 mm (for the 49" super-wide)
 
-> **2026-11-28: the pod now holds a presence radar (Hi-Link LD2410C)** behind a white window on its flat face, and grew 64 → 92 mm (bar 798 mm overall). The step-by-step build guide, in Swedish, with wiring pictures: [`guides/lightbar/`](../../guides/lightbar/README.md).
+> **2026-11-28: the pod now holds a presence radar (Hi-Link LD2410C)** looking forward at you through a white window in the pod's front corner (turned 35° up from the light), and grew 64 → 92 mm (bar 798 mm overall). The step-by-step build guide, in Swedish, with wiring pictures: [`guides/lightbar/`](../../guides/lightbar/README.md).
 >
 > 2026-11-20: the strip is a 5 V SK6812 RGBW (one data wire, 60 LED/m, IP30).
 
@@ -30,7 +30,7 @@ stretched. Only what is ours is tracked: `lightbar.py`, `build.sh`, this README 
 | Tube run | 354 mm (100 + 150 + 102 pieces) | **704 mm**: her 100, **+175**, her 150 (the mount, now at the middle), **+175**, her 102 (closed end) |
 | Joiners | 2 | **4** (her 10 mm plug, same part) |
 | Diffuser | 350 × 22.5 × 1.6 flat plate | **700 mm**; printed as 3 × 233.3 mm, plus one 700 mm STL if you cut it from sheet instead |
-| Left end | small cap | **Controller pod**: same outline, hollow, **92 mm** long (64 before the radar), wire hole into the tube, **radar bay + window** on the flat face; **USB-C cap** closes its end |
+| Left end | small cap | **Controller pod**: same outline, hollow, **92 mm** long (64 before the radar), wire hole into the tube, **radar bay + window** in the front corner; **USB-C cap** closes its end |
 | Encoder | on her build | not built, the knob does the steering |
 | Mount (clip, arm, M3 hinge) | | **unchanged** |
 
@@ -45,9 +45,9 @@ end to end; the pod is a dark stub at the left end with a small white window.
 |---|---|---|
 | `lightbar-pod.stl` | Controller pod (print standing, open end down) | no (her cap plug) |
 | `lightbar-cap.stl` | USB-C end cap (print flange down) | no (her outline) |
-| `lightbar-radar-window.stl` | Radar window, 23.6 × 16.0 × 1.2 mm, print flat in the diffuser's white/natural or in clear filament (black is often carbon-filled and soaks up 24 GHz) | **yes**: a plain box of ours, nothing of hers |
+| `lightbar-radar-window.stl` | Radar window: the piece of the pod's front corner in front of the radar, cut out and printed on its own (standing, like the pod) in white or clear (black is often carbon-filled and soaks up 24 GHz); it wedges in from outside | no (cut from her outline) |
 | `Monitor_Light_Bar-700.3mf` | Her project made 700 mm: plate 1 tubes (her 3 + 2 new), plate 2 mount + 4 joiners, plate 3 pod + cap + radar window + 3 diffusers (fixed 2026-11-28: the pod and cap used to stand on the diffusers) | no (her geometry) |
-| `renders/` | `pod-window`, `pod-cutaway`, `pod-exploded` (cropped copies go to the guide) | no (rebuilt) |
+| `renders/` | `pod-window`, `pod-cutaway`, `pod-exploded`, `pod-section` (light and radar arrows), `bar-whole`, `bar-monitor`, `bar-pod-end` (cropped copies go to the guide) | no (rebuilt) |
 | `lightbar-tube-175.stl`, `lightbar-diffuser-233.stl`, `Monitor+Light+Bar+-+Diffuser-700.stl` | The pieces on their own, for any slicer | no |
 | `lightbar.py`, `build.sh`, `report.json` | Generator, runner, checks | yes |
 
@@ -63,15 +63,18 @@ and the diffuser, so **no electronics go in the tube**. They go in the pod, a
 round bore of about 23 mm inside (wall 2.4 mm):
 
 - at 18 mm board width the bore is 14 mm tall; at 20 mm width 12.5 mm
-- **From the floor out:** 6 mm for the strip's wires to turn, the **radar** (22.4 mm bay
-  against the flat face, held by two rails and a stop), the **ESP32-C3-Zero back to back with
+- **From the floor out:** 6 mm for the strip's wires to turn, the **radar** (22.4 mm bay,
+  between two fins, its face on a frame, a stop at the floor end), the **ESP32-C3-Zero back to back with
   the level-shifter perfboard** (30 × 18 × 12), the **power block** (polyfuse 2.5 A + 470 µF +
   100 nF, 18 × 10 perfboard), then the cap. `report.json` → `hardware_x` has the positions;
   6.4 mm spare at the cap end
-- **Radar window:** the flat face is 9.2 mm from the axis (its corners stick out 1.4 mm more).
-  Outer recess 24 × 16.4 × 1.2 for the insert, a 19 × 13 opening through the 1.2 mm frame left
-  behind; the radar board rests on that frame, so it sits 1.2 mm behind the insert. The bore is
-  21.3 mm wide at the inner flat; board + rails need 19.5
+- **Radar aim:** `RADAR_AIM` = 190° in the cross-section (180 straight forward, 225 the light,
+  270 down): 35° more forward than the light, because with the light on the keyboard you sit
+  35–40° above its line. A search places the board as far out as the bore allows (face 4.5 mm
+  from the axis). The board rests on a 1.2 mm frame with a 19 × 13 opening, between two 1.6 mm
+  fins that grow out of the wall at 45° (no supports). In front of it a tapered window is cut
+  through the pod's corner; the cut-out piece, 0.2 smaller, is the window plug (`report.json` →
+  `radar_bay`)
 - **USB-C**: a 9.4 × 3.6 mm hole (jack shell 8.94 × 3.26 + fit) in the cap, long side
   parallel to the diffuser face. The 6-pin breakout is glued behind the hole, jack
   flush with the outside, and its body sits inside the cap's ring

@@ -8,8 +8,8 @@ sit next to the Prospector, by the trackpad or on your knees. A small dock
 with a 45° slot holds it like a mixing-desk control, the way headphones sit
 in a charging stand.
 
-**Status (2026-11-06): concept only.** Renders to look at and tweak, plus
-the shopping list. Nothing has been bought, and there are no print files yet.
+**Status (2026-11-28): print files in `3dprints/knob/print/`** (not printed yet; the screen board's sizes are still assumed). Renders to look at and tweak, plus
+the shopping list. Some parts are ordered (see "Order list by store").
 
 > **2026-11-28:** the dock becomes the **hub**: the Prospector's XIAO nRF52840 moves into it
 > (USB-C to the computer, the keyboard's dongle), and the knob and the light bar join it as extra

@@ -75,8 +75,8 @@ nivåkortet, strömblocket och sist locket med USB-C-kortet:
   läser den säkert (74AHCT125-chippet).
 - **LED-listen** är din SK6812 RGBW (5 V, 60 LED/m): 42 lysdioder på 700 mm,
   en datatråd.
-- **Radarn** (Hi-Link LD2410C, 24 GHz) ligger mot insidan av poddens platta
-  sida, bakom ett vitt fönster, och tittar dit ljuset lyser: ner och framåt.
+- **Radarn** (Hi-Link LD2410C, 24 GHz) sitter i podden bakom ett vitt fönster i
+  poddens främre hörn och **tittar framåt mot dig**, 35° högre än ljuset.
 
 **Färgerna på trådarna** är samma i alla bilder: röd = +5 V, svart = GND (jord),
 gul = LED-data, grön = radarns TX, grå = radarns RX, lila = radarns OUT.
@@ -144,7 +144,7 @@ Undantaget är radarfönstret: en enkel platta som är vår egen, så den finns 
 | `Monitor_Light_Bar-700.3mf` | Hela projektet på tre plattor | se nedan | Öppna i Bambu Studio och titta på alla tre plattor |
 | `lightbar-pod.stl` | **Podden** (92 mm, med radarfack) | svart | Står upp, öppna änden nedåt |
 | `lightbar-cap.stl` | Locket med USB-C-hålet | svart | Flänsen nedåt |
-| `lightbar-radar-window.stl` | **Radarfönstret**, 23,6 × 16,0 × 1,2 mm | **vit/natur, samma som diffusorn** | Platt |
+| `lightbar-radar-window.stl` | **Radarfönstret**: biten av poddens främre hörn, 19,6 mm lång | **vit eller klar** | Stående, som podden (filen ligger redan så) |
 | `lightbar-tube-175.stl` | De två nya rördelarna | svart | Står upp |
 | `lightbar-diffuser-233.stl` × 3 (eller `…Diffuser-700.stl`) | Diffusorn | vit/natur PETG | Platt |
 
@@ -164,19 +164,21 @@ köra helt utan: radarn ser igenom hålet.
 **Inställningar** (du har ett 0,6 mm munstycke):
 
 - PLA eller PETG, 0,2–0,3 mm lagerhöjd, 2 väggar (= 1,2 mm), 15 % fyllning
-- Diffusorn och fönstret: 100 % fyllning eller väggar hela vägen, så ljuset blir jämnt
-- **Inget stödmaterial** behövs. Podden har ett golv som överbryggar ~25 mm och
-  ett fönsterhål som överbryggar 13 mm; det går bra.
+- Diffusorn: 100 % fyllning eller väggar hela vägen, så ljuset blir jämnt
+- **Inget stödmaterial** behövs. Podden har ett golv som överbryggar ~25 mm,
+  radarns ram överbryggar ~20 mm mellan fenorna, och fenorna växer ut ur väggen i 45°.
 
 **Kontrollera efter utskrift:**
 
-- [ ] Radarfacket: två skenor längs insidan av den platta sidan, och en låg
-      kant (stopp) närmast golvet. Hålet genom väggen är 19 × 13 mm.
-- [ ] Fönstret passar i fördjupningen på utsidan, jäms med ytan. Är det trångt:
-      slipa kanterna på fönstret, inte podden.
+- [ ] Radarfacket: en ram med ett hål på 19 × 13 mm som radarns framsida vilar
+      mot, två fenor på sidorna som håller kortets långsidor, och en låg kant
+      (stopp) närmast golvet. Hålet i poddens främre hörn framför ramen.
+- [ ] Fönstret kilar in i hålet utifrån (hålet är lite smalare inåt, så det inte
+      kan ramla in) och ligger jäms med poddens yta. Är det trångt: slipa
+      fönstrets kanter, inte podden.
 - [ ] Locket går att trycka in i podden och dra ut igen.
 
-![Podden från framsidan, nerifrån: det vita radarfönstret sitter på den platta sidan](img/pod-window.png)
+![Poddens ände: det vita radarfönstret sitter i det främre hörnet](img/bar-pod-end.png)
 
 ---
 
@@ -398,21 +400,22 @@ sitter. Firmware är **v0.3.0** (ljus + radar). Kolla med
 
 ![Delarna i den ordning de åker in: radarn först, sist locket](img/pod-exploded.png)
 
-*Från höger: podden (med röret), fönstret ovanför den platta sidan, sedan
+*Från höger: podden (med röret), fönstret utanför sitt hål i hörnet, sedan
 locket, strömblocket, C3-paketet och längst till vänster radarn. Radarn åker in
 först och längst in.*
 
-1. [ ] **Fönstret:** lägg några små droppar CA-lim i fördjupningens kanter
-   (inte mitt på) och tryck in fönstret jäms med ytan. Låt torka.
+1. [ ] **Fönstret:** tryck in det i hålet i poddens främre hörn utifrån, jäms
+   med ytan, och lägg några små droppar CA-lim i fogen (inte på insidan). Låt torka.
 2. [ ] **Rören och listen:** bygg ljuslisten enligt Jades video (rör, skarvar,
    diffusor). Torrpassa allt först. Fäst LED-listen och dra listens tre trådar ut
    genom änden där podden ska sitta.
 3. [ ] **Trä trådarna genom golvhålet** i podden (det avlånga hålet i botten).
 4. [ ] **Limma podden på röret:** torrpassa pluggen i röret, sedan CA-lim. Den
    platta sidan på podden ska ligga i linje med diffusorns sida.
-5. [ ] **Radarn:** för in den genom poddens öppna ände, **antennsidan mot den
-   platta sidan/fönstret**, mellan de två skenorna. Skjut tills den tar stopp
-   mot kanten 6 mm från golvet. Listens trådar går förbi bakom radarn. Fäst med
+5. [ ] **Radarn:** för in den genom poddens öppna ände, **antennsidan mot ramen
+   (och fönstret)**, mellan de två fenorna. Den står snett, så att den tittar
+   framåt; se snittbilden i kapitel 4. Skjut tills den tar stopp mot kanten 6 mm
+   från golvet. Listens trådar går förbi bakom radarn. Fäst med
    **två små klickar varmlim i hörnen**, aldrig på antennytan.
 6. [ ] **C3 + nivåkortet** som ett paket: lägg en bit dubbelhäftande skumtejp
    (eller kaptontejp + skumtejp) mellan nivåkortets undersida och C3:ans
