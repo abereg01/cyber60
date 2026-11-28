@@ -137,8 +137,9 @@ adress (0x5A).
 | Stålkulor 3 mm | 220 | | | | **Beställda** |
 | Mikrobrytare Omron D2FC-F-7N | 3 | | | 0 | **Har du** |
 | Silikonfötter Ø12 mm | 4 | Clas Ohlson/Biltema | | 20 | |
-| Gänginsatser M3 (för värme), ca Ø4,6 × 5,7 | 4 | | | 0 | **Har du** (smälts in i basens hörn) |
-| Skruv M3 × 16, kullrigt huvud | 4 | | | 0 | **Har du** (toppringen → pelarna → insatserna) |
+| Gänginsatser M3 (för värme), ca Ø4,6 × 5,7 | 4 + 2 | | | 0 | **Har du**: 4 i toppringens klackar, 2 i dockan |
+| Skruv M3 × 16, kullrigt huvud | 4 | | | 0 | **Har du**: underifrån, fötterna täcker dem |
+| Skruv M3 × 6, kullrigt huvud | 2 | | | 0 | **Har du**: dockans lock, under bakre fötterna |
 
 **Dockan**
 
@@ -362,21 +363,46 @@ firmware-steget.
 
 Filerna ligger i `3dprints/knob/print/` (de finns på GitHub). Alla skrivs ut **utan stöd**, i det läge
 filen redan har. Det enda som "hänger i luften" är taken över fickorna (magneter, TMAG-kortet,
-XIAO:n, stålkulornas kanal): korta broar.
+skruvskallarna, stålkulornas kanal): korta broar.
 
 | Fil | Del | Tips |
 |---|---|---|
 | `knob-tray.stl` | Basen (tråget) | Golv nedåt |
-| `knob-top-ring.stl` | Toppringen | Ovansidan mot plattan |
-| `knob-mid-frame.stl` | Mellanramen | Pelarna uppåt |
+| `knob-top-ring.stl` | Toppringen, **inga hål ovanpå** | Ovansidan mot plattan, klackarna uppåt |
+| `knob-mid-frame.stl` | Mellanramen | Platt |
 | `knob-press-plate.stl` | Pressplattan + stolpen | Flänsen nedåt |
 | `knob-ring.stl` | Ringen | Undersidan nedåt; vit |
 | `knob-bezel.stl` | Ramen runt skärmen | Svart |
-| `dock.stl` | Dockan | Botten nedåt |
+| `dock.stl` | Dockan | **Upp och ner** (filen ligger så): den sneda fickan blir 45°, som skrivs ut utan stöd |
+| `dock-lid.stl` | Dockans lock | Platt |
 
-**Mät skärmkortet innan du skriver ut ramen och stolpen:** kortets mått är fortfarande antagna
+**Mät skärmkortet innan du skriver ut ramen och plattan:** kortets mått är fortfarande antagna
 (glas Ø48, kort Ø46). Passar inte ditt kort, ändra `GLASS_D`/`PCB_D` överst i `knob.py` och kör
 `./build.sh`.
+
+### Så sitter allt fast
+
+Inga skruvar syns: ratten skruvas ihop underifrån och fötterna sitter över skruvskallarna.
+
+| Del | Hur den sitter |
+|---|---|
+| Toppringen | 4 skruvar M3 × 16 **underifrån**, genom basens hörn och mellanramen, in i gänginsatser i toppringens klackar. Fötterna sätts över skallarna |
+| Mellanramen | Klämd i hörnen mellan basens och toppringens klackar (skruvarna går igenom den) |
+| Pressplattan | Hålls fast av toppringen: dess fläns ligger under ringen. Brytarna trycker den uppåt |
+| Batteriet | Dubbelhäftande tejp mot golvet; mellanramen ligger 0,9 mm ovanför, så det kan inte röra sig |
+| Mikrobrytarna | I sina ramar på mellanramen, stiften genom slitsarna och lödda. En droppe CA-lim om de glappar |
+| DRV2605L | Dubbelhäftande skumtejp i sin grunda ficka på mellanramen |
+| TMAG5273 | Dubbelhäftande skumtejp, **baksidan** mot pressplattans undersida i sin grunda ficka (komponenterna nedåt). Fickan håller den i rätt läge under magnetbanan |
+| LRA:n | En droppe CA-lim (eller dess egen tejp) i sin runda ficka under pressplattan |
+| Pogo-honan + 2 magneter | Pressas in i sina fickor i bottnen, en droppe CA-lim |
+| Dioden | Sitter på trådarna, under krympslang; en bit tejp mot golvet |
+| Skärmkortet | Vilar på ramens kant inuti; några punkter varmlim (eller silikon) i kanten så det går att ta loss |
+| Ramen runt skärmen | CA-lim mot stolpens topp |
+| Ringen | Lagret pressas in i ringen och på stolpen (pressfit); magneter och stålkulor limmas |
+| **Dockan:** XIAO:n | Ligger i sin ficka **på locket**: locket håller den, fickans väggar tar emot när du sätter i och drar ur kabeln. Inget lim |
+| Dockan: säkringen | I spåret, under locket |
+| Dockan: lock | 2 skruvar M3 × 6 i gänginsatser, under de bakre fötterna |
+| Dockan: pogo-hanen + 2 magneter | Pressas in i den sneda ytan, en droppe CA-lim |
 
 ## 14. Elektroniken på plats
 
@@ -393,37 +419,47 @@ mellanramen, och de kopplas i kedja: kontakten → Qwiic-kabel 1 → TMAG → Qw
 Delarna som svävar i bilden är de du sätter i just då, och de kommer från det hållet.
 
 1. [ ] **Basen underifrån:** tryck in de två magneterna (10 × 1,6, rätt pol: de ska dra till sig
-   dockans) och pogo-honan, en droppe CA-lim. Fötterna sist.
+   dockans) och pogo-honan, en droppe CA-lim.
    ![Steg 1](img/steg-01.png)
-2. [ ] **I basen:** smält in de 4 gänginsatserna (M3) i hörnen med lödpennan. Dioden och
-   laddtrådarna på pogo-honan (kapitel 8), batteriet på golvet med långsidan i sidled (dubbelhäftande),
-   USB-C-förlängningen om du vill ha den.
+2. [ ] **I basen:** dioden och laddtrådarna på pogo-honan (kapitel 8), batteriet på golvet med
+   långsidan i sidled (dubbelhäftande), USB-C-förlängningen om du vill ha den.
    ![Steg 2](img/steg-02.png)
 3. [ ] **Mellanramen:** brytarna i sina ramar, **stiften ner genom slitsarna**. DRV2605L i fickan
    (tejp). Löd COM- och NO-trådarna under ramen, där stiften sticker ut bredvid batteriet.
    ![Steg 3](img/steg-03.png)
-4. [ ] **Mellanramen ner i basen** på hörnpelarna. Trådarna upp genom hålet i mitten.
+4. [ ] **Mellanramen ner i basen** på hörnklackarna. Trådarna upp genom hålet i mitten.
    ![Steg 4](img/steg-04.png)
-5. [ ] **Pressplattans undersida:** TMAG-kortet i den grunda fickan (baksidan mot plattan),
-   LRA:n i den runda fickan. Lim.
+5. [ ] **Pressplattans undersida:** TMAG-kortet i den grunda fickan (baksidan mot plattan, tejp),
+   LRA:n i den runda fickan.
    ![Steg 5](img/steg-05.png)
 6. [ ] **Pressplattan** på brytarna. Koppla Qwiic-kablarna (kontakten → TMAG → DRV), INT-tråden,
    LRA-trådarna. Alla trådar till kortet går upp genom stolpen.
    ![Steg 6](img/steg-06.png)
-7. [ ] **Toppringen** över plattan, **4 skruvar M3 × 16** genom pelarna i insatserna. Tryck på
-   plattan: den ska klicka och fjädra tillbaka.
+7. [ ] **Toppringen, underifrån:** smält in de 4 gänginsatserna i klackarnas ändar med lödpennan
+   (rakt, långsamt, tills de ligger jäms).
    ![Steg 7](img/steg-07.png)
-8. [ ] **Ringen, underifrån:** tryck in lagret (6810-ZZ) till kanten, de 24 magneterna **växelvis
-   N och S** (testa varje mot grannen: de ska dra till sig varandra sidledes), häll i stålkulorna i
-   kanalen och fäst med epoxi.
+8. [ ] **Toppringen på:** över plattan, klackarna ner på mellanramens hörn.
    ![Steg 8](img/steg-08.png)
-9. [ ] **Ringen på stolpen:** lagrets innerring trycks på stolpen. Snurra: den ska gå lätt.
+9. [ ] **Skruvarna underifrån:** vänd ratten, 4 skruvar M3 × 16 genom hörnen. Dra lagom: plast.
+   Tryck på plattan: den ska klicka och fjädra tillbaka. **Fötterna** över skruvskallarna.
    ![Steg 9](img/steg-09.png)
-10. [ ] **Skärmen:** 8-poliga kontakten i kortets hylslist (kapitel 10), batteriet i kortets
-    batterikontakt, kortet i ramen, ramen på stolpen (lim).
+10. [ ] **Ringen, underifrån:** tryck in lagret (6810-ZZ) till kanten, de 24 magneterna **växelvis
+    N och S** (testa varje mot grannen: de ska dra till sig varandra sidledes), häll i stålkulorna i
+    kanalen och fäst med epoxi.
     ![Steg 10](img/steg-10.png)
+11. [ ] **Ringen på stolpen:** lagrets innerring trycks på stolpen. Snurra: den ska gå lätt.
+    ![Steg 11](img/steg-11.png)
+12. [ ] **Skärmen:** 8-poliga kontakten i kortets hylslist (kapitel 10), batteriet i kortets
+    batterikontakt, kortet i ramen, ramen på stolpen (lim).
+    ![Steg 12](img/steg-12.png)
 
-**Dockan:** XIAO:n, säkringen och fötterna underifrån, sedan pogo-hanen och magneterna i den sneda ytan.
+### Dockan
 
-![Dockan steg 1](img/dock-steg-01.png)
-![Dockan steg 2](img/dock-steg-02.png)
+1. [ ] **Underifrån:** smält in de 2 gänginsatserna. XIAO:n i fickan, komponenterna uppåt och
+   USB-C:n mot hålet i bakväggen. Säkringen och trådarna i spåret (kapitel 11).
+   ![Dockan steg 1](img/dock-steg-01.png)
+2. [ ] **Locket:** 2 skruvar M3 × 6, sedan de 4 fötterna (de bakre över skruvarna).
+   ![Dockan steg 2](img/dock-steg-02.png)
+3. [ ] **Den sneda ytan:** pogo-hanen i sin ficka (stiften utåt) och magneterna, en droppe CA-lim.
+   Testa först att magneterna **drar till sig** rattens.
+   ![Dockan steg 3](img/dock-steg-03.png)

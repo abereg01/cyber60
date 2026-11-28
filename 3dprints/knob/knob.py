@@ -55,14 +55,18 @@ BASE_R = 20.0  # corner radius at the bottom (scales with the width)
 BASE_H = 24.0
 TOP_CHAMFER = 2.0  # top edge
 WALL, FLOOR = 2.4, 2.0
-# The base is two prints: the TRAY (floor + walls) and the TOP RING, which traps the press plate's flange
-# and is screwed through the mid frame's pillars into heat-set inserts in the tray's corner bosses.
+# The base is two prints: the TRAY (floor + walls) and the TOP RING, which traps the press plate's flange.
+# 4 screws come in from UNDERNEATH (nothing shows on top): through the tray's corner bosses and the mid
+# frame into heat-set inserts in 4 bosses hanging down from the top ring. The feet sit over the heads.
 Z_DECK_U = 22.2          # top ring underside = the plate flange's top at rest (the switches push it up)
 FLANGE_R, FLANGE_T = 45.5, 1.2
 CORNER = 40.0            # screws at (±CORNER, ±CORNER)
-INSERT_D, INSERT_L = 4.0, 5.5   # hole for an M3 heat-set insert (about 4.6 OD, 5.7 long; melts into a 4.0 hole)
+INSERT_D, INSERT_L = 4.0, 6.0   # hole for an M3 heat-set insert (about 4.6 OD, 5.7 long; melts into a 4.0 hole)
 SCREW_D = 3.4
-FOOT_D, FOOT_H, FOOT_AT = 12.0, 1.5, 38.0  # silicone feet at (±FOOT_AT, ±FOOT_AT)
+HEAD_D, HEAD_SINK = 6.2, 2.4   # counterbore for an M3 pan head (5.5 x 2), 0.4 inside the bottom
+# The dock's LID closes the XIAO pocket and the wire groove from below; 2 x M3 x 8 into inserts, under the back feet
+LID_T = 3.0
+FOOT_D, FOOT_H, FOOT_AT = 12.0, 1.5, 40.0  # silicone feet at (±FOOT_AT, ±FOOT_AT): right over the screw heads
 
 # Ring (the knob)
 RING_OD = 94.0
@@ -91,7 +95,7 @@ PLATE_D, PLATE_T = 84.0, 3.0
 PRESS_TRAVEL = 0.6
 
 # Magnets (ring underside) + the TMAG5273 under them
-MAG_N, MAG_D, MAG_T, MAG_AT = 24, 5.0, 2.0, 38.0
+MAG_N, MAG_D, MAG_T, MAG_AT = 24, 5.0, 2.0, 36.0  # 36: as far in as the bearing allows, so the TMAG board stays clear of the walls
 STEEL_IN, STEEL_OUT, STEEL_H = 41.5, 44.9, 9.6  # weight channel: 3.4 wide, 3 layers of 3 mm steel balls (220 pcs)
 TMAG_ANGLE = -20.0  # where the sensor sits under the magnet track (clear of the switches)
 # Adafruit TMAG5273 STEMMA QT board: 25.4 x 17.8 x 1.6, Qwiic sockets at both short ends, all parts on one
@@ -142,7 +146,7 @@ DOCK_MAG_X, DOCK_MAG_AT = 16.0, 22.0  # ±x; this far in from the knob's front e
 # The hub: XIAO nRF52840 (21 x 17.8, 1.0 board; USB-C receptacle 8.94 x 7.35 x 3.26 on
 # top, 1.3 past the board's end), in a pocket open at the bottom, USB-C out the back.
 XIAO_W, XIAO_L, XIAO_PCB = 17.8, 21.0, 1.0
-XIAO_Z0 = 1.2       # board bottom above the dock's bottom face (clear of the desk)
+XIAO_Z0 = 3.0       # board bottom = the lid's top: the lid holds it in
 USB_OVER = 1.3
 PTC_W, PTC_T, PTC_H = 7.5, 3.6, 9.0   # 0.75 A polyfuse body (Electrokit 41012197), lying in the groove
 
@@ -264,34 +268,37 @@ def base():
     m -= pogo_box(-0.6, POGO_H, POGO_H + 1.3)  # its two PCB pins + solder (wires go up into the base)
     for sx in (-1, 1):  # magnets, flush with the bottom
         m -= cyl(KMAG_D + 0.3, -0.01, KMAG_T + 0.1, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48)
-    for sx in (-1, 1):  # corner bosses for the mid frame, with heat-set insert holes
+    for sx in (-1, 1):  # corner bosses: the screws come up through them from the bottom
         for sy in (-1, 1):
-            m += cyl(7.0, FLOOR - 0.01, Z_MID0, CORNER * sx, CORNER * sy, seg=48)
-            m -= cyl(INSERT_D, Z_MID0 - INSERT_L, Z_MID0 + 0.1, CORNER * sx, CORNER * sy, seg=32)
+            m += cyl(8.4, FLOOR - 0.01, Z_MID0, CORNER * sx, CORNER * sy, seg=48)
+            m -= cyl(SCREW_D, -0.01, Z_MID0 + 0.1, CORNER * sx, CORNER * sy, seg=32)
+            m -= cyl(HEAD_D, -0.01, HEAD_SINK, CORNER * sx, CORNER * sy, seg=32)
     return m
 
 
 def base_top():
     """The TOP RING: the base's top, round opening for the press plate, a locating lip inside the tray's
-    wall, 4 screw holes in the corners. It holds the plate's flange down."""
+    wall, 4 bosses hanging down to the mid frame with heat-set inserts. It holds the plate's flange down."""
     wd = base_width(Z_DECK_U) - 2 * WALL
     m = base_outer() ^ box(-60, 60, -60, 60, Z_DECK_U, BASE_H + 1)
     lip = rr_prism(wd - 0.4, wd - 0.4, corner_r(wd) - WALL - 0.2, Z_DECK_U - 1.5, Z_DECK_U + 0.01) - \
         rr_prism(wd - 2.8, wd - 2.8, corner_r(wd) - WALL - 1.4, Z_DECK_U - 2, Z_DECK_U + 1)
-    for sx in (-1, 1):  # clear of the mid frame's pillars
+    for sx in (-1, 1):  # clear of the corner bosses
         for sy in (-1, 1):
             lip -= cyl(8.2, Z_DECK_U - 3, Z_DECK_U + 0.5, CORNER * sx, CORNER * sy, seg=48)
+    lip -= tmag_box(1.5, Z_DECK_U - 3, Z_DECK_U + 0.005)  # a notch where the TMAG board's outer corners pass
     m += lip
     m -= cyl(PLATE_D + 0.8, Z_DECK_U - 2, BASE_H + 1)
-    for sx in (-1, 1):
+    for sx in (-1, 1):  # bosses hanging down to the mid frame, a heat-set insert in each end: nothing on top
         for sy in (-1, 1):
-            m -= cyl(SCREW_D, Z_DECK_U - 2, BASE_H + 1, CORNER * sx, CORNER * sy, seg=32)
+            m += cyl(7.0, Z_MID1, Z_DECK_U + 0.01, CORNER * sx, CORNER * sy, seg=48)
+            m -= cyl(INSERT_D, Z_MID1 - 0.01, Z_MID1 + INSERT_L, CORNER * sx, CORNER * sy, seg=32)
     return m
 
 
 def mid_frame():
-    """Holds the battery down, carries the 3 switches (locating rims, pin slots), the DRV2605L board,
-    and 4 pillars that the top ring's screws go through."""
+    """Holds the battery down, carries the 3 switches (locating rims, pin slots) and the DRV2605L board.
+    Clamped at the corners between the tray's bosses and the top ring's bosses."""
     m = rr_prism(92, 92, 12, Z_MID0, Z_MID1)
     m -= cyl(30, Z_MID0 - 1, Z_MID1 + 1)  # wires up to the board (battery, pogo, switches)
     for y in (-46.0, 46.0):  # notches front and back for wires coming up from the floor
@@ -305,8 +312,7 @@ def mid_frame():
     m -= box(dx - 12.9, dx + 12.9, dy - 9.2, dy + 9.2, Z_MID1 - 0.6, Z_MID1 + 1)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            m += cyl(7.0, Z_MID1 - 0.01, Z_DECK_U - 0.2, CORNER * sx, CORNER * sy, seg=48)  # pillar
-            m -= cyl(SCREW_D, Z_MID0 - 1, Z_DECK_U + 1, CORNER * sx, CORNER * sy, seg=32)
+            m -= cyl(SCREW_D, Z_MID0 - 1, Z_MID1 + 1, CORNER * sx, CORNER * sy, seg=32)
     return m
 
 
@@ -394,16 +400,51 @@ def dock():
     m -= pogo_box(-0.6, -POGO_H - DOCK_CLEAR - 3.0, -POGO_H).transform(M)  # its pins + solder + wires
     m -= union([cyl(DOCK_MAG_D + 0.3, -DOCK_CLEAR - DOCK_MAG_T - 0.1, 0.5, sx * DOCK_MAG_X,
                     -BASE_W / 2 + DOCK_MAG_AT, seg=48) for sx in (-1, 1)]).transform(M)  # magnets, flush with the face
+    m -= lid_shape(0.0, -0.01, LID_T)  # recess for the lid
+    for sx in (-1, 1):
+        m -= cyl(INSERT_D, LID_T - 0.01, LID_T + INSERT_L, sx * LID_SCREW[0], LID_SCREW[1], seg=32)
     x0, x1, y0, y1, z0, z1 = xiao_pocket()
-    m -= box(x0, x1, y0, y1, -0.01, z1)  # XIAO pocket, open at the bottom: it goes in from below
+    m -= box(x0, x1, y0, y1, -0.01, z1)  # XIAO pocket: goes in from below, the lid closes it
     zc = XIAO_Z0 + XIAO_PCB + 3.26 / 2
     m -= box(-4.7, 4.7, y1 - 0.01, dock_back_face() + 0.5, zc - 1.8, zc + 1.8)  # USB-C hole (9.4 x 3.6)
     m -= box(-6.4, 6.4, dock_back_face() - 0.8, dock_back_face() + 0.5, zc - 3.6, zc + 3.6)  # plug overmould recess
     # wire groove (open at the bottom) from the XIAO to under the pogo pocket, room for the polyfuse
     py0, py1, pz = pogo_bottom()
-    m -= box(-PTC_W / 2 - 0.6, PTC_W / 2 + 0.6, py0 - 1.0, y0 + 0.5, -0.01, PTC_T + 1.4)
+    m -= box(-PTC_W / 2 - 0.6, PTC_W / 2 + 0.6, py0 - 1.0, y0 + 0.5, -0.01, LID_T + PTC_T + 1.0)
     m -= box(-3.0, 3.0, py0 - 1.0, py1 + 1.0, -0.01, pz + 0.5)  # up to the pins
     return m
+
+
+def lid_outline():
+    """The lid's footprint in dock coordinates: x, y ranges."""
+    py0, _, _ = pogo_bottom()
+    return -DOCK_W / 2 + 3.5, DOCK_W / 2 - 3.5, py0 - 3.0, dock_back_face() - 1.0
+
+
+def lid_shape(grow, z0, z1):
+    x0, x1, y0, y1 = lid_outline()
+    return rr_prism(x1 - x0 + 2 * grow, y1 - y0 + 2 * grow, 3.0, z0, z1, y=(y0 + y1) / 2)
+
+
+LID_SCREW = (DOCK_W / 2 - 8, None)  # x; y = the back feet (set below)
+
+
+def dock_lid():
+    m = lid_shape(-0.2, 0.0, LID_T - 0.02)
+    for sx in (-1, 1):
+        m -= cyl(SCREW_D, -0.01, LID_T + 0.1, sx * LID_SCREW[0], LID_SCREW[1], seg=32)
+        m -= cyl(HEAD_D, -0.01, HEAD_SINK, sx * LID_SCREW[0], LID_SCREW[1], seg=32)
+    return m
+
+
+def dock_screws():
+    """2 x M3 x 6 pan head through the lid into inserts in the dock; the back feet cover them."""
+    one = cyl(5.5, HEAD_SINK - 2.0, HEAD_SINK - 0.02, seg=32) + cyl(2.9, HEAD_SINK - 0.03, HEAD_SINK + 6.0, seg=24)
+    return union([one.translate((sx * LID_SCREW[0], LID_SCREW[1], 0)) for sx in (-1, 1)])
+
+
+def dock_inserts():
+    return union([cyl(4.6, LID_T + 0.02, LID_T + INSERT_L, sx * LID_SCREW[0], LID_SCREW[1], seg=32) for sx in (-1, 1)])
 
 
 def xiao_pocket():
@@ -446,7 +487,7 @@ def xiao_usb():
 
 def ptc():
     x0, x1, y0, y1, z0, z1 = xiao_pocket()
-    return box(-PTC_W / 2, PTC_W / 2, y0 - PTC_H - 1.0, y0 - 1.0, 0.4, 0.4 + PTC_T)
+    return box(-PTC_W / 2, PTC_W / 2, y0 - PTC_H - 1.0, y0 - 1.0, LID_T + 0.02, LID_T + PTC_T)
 
 
 def pogo_pins():
@@ -470,6 +511,9 @@ def dock_magnets():
     top = -DOCK_CLEAR - 0.02
     return union([cyl(DOCK_MAG_D, top - DOCK_MAG_T, top, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48)
                   for sx in (-1, 1)]).transform(dock_matrix())
+
+
+LID_SCREW = (DOCK_W / 2 - 8, dock_back_face() - 8)  # = the back feet
 
 
 # ── Stand-ins for the bought parts ──────────────────────────────────────────
@@ -552,14 +596,14 @@ def usb_c():
 
 
 def inserts():
-    """M3 heat-set inserts in the tray's corner bosses (melted into the 4.0 holes)."""
-    return union([cyl(4.6, Z_MID0 - INSERT_L, Z_MID0 - 0.02, CORNER * sx, CORNER * sy, seg=32)
+    """M3 heat-set inserts, melted into the ends of the top ring's hanging bosses."""
+    return union([cyl(4.6, Z_MID1 + 0.02, Z_MID1 + INSERT_L, CORNER * sx, CORNER * sy, seg=32)
                   for sx in (-1, 1) for sy in (-1, 1)])
 
 
 def screws():
-    """4 x M3 x 16 pan head: top ring -> pillar -> mid frame -> insert."""
-    one = cyl(5.5, BASE_H + 0.02, BASE_H + 2.0, seg=32) + cyl(2.9, BASE_H - 16.0, BASE_H + 0.03, seg=24)
+    """4 x M3 x 16 pan head from underneath: tray boss -> mid frame -> insert in the top ring. Feet over them."""
+    one = cyl(5.5, HEAD_SINK - 2.0, HEAD_SINK - 0.02, seg=32) + cyl(2.9, HEAD_SINK - 0.03, HEAD_SINK + 16.0, seg=24)
     return union([one.translate((CORNER * sx, CORNER * sy, 0)) for sx in (-1, 1) for sy in (-1, 1)])
 
 
@@ -624,7 +668,8 @@ COLOURS = {  # Shoko: white caps, slate 5425 C, aqua 2975 C
     "ring": "#f4f5f3", "base": "#62808f", "dock": "#dde5ed", "bezel": "#1c1f23",
     "pogo_pads": "#2a2c30", "pogo_pins": "#2a2c30", "dock_feet": "#2b2d31", "xiao": "#2f5d9e",
     "xiao_usb": "#c7cacd", "ptc": "#e3b23c", "knob_magnets": "#aeb4ba", "dock_magnets": "#aeb4ba",
-    "header_plug": "#f4c542", "base_top": "#62808f", "inserts": "#c9a64b", "screws": "#8c9196", "diode": "#3a3a3a",
+    "header_plug": "#f4c542", "base_top": "#62808f", "dock_lid": "#c7d0d8", "dock_screws": "#8c9196",
+    "dock_inserts": "#c9a64b", "inserts": "#c9a64b", "screws": "#8c9196", "diode": "#3a3a3a",
     "qwiic_1": "#2b2b2b", "qwiic_2": "#2b2b2b", "int_wire": "#f2f2f2", "lra_wires": "#c0392b", "sw_com": "#1b1b1b",
     "sw_no": "#8d99ae", "pogo_plus": "#d62828", "pogo_vbus": "#d62828", "pogo_gnd": "#1b1b1b", "bat_lead": "#d62828",
     "glass": "#08090b", "panel": "#15181c", "pcb": "#1b1e22", "pcb_parts": "#3b4650",
@@ -635,9 +680,9 @@ COLOURS = {  # Shoko: white caps, slate 5425 C, aqua 2975 C
 
 # Exploded view: how far each part moves up (mm)
 EXPLODE = {
-    "feet": -16, "base": 0, "usb_c": 0, "pogo_pads": -10, "knob_magnets": -10, "inserts": 14, "battery": 34,
+    "feet": -46, "screws": -26, "base": 0, "usb_c": 0, "pogo_pads": -10, "knob_magnets": -10, "inserts": 98, "battery": 34,
     "diode": 34, "mid_frame": 60, "switches": 60, "drv2605": 60, "plate": 88, "lra": 88, "tmag": 88,
-    "base_top": 110, "screws": 128, "bearing": 146, "steel": 156, "magnets_n": 156, "magnets_s": 156,
+    "base_top": 110, "bearing": 146, "steel": 156, "magnets_n": 156, "magnets_s": 156,
     "ring": 172, "bezel": 194, "header_plug": 188, "pcb_parts": 212, "pcb": 212, "panel": 212, "glass": 212,
 }
 
@@ -667,7 +712,8 @@ def main():
              "inserts": inserts(), "screws": screws(), "diode": diode()}
     M = dock_matrix()
     dock_parts = {"dock": dock(), "dock_feet": dock_feet(), "xiao": xiao(), "xiao_usb": xiao_usb(), "ptc": ptc(),
-                  "pogo_pins": pogo_pins(), "dock_magnets": dock_magnets()}
+                  "pogo_pins": pogo_pins(), "dock_magnets": dock_magnets(), "dock_lid": dock_lid(),
+                  "dock_screws": dock_screws(), "dock_inserts": dock_inserts()}
     for name, m in parts.items():
         tm(m).export(os.path.join(flat_dir, f"{name}.stl"))
         tm(m.transform(M)).export(os.path.join(dock_dir, f"{name}.stl"))
@@ -690,7 +736,8 @@ def main():
         "knob-press-plate": parts["plate"],
         "knob-ring": parts["ring"],
         "knob-bezel": parts["bezel"],
-        "dock": st,
+        "dock": st.rotate((180, 0, 0)),            # upside down: the 45-degree slot prints without support
+        "dock-lid": dock_parts["dock_lid"],
     }
     overhang = {}
     for name, m in prints.items():
@@ -719,13 +766,17 @@ def main():
              ("mid_frame", "plate"), ("tmag", "switches"), ("tmag", "drv2605"), ("tmag", "mid_frame"),
              ("tmag", "lra"), ("lra", "plate"), ("lra", "mid_frame"), ("drv2605", "switches"),
              ("drv2605", "battery"), ("switches", "battery"), ("diode", "base"), ("diode", "battery"),
-             ("switches", "base_top"), ("plate", "bearing")]
+             ("switches", "base_top"), ("plate", "bearing"), ("tmag", "base_top"), ("tmag", "base"),
+             ("tmag", "bezel"), ("screws", "base"), ("screws", "mid_frame"), ("screws", "feet"),
+             ("screws", "base_top"), ("feet", "knob_magnets")]
     checks = {f"{a} vs {b}": round((parts[a] ^ parts[b]).volume(), 2) for a, b in pairs}
     knob_all = union([parts[n].transform(M) for n in parts])
     for n, m in dock_parts.items():
         checks[f"{n} vs docked knob"] = round((m ^ knob_all).volume(), 2)
-    for n in ("xiao", "xiao_usb", "ptc", "pogo_pins", "dock_magnets"):
+    for n in ("xiao", "xiao_usb", "ptc", "pogo_pins", "dock_magnets", "dock_lid", "dock_screws"):
         checks[f"dock vs {n}"] = round((st ^ dock_parts[n]).volume(), 2)
+    for n in ("xiao", "ptc", "dock_screws", "dock_feet"):
+        checks[f"dock_lid vs {n}"] = round((dock_parts["dock_lid"] ^ dock_parts[n]).volume(), 2)
     checks["xiao vs ptc"] = round((dock_parts["xiao"] ^ dock_parts["ptc"]).volume(), 2)
     # the pins must reach the knob's half: touching (0 overlap) but not 0.2 mm short
     pads_docked = parts["pogo_pads"].transform(M)
@@ -793,7 +844,7 @@ def write_specs(out, names, info, wire_names=()):
         return [x]
 
     flat = [{"file": a + f"flat/{n}.stl", "color": COLOURS[n]} for n in names]
-    dock_names = ("dock", "dock_feet", "xiao", "xiao_usb", "ptc", "pogo_pins", "dock_magnets")
+    dock_names = ("dock", "dock_feet", "xiao", "xiao_usb", "ptc", "pogo_pins", "dock_magnets", "dock_lid", "dock_screws")
     dock_only = [{"file": a + f"dock/{n}.stl", "color": COLOURS[n]} for n in dock_names]
     docked = [{"file": a + f"dock/{n}.stl", "color": COLOURS[n]} for n in names] + dock_only
     sc = info["scene"]
@@ -820,12 +871,14 @@ def write_specs(out, names, info, wire_names=()):
         # The dock on its own, parts pulled out downwards (they go in from below / from the slot)
         "dock-exploded": dict(common, size=[1500, 1300], cameraOut="/out", shadow=110, parts=[
             {"file": a + "dock/dock.stl", "color": COLOURS["dock"]},
-            {"file": a + "dock/xiao.stl", "color": COLOURS["xiao"], "offset": [0, 0, -34]},
-            {"file": a + "dock/xiao_usb.stl", "color": COLOURS["xiao_usb"], "offset": [0, 0, -34]},
-            {"file": a + "dock/ptc.stl", "color": COLOURS["ptc"], "offset": [0, 0, -22]},
+            {"file": a + "dock/xiao.stl", "color": COLOURS["xiao"], "offset": [0, 0, -30]},
+            {"file": a + "dock/xiao_usb.stl", "color": COLOURS["xiao_usb"], "offset": [0, 0, -30]},
+            {"file": a + "dock/ptc.stl", "color": COLOURS["ptc"], "offset": [0, 0, -18]},
             {"file": a + "dock/pogo_pins.stl", "color": COLOURS["pogo_pins"], "offset": [0, -16, 16]},
             {"file": a + "dock/dock_magnets.stl", "color": COLOURS["dock_magnets"], "offset": [0, -28, 28]},
-            {"file": a + "dock/dock_feet.stl", "color": COLOURS["dock_feet"], "offset": [0, 0, -52]}],
+            {"file": a + "dock/dock_lid.stl", "color": COLOURS["dock_lid"], "offset": [0, 0, -46]},
+            {"file": a + "dock/dock_screws.stl", "color": COLOURS["dock_screws"], "offset": [0, 0, -58]},
+            {"file": a + "dock/dock_feet.stl", "color": COLOURS["dock_feet"], "offset": [0, 0, -70]}],
             views=[{"name": "dock-exploded", "dir": [-0.9, -0.75, 0.35], "zoom": 1.25, "ground": False}]),
         # Docked, cut through the middle: pins on pads, magnets on magnets, the XIAO and its groove
         "docked-cutaway": dict(common, size=[1400, 1000], parts=docked, shadow=110, views=[
@@ -856,51 +909,69 @@ def write_specs(out, names, info, wire_names=()):
             d_["opacity"] = opacity
         return d_
 
-    TRAY = ["base", "feet", "pogo_pads", "knob_magnets"]
-    INSIDE = ["inserts", "battery", "usb_c", "diode", "pogo_plus", "pogo_vbus", "pogo_gnd"]
+    TRAY = ["base", "pogo_pads", "knob_magnets"]
+    INSIDE = ["battery", "usb_c", "diode", "pogo_plus", "pogo_vbus", "pogo_gnd"]
     FRAME = ["mid_frame", "switches", "drv2605", "sw_com", "sw_no"]
     PLATE = ["plate", "tmag", "lra"]
     WIRES_UP = ["qwiic_1", "qwiic_2", "int_wire", "lra_wires", "bat_lead"]
+    TOP = ["base_top", "inserts"]
     RING = ["ring", "bearing", "magnets_n", "magnets_s", "steel"]
     SCREEN = ["glass", "panel", "pcb", "pcb_parts"]
     above = {"dir": [-0.62, -1.0, 0.85], "zoom": 0.9}
     below = {"dir": [0.35, -0.6, -1.0], "zoom": 0.85, "ground": False}
+    BASE_DONE = TRAY + INSIDE + FRAME + PLATE + WIRES_UP + TOP
     steps = [
-        ("steg-01", [P(n) for n in ["base"]] + [P("pogo_pads", (0, 0, -16)), P("knob_magnets", (0, 0, -16)),
-                                                 P("feet", (0, 0, -30))], below),
-        ("steg-02", [P(n) for n in TRAY] + [P("inserts", (0, 0, 16)), P("battery", (0, 0, 34)),
-                                            P("diode", (0, 0, 24)), P("pogo_plus", (0, 0, 24)),
-                                            P("pogo_vbus", (0, 0, 24)), P("pogo_gnd", (0, 0, 24)),
-                                            P("usb_c", (0, 16, 0))], above),
+        # 1 the tray from below: magnets + the flat pogo half
+        ("steg-01", [P("base"), P("pogo_pads", (0, 0, -16)), P("knob_magnets", (0, 0, -16))], below),
+        # 2 inside the tray: battery, diode + charging wires, (USB-C)
+        ("steg-02", [P(n) for n in TRAY] + [P("battery", (0, 0, 34)), P("diode", (0, 0, 24)),
+                                            P("pogo_plus", (0, 0, 24)), P("pogo_vbus", (0, 0, 24)),
+                                            P("pogo_gnd", (0, 0, 24)), P("usb_c", (0, 16, 0))], above),
+        # 3 the mid frame: switches + DRV
         ("steg-03", [P("mid_frame"), P("switches", (0, 0, 16)), P("drv2605", (0, 0, 16))],
          {"dir": [-0.55, -1.0, 1.1], "zoom": 0.85}),
+        # 4 the frame into the tray
         ("steg-04", [P(n) for n in TRAY + INSIDE] + [P(n, (0, 0, 34)) for n in FRAME], above),
+        # 5 under the press plate: TMAG + LRA
         ("steg-05", [P("plate"), P("tmag", (0, 0, -14)), P("lra", (0, 0, -14))],
          {"dir": [0.45, -0.75, -1.0], "zoom": 0.8, "ground": False}),
+        # 6 the plate onto the switches, wires connected
         ("steg-06", [P(n) for n in TRAY + INSIDE + FRAME] + [P(n, (0, 0, 30)) for n in PLATE] +
          [P(n) for n in WIRES_UP], above),
-        ("steg-07", [P(n) for n in TRAY + INSIDE + FRAME + PLATE + WIRES_UP] +
-         [P("base_top", (0, 0, 22)), P("screws", (0, 0, 40))], above),
-        ("steg-08", [P("ring"), P("bearing", (0, 0, -18)), P("magnets_n", (0, 0, -9)), P("magnets_s", (0, 0, -9)),
+        # 7 the top ring from below: melt the 4 inserts into its corner bosses
+        ("steg-07", [P("base_top"), P("inserts", (0, 0, -14))],
+         {"dir": [0.4, -0.7, -1.0], "zoom": 0.8, "ground": False}),
+        # 8 the top ring on
+        ("steg-08", [P(n) for n in TRAY + INSIDE + FRAME + PLATE + WIRES_UP] + [P(n, (0, 0, 22)) for n in TOP], above),
+        # 9 screws from underneath, feet over them
+        ("steg-09", [P(n) for n in BASE_DONE] + [P("screws", (0, 0, -20)), P("feet", (0, 0, -40))], below),
+        # 10 the ring from below: bearing, 24 magnets, steel balls
+        ("steg-10", [P("ring"), P("bearing", (0, 0, -18)), P("magnets_n", (0, 0, -9)), P("magnets_s", (0, 0, -9)),
                      P("steel", (0, 0, -26))], {"dir": [0.35, -0.65, -1.0], "zoom": 0.85, "ground": False}),
-        ("steg-09", [P(n) for n in TRAY + INSIDE + FRAME + PLATE + WIRES_UP + ["base_top", "screws"]] +
-         [P(n, (0, 0, 30)) for n in RING], above),
-        ("steg-10", [P(n) for n in TRAY + INSIDE + FRAME + PLATE + WIRES_UP + ["base_top", "screws"] + RING] +
+        # 11 the ring onto the post
+        ("steg-11", [P(n) for n in BASE_DONE + ["screws", "feet"]] + [P(n, (0, 0, 30)) for n in RING], above),
+        # 12 plug, bezel, screen
+        ("steg-12", [P(n) for n in BASE_DONE + ["screws", "feet"] + RING] +
          [P("header_plug", (0, 0, 22)), P("bezel", (0, 0, 22))] + [P(n, (0, 0, 44)) for n in SCREEN], above),
     ]
     for name, parts_, view in steps:
         specs[name] = dict(common, size=[1400, 1100], shadow=150, parts=parts_, views=[dict(view, name=name)])
-    specs["steg-10"]["decals"] = decal("flat", 44.0)
-    # the dock: XIAO, polyfuse and feet from below; then the pins and magnets into the slanted face
-    DOCK_IN = ["dock", "xiao", "xiao_usb", "ptc", "dock_feet"]
+    specs["steg-12"]["decals"] = decal("flat", 44.0)
+    # the dock, from below: inserts, XIAO, polyfuse; then the lid, its screws and the feet; then the face
+    dock_below = {"dir": [0.5, 0.7, -1.0], "zoom": 0.95, "ground": False}
     specs["dock-steg-01"] = dict(common, size=[1400, 1100], shadow=150, parts=[
-        P("dock", where="dock"), P("xiao", (0, 0, -24), "dock"), P("xiao_usb", (0, 0, -24), "dock"),
-        P("ptc", (0, 0, -14), "dock"), P("dock_feet", (0, 0, -36), "dock")],
-        views=[{"name": "dock-steg-01", "dir": [0.5, 0.7, -1.0], "zoom": 0.95, "ground": False}])
+        P("dock", where="dock"), P("dock_inserts", (0, 0, -8), "dock"), P("xiao", (0, 0, -20), "dock"),
+        P("xiao_usb", (0, 0, -20), "dock"), P("ptc", (0, 0, -14), "dock")],
+        views=[dict(dock_below, name="dock-steg-01")])
+    specs["dock-steg-02"] = dict(common, size=[1400, 1100], shadow=150, parts=[
+        P(n, where="dock") for n in ("dock", "dock_inserts", "xiao", "xiao_usb", "ptc")] + [
+        P("dock_lid", (0, 0, -14), "dock"), P("dock_screws", (0, 0, -26), "dock"), P("dock_feet", (0, 0, -36), "dock")],
+        views=[dict(dock_below, name="dock-steg-02")])
     nrm = [0.0, -math.sin(math.radians(DOCK_ANGLE)), math.cos(math.radians(DOCK_ANGLE))]
-    specs["dock-steg-02"] = dict(common, size=[1400, 1100], shadow=150, parts=[P(n, where="dock") for n in DOCK_IN] + [
+    specs["dock-steg-03"] = dict(common, size=[1400, 1100], shadow=150, parts=[
+        P(n, where="dock") for n in ("dock", "xiao", "xiao_usb", "ptc", "dock_lid", "dock_screws", "dock_feet")] + [
         P("pogo_pins", [14 * v for v in nrm], "dock"), P("dock_magnets", [14 * v for v in nrm], "dock")],
-        views=[{"name": "dock-steg-02", "dir": [-0.75, -1.0, 0.9], "zoom": 0.95}])
+        views=[{"name": "dock-steg-03", "dir": [-0.75, -1.0, 0.9], "zoom": 0.95}])
 
     for name, s in specs.items():
         with open(os.path.join(out, f"spec-{name}.json"), "w") as f:

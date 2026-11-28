@@ -36,7 +36,9 @@ KNOB = [  # (KNOB.md row or None, English, Swedish, parts)
     (9, "USB-C extension, in the back", "USB-C-förlängning, i baksidan", ["usb_c"]),
     (14, "Pogo pads, flat half (charging)", "Pogo-hona, flat (laddningen)", ["pogo_pads"]),
     (13, "2 magnets 10 x 1.6, flush", "2 magneter 10 × 1,6, jäms med botten", ["knob_magnets"]),
-    (10, "4 silicone feet", "4 silikonfötter", ["feet"]),
+    (None, "4 x M3 x 16 from below, into inserts in the top ring", "4 skruvar M3 × 16 underifrån, in i toppringens insatser", ["screws"]),
+    (None, "Top ring (printed), 4 inserts in its bosses", "Toppringen (utskriven), 4 insatser i dess klackar", ["base_top", "inserts"]),
+    (10, "4 silicone feet, over the screw heads", "4 silikonfötter, över skruvskallarna", ["feet"]),
 ]
 DOCK = [
     (None, "Dock (printed)", "Dockan (utskriven)", ["dock"]),
@@ -44,6 +46,8 @@ DOCK = [
     (13, "2 magnets 10 x 1.6, under the face", "2 magneter 10 × 1,6, under ytan", ["dock_magnets"]),
     (None, "Polyfuse 0.75 A, in the groove", "Polyswitch 0,75 A, i spåret", ["ptc"]),
     (None, "XIAO nRF52840 (the hub), USB-C out the back", "XIAO nRF52840 (hubben), USB-C bakåt", ["xiao", "xiao_usb"]),
+    (None, "Lid: holds the XIAO and the fuse in", "Locket: håller XIAO:n och säkringen på plats", ["dock_lid"]),
+    (None, "2 x M3 x 6, under the back feet", "2 skruvar M3 × 6, under bakre fötterna", ["dock_screws"]),
     (None, "4 silicone feet", "4 silikonfötter", ["dock_feet"]),
 ]
 
