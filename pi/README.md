@@ -474,4 +474,4 @@ pi/tools/vault-test.sh   # 41 checks: PINs, waits, erase, tampering, a pulled pl
    keys, the vault key); the vault waits for it. The passthrough (the
    keyboard link, above) is built and waits for its first live test.
 2. A read-only system, so pulling the plug can never damage it.
-3. A real Shelly bulb for the Lights page, and the case (`case/deck/`).
+3. A real Shelly bulb for the Lights page, and the case (`3dprints/old/deck/`).

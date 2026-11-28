@@ -6,7 +6,7 @@ Untracking is a git step, so it's yours:
 
 ```bash
 cd /srv/mergerfs/pool/VARIOUS/keyboard/CYBER60
-git rm -r --cached pi/draw draw/shoko case/3d/renders case/deck/renders todo
+git rm -r --cached pi/draw draw/shoko 3dprints/3d/renders 3dprints/old/deck/renders todo
 git add -u
 git add .gitignore img/
 git status

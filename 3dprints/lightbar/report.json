@@ -1,0 +1,126 @@
+{
+ "wire_hole": {
+  "w": 10,
+  "h": 4.5,
+  "y": -2.0,
+  "z": -0.5,
+  "angle": 105
+ },
+ "radar_bay": {
+  "flat_face_from_axis_mm": 9.2,
+  "inner_flat_mm": 6.8,
+  "bore_width_at_inner_flat_mm": 21.28,
+  "outer_flat_width_mm": 23.72,
+  "board_plus_rails_mm": 19.5,
+  "board_x_range": [
+   -381.6,
+   -359.2
+  ],
+  "stop_x": [
+   -359.2,
+   -358.0
+  ],
+  "air_gap_mm": 1.2,
+  "window_insert_mm": [
+   23.6,
+   16.0,
+   1.2
+  ],
+  "opening_mm": [
+   19.0,
+   13.0
+  ]
+ },
+ "parts_mm": {
+  "pod": [
+   96.5,
+   30.0,
+   30.0
+  ],
+  "cap": [
+   10.0,
+   30.0,
+   30.0
+  ],
+  "tube175": [
+   175.0,
+   30.0,
+   30.0
+  ],
+  "diffuser_full": [
+   700.0,
+   17.04,
+   17.04
+  ],
+  "diffuser_piece": [
+   233.33,
+   22.5,
+   1.6
+  ]
+ },
+ "pod_watertight": true,
+ "cap_watertight": true,
+ "pod_volume_cm3": 19.64,
+ "bore_fit": {
+  "18.0 mm wide board": "14.0 mm tall max",
+  "20.0 mm wide board": "12.5 mm tall max"
+ },
+ "hardware_row_length_mm": 77.6,
+ "pod_interior_length_mm": 84.0,
+ "hardware_standins": {
+  "ESP32-C3-Zero stacked over the level-shifter perfboard (5 + 7 tall)": [
+   30.0,
+   18.0,
+   12.0
+  ],
+  "polyfuse + 470 uF cap + 100 nF": [
+   14.0,
+   18.0,
+   13.0
+  ]
+ },
+ "usb_c_hole_mm": [
+  9.4,
+  3.6
+ ],
+ "bar_tube_run_mm": 704.0,
+ "bar_with_pod_mm": 798.0,
+ "diffuser_mm": 700.0,
+ "hardware_x": {
+  "radar": [
+   -381.6,
+   -359.2
+  ],
+  "c3_stack": [
+   -413.6,
+   -383.6
+  ],
+  "fuse_group": [
+   -429.6,
+   -415.6
+  ],
+  "cap_plug_ends_at": -436.0,
+  "spare_mm": 6.4
+ },
+ "overlaps_mm3": {},
+ "assembled_x_range": [
+  -446.0,
+  352.0
+ ],
+ "plate3_overlaps": [],
+ "plate3_on_bed": {
+  "POD": 0.0,
+  "CAP": 0.0,
+  "D1": 0.0,
+  "D2": 0.0,
+  "D3": 0.0,
+  "WIN": 0.0
+ },
+ "plate3_inside_256": true,
+ "3mf_reload_geometries": 11,
+ "3mf_plates": {
+  "1": 2,
+  "2": 2,
+  "3": 6
+ }
+}

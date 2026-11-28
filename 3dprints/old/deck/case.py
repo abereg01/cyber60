@@ -761,7 +761,7 @@ def main():
     print(json.dumps(report, indent=1))
 
 
-# ── Render specs for case/3d/tools/render.js ─────────────────────────────────
+# ── Render specs for 3dprints/3d/tools/render.js ─────────────────────────────────
 
 IVORY, GLASS, BOARD, DARK = "#ebe5d8", "#101317", "#2f6b43", "#34373c"
 

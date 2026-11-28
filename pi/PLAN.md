@@ -7,7 +7,7 @@ the one flashed on 11-05 is kept as `cyber60-pi-20261105.uf2`). Coming back
 means: flash `reset-cyber60.uf2`, then `cyber60-pi.uf2`, and pair again.
 
 Written 2026-11-03 for the agent that starts the work. **The case comes first**
-(`case/deck/PLAN.md`). This file is everything else from the user's latest
+(`3dprints/old/deck/PLAN.md`). This file is everything else from the user's latest
 todo, which is quoted at the bottom. Finished points are removed from this
 file as they are done (user, 2026-11-05). The repo's `todo` file is an older
 version: go by the copy here.
@@ -113,7 +113,7 @@ Then fix in batches with the live loop.
 
 ---
 
-## Appendix: the user's todo as of 2026-11-03 (verbatim, measurements moved to `case/deck/PLAN.md`)
+## Appendix: the user's todo as of 2026-11-03 (verbatim, measurements moved to `3dprints/old/deck/PLAN.md`)
 
 > You should be able to reach it on wifi now. Please ask me to try new features and fixes as we go, and I can tell you when they work or not.
 >

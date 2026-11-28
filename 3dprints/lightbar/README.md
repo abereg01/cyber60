@@ -1,6 +1,8 @@
 # Monitor light bar, 700 mm (for the 49" super-wide)
 
-> **2026-11-20: the strip is a 5 V SK6812 RGBW (one data wire, 60 LED/m, IP30).** Wiring, fit and firmware below are updated for it. The pod geometry did not change.
+> **2026-11-28: the pod now holds a presence radar (Hi-Link LD2410C)** behind a white window on its flat face, and grew 64 → 92 mm (bar 798 mm overall). The step-by-step build guide, in Swedish, with wiring pictures: [`guides/lightbar/`](../../guides/lightbar/README.md).
+>
+> 2026-11-20: the strip is a 5 V SK6812 RGBW (one data wire, 60 LED/m, IP30).
 
 Our version of *DIY Monitor Light Bar* by Made by Jade
 ([video](https://www.youtube.com/watch?v=Z6de5To7LlU), MakerWorld model, personal
@@ -8,8 +10,8 @@ use): a diffuser-lit LED bar on a hinged arm that hangs on the back of the monit
 top. Here it is **700 mm** instead of 350, runs on **USB-C**, and is meant to be
 steered by the KNOB over Bluetooth (brightness, white temperature, colour).
 
-**Status (2026-11-19): print files and parts list only.** Nothing is bought or
-printed. No firmware yet (see the end).
+**Status (2026-11-28): print files, parts list and build guide.** Nothing is
+printed. Firmware v0.2 drives the light; the radar is wired but not read yet (v0.3).
 
 ## Her files are not in this repo
 
@@ -28,14 +30,14 @@ stretched. Only what is ours is tracked: `lightbar.py`, `build.sh`, this README 
 | Tube run | 354 mm (100 + 150 + 102 pieces) | **704 mm**: her 100, **+175**, her 150 (the mount, now at the middle), **+175**, her 102 (closed end) |
 | Joiners | 2 | **4** (her 10 mm plug, same part) |
 | Diffuser | 350 × 22.5 × 1.6 flat plate | **700 mm**; printed as 3 × 233.3 mm, plus one 700 mm STL if you cut it from sheet instead |
-| Left end | small cap | **Controller pod**: same outline, hollow, 64 mm long, wire hole into the tube; **USB-C cap** closes its end |
+| Left end | small cap | **Controller pod**: same outline, hollow, **92 mm** long (64 before the radar), wire hole into the tube, **radar bay + window** on the flat face; **USB-C cap** closes its end |
 | Encoder | on her build | not built, the knob does the steering |
 | Mount (clip, arm, M3 hinge) | | **unchanged** |
 
 The two new tube pieces are her 100 mm plain piece stretched to 175 mm. They share
 her profile, so the diffuser channel lines up. The lit part is the tube run
-(704 mm, diffuser 700 mm). **With the pod the whole thing is 770 mm** (704 + 64 + 2)
-end to end; the pod is a dark stub at the left end.
+(704 mm, diffuser 700 mm). **With the pod the whole thing is 798 mm** (704 + 92 + 2)
+end to end; the pod is a dark stub at the left end with a small white window.
 
 ## Files
 
@@ -43,7 +45,9 @@ end to end; the pod is a dark stub at the left end.
 |---|---|---|
 | `lightbar-pod.stl` | Controller pod (print standing, open end down) | no (her cap plug) |
 | `lightbar-cap.stl` | USB-C end cap (print flange down) | no (her outline) |
-| `Monitor_Light_Bar-700.3mf` | Her project made 700 mm: plate 1 tubes (her 3 + 2 new), plate 2 mount + 4 joiners, plate 3 pod + cap + 3 diffusers | no (her geometry) |
+| `lightbar-radar-window.stl` | Radar window, 23.6 × 16.0 × 1.2 mm, print flat in the **diffuser's white/natural** filament (black is often carbon-filled and soaks up 24 GHz) | no (kept with the rest) |
+| `Monitor_Light_Bar-700.3mf` | Her project made 700 mm: plate 1 tubes (her 3 + 2 new), plate 2 mount + 4 joiners, plate 3 pod + cap + radar window + 3 diffusers (fixed 2026-11-28: the pod and cap used to stand on the diffusers) | no (her geometry) |
+| `renders/` | `pod-window`, `pod-cutaway`, `pod-exploded` (cropped copies go to the guide) | no (rebuilt) |
 | `lightbar-tube-175.stl`, `lightbar-diffuser-233.stl`, `Monitor+Light+Bar+-+Diffuser-700.stl` | The pieces on their own, for any slicer | no |
 | `lightbar.py`, `build.sh`, `report.json` | Generator, runner, checks | yes |
 
@@ -59,9 +63,15 @@ and the diffuser, so **no electronics go in the tube**. They go in the pod, a
 round bore of about 23 mm inside (wall 2.4 mm):
 
 - at 18 mm board width the bore is 14 mm tall; at 20 mm width 12.5 mm
-- **ESP32-C3-Zero stacked over a small perfboard** (5 + 7 mm tall, 30 × 18 mm) with the **74AHCT125 level
-  shifter (DIP-14, 19 × 7.6 mm), the 330 Ω and the 10 kΩ**, and a **polyfuse + 1000 µF + 100 nF** group (14 × 18 mm, 13 mm tall): 44 mm of
-  the 56 mm usable length, so about 12 mm is left for wire loops
+- **From the floor out:** 6 mm for the strip's wires to turn, the **radar** (22.4 mm bay
+  against the flat face, held by two rails and a stop), the **ESP32-C3-Zero back to back with
+  the level-shifter perfboard** (30 × 18 × 12), the **power block** (polyfuse 2.5 A + 470 µF +
+  100 nF, 18 × 10 perfboard), then the cap. `report.json` → `hardware_x` has the positions;
+  6.4 mm spare at the cap end
+- **Radar window:** the flat face is 9.2 mm from the axis (its corners stick out 1.4 mm more).
+  Outer recess 24 × 16.4 × 1.2 for the insert, a 19 × 13 opening through the 1.2 mm frame left
+  behind; the radar board rests on that frame, so it sits 1.2 mm behind the insert. The bore is
+  21.3 mm wide at the inner flat; board + rails need 19.5
 - **USB-C**: a 9.4 × 3.6 mm hole (jack shell 8.94 × 3.26 + fit) in the cap, long side
   parallel to the diffuser face. The 6-pin breakout is glued behind the hole, jack
   flush with the outside, and its body sits inside the cap's ring
@@ -72,15 +82,22 @@ round bore of about 23 mm inside (wall 2.4 mm):
 caliper (the C3-Zero is listed as 23.5 × 18 mm), and the breakout's size, which
 the model does not use (it is glued, so it only has to fit in the ring).
 
-### Wiring (5 V, SK6812 RGBW, one data wire)
+### Wiring (5 V, SK6812 RGBW, one data wire, radar)
+
+The full, checked version with perfboard layouts is the Swedish guide
+([`guides/lightbar/`](../../guides/lightbar/README.md)); this is the summary. **Changed
+2026-11-28:** the unused gates 2–4 are tied to GND (inputs and /OE), so their outputs just
+drive low, which made the perfboard layout simpler. Radar: VCC 5 V, GND, TX → C3 GPIO3,
+RX ← GPIO4, OUT → GPIO5 (all on the C3-Zero's left edge; GPIO2/8/9 are strapping pins).
 
 ```
-USB-C 5 V -> polyfuse 3 A -> 5 V rail (1000 uF + 100 nF) -> strip +5V,  C3 "5V",  74AHCT125 pin 14 (VCC)
+USB-C 5 V -> polyfuse 2.5 A -> 5 V rail (470 uF + 100 nF) -> strip +5V,  C3 "5V",  74AHCT125 pin 14 (VCC),  radar VCC
 C3 GPIO0 -> 74AHCT125 pin 2 (1A)        pin 1 (1OE) -> GND,   pin 7 -> GND
          10 k from pin 2 to GND (keeps the input quiet while the C3 boots)
 74AHCT125 pin 3 (1Y) -> 330 R -> strip DIN
 GND: USB-C board, C3, 74AHCT125 and the strip's GND all joined
-unused gates 2-4: /OE pins 4, 10, 13 to +5 V, inputs 5, 9, 12 to GND, outputs 6, 8, 11 left open
+unused gates 2-4: /OE pins 4, 10, 13 and inputs 5, 9, 12 to GND, outputs 6, 8, 11 left open
+radar LD2410C: VCC 5 V, GND, TX -> C3 GPIO3, RX <- GPIO4, OUT -> GPIO5
 ```
 
 Pin numbers are for the 14-pin DIP SN74AHCT125N (/OE is active low, so gate 1 is enabled by
@@ -126,9 +143,12 @@ the tubes** before gluing.
 
 ## What this still needs (not done)
 
-1. A **Light** mode on the KNOB: the S3 as BLE central, ring = `Step` writes,
-   tap = `mode`. The knob firmware doesn't exist yet; the spec's last section says what
-   it should do.
-2. BLE OTA, and pairing if it ever matters.
-3. A monitor check: a 1000R curved 49" means about 62 mm of sag over 704 mm. The bar hangs
+1. **Radar + presence (v0.3):** read the LD2410C on UART1 (GPIO3/4, 256000 baud), fuse it
+   with key/knob activity from the dock, switch the Shelly plug and ask the dock for Win+L.
+   Log-only for the first week.
+2. **The bar joins the dock** as a third ZMK half (the dock is the hub since 2026-11-28), so the
+   knob's Light mode goes through the dongle instead of a direct knob → bar link; the BLE spec
+   changes with it.
+3. BLE OTA, and pairing if it ever matters.
+4. A monitor check: a 1000R curved 49" means about 62 mm of sag over 704 mm. The bar hangs
    behind the top edge and shines down, so it still works, but check the look.

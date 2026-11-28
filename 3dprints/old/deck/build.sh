@@ -9,13 +9,13 @@
 # case.py holds every dimension and tolerance. Change it, rerun, and check
 # report.json: every "vs" check must stay 0 (no part touches another part or
 # the stand-ins for the display, Pi, plug, cable, screws and SD card).
-# Tools (Dockerfile, render.js) are shared with the Shoko case in ../3d/tools.
+# Tools (Dockerfile, render.js) are shared with the Shoko case in ../../3d/tools.
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-TOOLS=$HERE/../3d/tools
+TOOLS=$HERE/../../3d/tools
 WORK=${DECK_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/deck}/case
-UI=${DECK_UI:-$HERE/../../img} # the screen picture on the glass: img/0-base-idle.png
+UI=${DECK_UI:-$HERE/../../../img} # the screen picture on the glass: img/0-base-idle.png
 export DOCKER_CONFIG=${DOCKER_CONFIG:-/srv/mergerfs/pool/docker/appdata/.docker-config}
 
 docker image inspect cadtools:local >/dev/null 2>&1 ||

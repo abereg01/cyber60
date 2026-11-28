@@ -98,8 +98,8 @@ display's driver board within the Pi's footprint, a straight USB-C plug of
 
 ## How it's made
 
-Like the Prospector's keycap case (`case/3d/`), and sharing its tools in
-`case/3d/tools/`: a parametric `case.py` (manifold3d) and `build.sh` in the
+Like the Prospector's keycap case (`3dprints/3d/`), and sharing its tools in
+`3dprints/3d/tools/`: a parametric `case.py` (manifold3d) and `build.sh` in the
 `cadtools:local` Docker image; renders through the same Chromium + three.js
 path.
 
