@@ -53,15 +53,20 @@ HW = {"ESP32-C3-Zero stacked over the level-shifter perfboard (5 + 7 tall)": (30
       "polyfuse + 470 uF cap + 100 nF": (14.0, 18.0, 13.0)}
 # Radar bay (Hi-Link LD2410C: 22 x 16 mm board, about 4.5 mm thick with parts; check yours)
 RADAR_L, RADAR_W, RADAR_T = 22.0, 16.0, 4.5
+# Where the radar looks, as an angle in the bar's cross-section: 180 = straight forward, 270 = straight
+# down. The light (the flat diffuser face) points at 225. With the light aimed at the keyboard you sit
+# about 35-40 degrees above the light's line, so the radar is turned that much towards you (2026-11-28,
+# was 225 = along the light). The board is placed by a search: as far out as fits the bore.
+RADAR_AIM = 190.0
 WIRE_GAP = 6.0            # floor -> radar stop: room for the strip's wires to turn
-STOP_T, STOP_H = 1.2, 1.2 # stop rib: thickness along the bar, height off the flat
-RAIL_W, RAIL_H = 1.4, 3.0 # side rails standing off the inside of the flat face
-RAIL_CLEAR = 0.35         # per side, board to rail
+STOP_T = 1.2              # stop rib along the bar
+FRAME_T = 1.2             # the frame the board's face rests on
+FIN_T = 1.6               # side fins: hold the board's long edges and tie the frame to the pod wall
+RAIL_CLEAR = 0.35         # per side, board to fin
 SLOT_L = RADAR_L + 0.4    # bay length (board + clearance)
-WIN_OPEN = (19.0, 13.0)   # through-opening (along the bar, across); the board rests on the frame round it
-WIN_RECESS = (24.0, 16.4) # outer recess for the insert (along, across); the flat face is 18.4 wide
-WIN_T = 1.2               # insert thickness = recess depth; the frame left behind is also 1.2 (= the air gap)
-WIN_CLEAR = 0.2           # insert fit, per side
+WIN_OPEN = (19.0, 13.0)   # the frame's opening in front of the antennas (along the bar, across)
+WIN_LEN, WIN_HALF, WIN_TAPER = 20.0, 7.0, 0.25  # the window cut in the pod wall: length, half-width at the frame, widening
+WIN_CLEAR = 0.2           # window plug fit, per side
 
 # ------------------------------------------------------------------ helpers
 z3 = zipfile.ZipFile(f"{IN}/Monitor_Light_Bar.3mf")
@@ -161,18 +166,14 @@ if best is not None:
 assert best is not None, "no free slot for the wire hole"
 
 # ------------------------------------------------------------ the radar bay
-# Local frame on the flat face: u = outward normal of the flat (the light's
-# direction, -y-z diagonal), v = across the flat, x = along the bar.
-NY, NZ = -np.sqrt(0.5), -np.sqrt(0.5)
-TY, TZ = np.sqrt(0.5), -np.sqrt(0.5)
-# outer flat face: where the centre line meets the outline (its corners stick out 1.4 mm
-# further, so the max over the outline would be wrong)
-FLAT_OUT = float(Point(0, 0).distance(outline.exterior.intersection(LineString([(0, 0), (20 * NY, 20 * NZ)]))))
-FLAT_IN = FLAT_OUT - POD_WALL                                                 # inner flat face
+# Local frame: u = along the radar's aim (from the bar's axis), v = across the board, x = along the bar.
+_a = np.radians(RADAR_AIM)
+NY, NZ = float(np.cos(_a)), float(np.sin(_a))
+TY, TZ = -NZ, NY
 
 
 def lbox(x0, x1, u0, u1, v0, v1):
-    """Box given in the flat-face frame, returned in bar coordinates."""
+    """Box given in the radar frame, returned in bar coordinates."""
     b = trimesh.creation.box(extents=[x1 - x0, u1 - u0, v1 - v0])
     b.apply_translation([(x0 + x1) / 2, (u0 + u1) / 2, (v0 + v1) / 2])
     M = np.eye(4)
@@ -182,37 +183,82 @@ def lbox(x0, x1, u0, u1, v0, v1):
     return b
 
 
+def uv(u, v):
+    return (u * NY + v * TY, u * NZ + v * TZ)
+
+
+def fbox(angle, x0, x1, u0, u1, v0, v1):
+    """Box in a frame turned to `angle` (the hardware stand-ins sit square to the flat face, 225)."""
+    a = np.radians(angle)
+    b = trimesh.creation.box(extents=[x1 - x0, u1 - u0, v1 - v0])
+    b.apply_translation([(x0 + x1) / 2, (u0 + u1) / 2, (v0 + v1) / 2])
+    M = np.eye(4)
+    M[1, 1:3] = [np.cos(a), -np.sin(a)]
+    M[2, 1:3] = [np.sin(a), np.cos(a)]
+    b.apply_transform(M)
+    return b
+
+
+# place the board: the face as far out along the aim as the bore allows
+fit = bore.buffer(-RAIL_CLEAR)
+D_FACE = V_OFF = None
+for d in np.arange(12.0, 2.0, -0.1):
+    for off in np.arange(-6.0, 6.01, 0.25):
+        poly = Polygon([uv(d, off - RADAR_W / 2), uv(d, off + RADAR_W / 2), uv(d - RADAR_T, off + RADAR_W / 2),
+                        uv(d - RADAR_T, off - RADAR_W / 2)])
+        if fit.contains(poly):
+            D_FACE, V_OFF = float(d), float(off)
+            break
+    if D_FACE is not None:
+        break
+assert D_FACE is not None, "the radar board does not fit at this aim"
+
 stop_x1 = x_disc0 - WIRE_GAP                 # stop rib, floor side
 stop_x0 = stop_x1 - STOP_T
 bay_x1, bay_x0 = stop_x0, stop_x0 - SLOT_L   # where the board lies
 xc = (bay_x0 + bay_x1) / 2
-half_w = RADAR_W / 2 + RAIL_CLEAR
-solid = extrude_x(outline, x_pod0, x_disc0)  # clip anything added to the pod's own outline
-adds = [lbox(stop_x0, stop_x1, FLAT_IN - STOP_H, FLAT_IN + 1.0, -half_w, half_w)]
-for s in (-1, 1):
-    v0, v1 = sorted((s * half_w, s * (half_w + RAIL_W)))
-    adds.append(lbox(bay_x0, stop_x1, FLAT_IN - RAIL_H, FLAT_IN + 1.0, v0, v1))
-for a in adds:
-    pod = boolean(pod, boolean(a, solid, "intersection"), "union")
-# window: outer recess for the insert, then the opening through the frame
-rl, rw = WIN_RECESS
-pod = boolean(pod, lbox(xc - rl / 2, xc + rl / 2, FLAT_OUT - WIN_T, FLAT_OUT + 1.0, -rw / 2, rw / 2), "difference")
+VH = RADAR_W / 2 + RAIL_CLEAR                # half the channel between the fins
+VO = VH + FIN_T
+solid = extrude_x(outline, x_pod0, x_disc0)  # clip everything added to the pod's own outline
+U_OUT = 18.0                                 # beyond the pod's outside: clipped
 ol, ow = WIN_OPEN
-pod = boolean(pod, lbox(xc - ol / 2, xc + ol / 2, FLAT_IN - 0.5, FLAT_OUT, -ow / 2, ow / 2), "difference")
-# the insert, in place (for the checks and renders) and flat (the print file)
-win_in_place = lbox(xc - rl / 2 + WIN_CLEAR, xc + rl / 2 - WIN_CLEAR, FLAT_OUT - WIN_T, FLAT_OUT,
-                    -rw / 2 + WIN_CLEAR, rw / 2 - WIN_CLEAR)
-window = trimesh.creation.box(extents=[rl - 2 * WIN_CLEAR, rw - 2 * WIN_CLEAR, WIN_T])
-# chord of the bore along the inner flat, and at the rails' tips: the board must fit across
-chord = lambda u: bore.intersection(LineString([(u * NY - 30 * TY, u * NZ - 30 * TZ), (u * NY + 30 * TY, u * NZ + 30 * TZ)])).length
+frame = lbox(bay_x0, stop_x1, D_FACE, D_FACE + FRAME_T, V_OFF - VO, V_OFF + VO)
+frame = boolean(frame, lbox(xc - ol / 2, xc + ol / 2, D_FACE - 1, D_FACE + FRAME_T + 1, V_OFF - ow / 2, V_OFF + ow / 2), "difference")
+adds = [frame, lbox(stop_x0, stop_x1, D_FACE - 2.0, D_FACE + FRAME_T, V_OFF - VO, V_OFF + VO)]   # + the stop
+for sgn in (-1, 1):
+    v0, v1 = sorted((V_OFF + sgn * VH, V_OFF + sgn * VO))
+    fin = lbox(bay_x0, stop_x1, D_FACE - 3.0, U_OUT, v0, v1)
+    # a 45-degree underside towards the wall, so the fin grows out of the wall when the pod prints standing
+    root = lbox(bay_x0 - (U_OUT - (D_FACE - 3.0)), bay_x0 + 0.01, U_OUT - 0.5, U_OUT, v0, v1)
+    wedge = trimesh.convex.convex_hull(np.vstack([fin.vertices, root.vertices]))
+    # keep clear of the C3 stack that sits just past the bay (same stand-in as below, + 0.4)
+    keep = fbox(225, bay_x0 - 2.0 - 30.0 - 0.4, bay_x0 - 2.0 + 0.4, -7.4, 5.4, -9.4, 9.4)
+    adds.append(boolean(wedge, keep, "difference"))
+for a_ in adds:
+    pod = boolean(pod, boolean(a_, solid, "intersection"), "union")
+
+
+def window_prism(shrink=0.0, x_half=WIN_LEN / 2):
+    u0, u1 = D_FACE + FRAME_T, U_OUT
+    w0, w1 = WIN_HALF - shrink, WIN_HALF + WIN_TAPER * (u1 - u0) - shrink
+    poly = Polygon([uv(u0, V_OFF - w0), uv(u1, V_OFF - w1), uv(u1, V_OFF + w1), uv(u0, V_OFF + w0)])
+    return extrude_x(poly, xc - x_half, xc + x_half)
+
+
+pod_full = pod.copy()
+pod = boolean(pod, window_prism(), "difference")
+# the window plug: exactly the wall that was cut out, a little smaller; it wedges in from outside
+window = boolean(pod_full, window_prism(WIN_CLEAR, WIN_LEN / 2 - WIN_CLEAR), "intersection")
+win_in_place = window.copy()
+# chord of the bore across the board's face: the board must fit
+chord = lambda u: bore.intersection(LineString([uv(u, -30), uv(u, 30)])).length
 report["radar_bay"] = {
-    "flat_face_from_axis_mm": round(FLAT_OUT, 2), "inner_flat_mm": round(FLAT_IN, 2),
-    "bore_width_at_inner_flat_mm": round(chord(FLAT_IN - 0.05), 2),
-    "outer_flat_width_mm": round(outline.intersection(LineString([(FLAT_OUT * NY - 30 * TY, FLAT_OUT * NZ - 30 * TZ), (FLAT_OUT * NY + 30 * TY, FLAT_OUT * NZ + 30 * TZ)]).buffer(0.01)).length / 2, 2),
-    "board_plus_rails_mm": round(2 * (half_w + RAIL_W), 2),
+    "aim_deg (180 forward, 225 the light, 270 down)": RADAR_AIM,
+    "turned_towards_you_from_the_light_deg": round(225.0 - RADAR_AIM, 1),
+    "board_face_from_axis_mm": round(D_FACE, 2), "board_offset_mm": V_OFF,
+    "bore_width_at_board_face_mm": round(chord(D_FACE - 0.05), 2),
     "board_x_range": [round(bay_x0, 1), round(bay_x1, 1)], "stop_x": [round(stop_x0, 1), round(stop_x1, 1)],
-    "air_gap_mm": WIN_T, "window_insert_mm": [round(float(v), 2) for v in window.extents],
-    "opening_mm": list(WIN_OPEN)}
+    "frame_opening_mm": list(WIN_OPEN), "window_plug_mm": [round(float(v), 1) for v in window.extents]}
 
 # ----------------------------------------------------------------- the cap
 flange = extrude_x(outline, x_pod0 - CAP_FLANGE, x_pod0)
@@ -238,7 +284,11 @@ diff_full = trimesh.Trimesh(dv, DIF.faces.copy(), process=False)
 # -------------------------------------------------------------- write STLs
 write_stl(pod, "lightbar-pod.stl")
 write_stl(cap, "lightbar-cap.stl")
-write_stl(window, "lightbar-radar-window.stl")
+# the window plug, standing up (the bar's x = up), like it prints
+_w = window.copy()
+_w.apply_transform(np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0], [0, 0, 0, 1]], float))
+_w.apply_translation(-_w.bounds[0])
+write_stl(_w, "lightbar-radar-window.stl")
 write_stl(N, "lightbar-tube-175.stl")
 write_stl(diff_full, "Monitor+Light+Bar+-+Diffuser-700.stl")
 write_stl(diff_piece, "lightbar-diffuser-233.stl")
@@ -280,11 +330,11 @@ report["diffuser_mm"] = DIFF_LEN
 def at(m, dx):
     c = m.copy(); c.apply_translation([dx, 0, 0]); return c
 # hardware stand-ins in the pod, from the floor outwards: radar, C3 stack, fuse group
-radar_sb = lbox(bay_x0 + 0.2, bay_x1 - 0.2, FLAT_IN - RADAR_T, FLAT_IN, -RADAR_W / 2, RADAR_W / 2)
+radar_sb = lbox(bay_x0 + 0.2, bay_x1 - 0.2, D_FACE - RADAR_T, D_FACE, V_OFF - RADAR_W / 2, V_OFF + RADAR_W / 2)
 c3_x1 = bay_x0 - 2.0; c3_x0 = c3_x1 - HW[list(HW)[0]][0]
-c3_sb = lbox(c3_x0, c3_x1, -7.0, 5.0, -9.0, 9.0)            # 18 wide (across the flat) x 12 tall
+c3_sb = fbox(225, c3_x0, c3_x1, -7.0, 5.0, -9.0, 9.0)       # 18 wide (across the flat) x 12 tall
 fu_x1 = c3_x0 - 2.0; fu_x0 = fu_x1 - HW[list(HW)[1]][0]
-fuse_sb = lbox(fu_x0, fu_x1, -7.5, 5.5, -9.0, 9.0)          # 18 x 13
+fuse_sb = fbox(225, fu_x0, fu_x1, -7.5, 5.5, -9.0, 9.0)     # 18 x 13
 report["hardware_x"] = {"radar": [round(bay_x0, 1), round(bay_x1, 1)], "c3_stack": [round(c3_x0, 1), round(c3_x1, 1)],
                         "fuse_group": [round(fu_x0, 1), round(fu_x1, 1)], "cap_plug_ends_at": round(x_pod0 + CAP_PLUG, 1),
                         "spare_mm": round(fu_x0 - (x_pod0 + CAP_PLUG), 1)}
@@ -348,12 +398,16 @@ specs = {
         {"name": "pod-exploded", "dir": [-0.25, -1.0, -0.45], "zoom": 0.62, "ground": False}]),
 }
 # The whole bar, put together (pictures only: her tubes are not in git), and a 49" monitor stand-in.
+# The diffuser for the pictures: a plate in the tube's opening, facing the light's direction (225).
+diffuser_vis = trimesh.creation.box(extents=[700, 1.6, 22.0])
+diffuser_vis.apply_translation([0, 8.2, 0])
+diffuser_vis.apply_transform(trimesh.transformations.rotation_matrix(np.radians(225), [1, 0, 0]))
 # The clip and arm from her original are left out: they hang the bar on the monitor's top edge.
 joints = trimesh.util.concatenate([at(P5, x).copy() for x in JOINT_X])
 joints.apply_translation([0, 3.657, 3.657])
 bar_parts = {"bar_p4": at(P4, -300), "bar_n1": at(N, -162.5), "bar_p1": P1, "bar_n2": at(N, 162.5),
              "bar_p3": at(P3, 301), "bar_joints": joints,
-             "diffuser": lbox(-350, 350, FLAT_OUT - 1.8, FLAT_OUT - 0.2, -11.0, 11.0)}
+             "diffuser": diffuser_vis}
 for nm, m in bar_parts.items():
     m.export(f"{AS}/{nm}.stl")
 MON = {"monitor": trimesh.creation.box(extents=[1200, 30, 360]), "screen": trimesh.creation.box(extents=[1180, 1, 340])}
@@ -373,6 +427,25 @@ specs["bar-monitor"] = dict(base, size=[2200, 1100], far=9000, shadow=800, shado
     # the pod end, close: the white radar window looks the same way as the light
     {"name": "bar-pod-end", "dir": [-0.55, -1.0, -0.45], "zoom": 0.16, "ground": False,
      "target": [-395.0, 0.0, 0.0]}])
+# Across the pod at the radar: which way the light and the radar point (arrows), seen from the left end
+def arrow(angle, length, x, start):
+    a = np.radians(angle)
+    d = np.array([0.0, np.cos(a), np.sin(a)])
+    shaft = trimesh.creation.cylinder(radius=0.9, height=length, sections=24)
+    head = trimesh.creation.cone(radius=2.6, height=6.0, sections=24)
+    head.apply_translation([0, 0, length / 2])
+    m = trimesh.util.concatenate([shaft, head])
+    m.apply_translation([0, 0, length / 2])        # starts at the origin, points +z
+    R = trimesh.geometry.align_vectors([0, 0, 1], d)
+    m.apply_transform(R)
+    m.apply_translation(np.array([x, 0, 0]) + start * d)
+    return m
+arrow(225, 34, xc, 10).export(f"{AS}/arrow_light.stl")
+arrow(RADAR_AIM, 34, xc, 16).export(f"{AS}/arrow_radar.stl")
+specs["pod-section"] = dict(base, size=[1600, 1400], parts=[P("pod", BLACK), P("window", WHITE), P("radar", GREEN),
+                            P("arrow_light", "#f0b400", glow="#f0b400"), P("arrow_radar", "#2e9b5f", glow="#1f7a46")],
+                            views=[{"name": "pod-section", "dir": [-1.0, -0.02, 0.05], "zoom": 0.9, "ground": False,
+                                    "target": [float(xc), -8.0, -8.0], "section": {"normal": [1, 0, 0], "at": float(xc)}}])
 for nm, s in specs.items():
     json.dump(s, open(f"{OUT}/spec-{nm}.json", "w"))
 
@@ -417,7 +490,7 @@ spec = [
     ("D1", 19, 13, FLAT, (128 + 2 * PLATE_DX, 30, PT / 2), 3),
     ("D2", 19, 13, FLAT, (128 + 2 * PLATE_DX, 62, PT / 2), 3),
     ("D3", 19, 13, FLAT, (128 + 2 * PLATE_DX, 94, PT / 2), 3),
-    ("WIN", 40, 14, FLAT, (130 + 2 * PLATE_DX, 175, WIN_T / 2), 3),   # natural/white filament, like the diffuser
+    ("WIN", 40, 14, *stand(-window.bounds[0][0], 130, 175, 3), 3),   # standing like the pod; white or clear filament
 ]
 model = src["3D/3dmodel.model"].decode()
 res_add, build_add, settings_obj, plates = [], [], [], {1: [], 2: [], 3: []}

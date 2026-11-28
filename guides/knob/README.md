@@ -31,6 +31,9 @@ korten på bordet och löda kontakterna.
 10. [Den 8-poliga kontakten](#10-den-8-poliga-kontakten)
 11. [Dockan](#11-dockan)
 12. [Det som återstår](#12-det-som-återstår)
+13. [Skriv ut](#13-skriv-ut)
+14. [Elektroniken på plats](#14-elektroniken-på-plats)
+15. [Montera ratten, steg för steg](#15-montera-ratten-steg-för-steg)
 
 ---
 
@@ -349,3 +352,75 @@ firmware-steget.
       och dongeln utan skärm.
 
 *Kopplingsbilderna ritas av `guides/diagrams.py`; ändra där och kör om.*
+
+---
+
+## 13. Skriv ut
+
+Filerna ligger i `3dprints/knob/print/` (de finns på GitHub). Alla skrivs ut **utan stöd**, i det läge
+filen redan har. Det enda som "hänger i luften" är taken över fickorna (magneter, TMAG-kortet,
+XIAO:n, stålkulornas kanal): korta broar.
+
+| Fil | Del | Tips |
+|---|---|---|
+| `knob-tray.stl` | Basen (tråget) | Golv nedåt |
+| `knob-top-ring.stl` | Toppringen | Ovansidan mot plattan |
+| `knob-mid-frame.stl` | Mellanramen | Pelarna uppåt |
+| `knob-press-plate.stl` | Pressplattan + stolpen | Flänsen nedåt |
+| `knob-ring.stl` | Ringen | Undersidan nedåt; vit |
+| `knob-bezel.stl` | Ramen runt skärmen | Svart |
+| `dock.stl` | Dockan | Botten nedåt |
+
+**Mät skärmkortet innan du skriver ut ramen och stolpen:** kortets mått är fortfarande antagna
+(glas Ø48, kort Ø46). Passar inte ditt kort, ändra `GLASS_D`/`PCB_D` överst i `knob.py` och kör
+`./build.sh`.
+
+## 14. Elektroniken på plats
+
+Så sitter korten och trådarna när allt är ihop. TMAG-kortet limmas med **baksidan mot
+pressplattans undersida** (chip och Qwiic-uttag nedåt), DRV2605L ligger i sin ficka på
+mellanramen, och de kopplas i kedja: kontakten → Qwiic-kabel 1 → TMAG → Qwiic-kabel 2 → DRV.
+
+![Elektroniken på plats, med namn](img/electronics-sv.png)
+
+![Elektroniken uppifrån](img/electronics-top-sv.png)
+
+## 15. Montera ratten, steg för steg
+
+Delarna som svävar i bilden är de du sätter i just då, och de kommer från det hållet.
+
+1. [ ] **Basen underifrån:** tryck in de två magneterna (10 × 1,6, rätt pol: de ska dra till sig
+   dockans) och pogo-honan, en droppe CA-lim. Fötterna sist.
+   ![Steg 1](img/steg-01.png)
+2. [ ] **I basen:** smält in de 4 gänginsatserna (M3) i hörnen med lödpennan. Dioden och
+   laddtrådarna på pogo-honan (kapitel 8), batteriet på golvet med långsidan i sidled (dubbelhäftande),
+   USB-C-förlängningen om du vill ha den.
+   ![Steg 2](img/steg-02.png)
+3. [ ] **Mellanramen:** brytarna i sina ramar, **stiften ner genom slitsarna**. DRV2605L i fickan
+   (tejp). Löd COM- och NO-trådarna under ramen, där stiften sticker ut bredvid batteriet.
+   ![Steg 3](img/steg-03.png)
+4. [ ] **Mellanramen ner i basen** på hörnpelarna. Trådarna upp genom hålet i mitten.
+   ![Steg 4](img/steg-04.png)
+5. [ ] **Pressplattans undersida:** TMAG-kortet i den grunda fickan (baksidan mot plattan),
+   LRA:n i den runda fickan. Lim.
+   ![Steg 5](img/steg-05.png)
+6. [ ] **Pressplattan** på brytarna. Koppla Qwiic-kablarna (kontakten → TMAG → DRV), INT-tråden,
+   LRA-trådarna. Alla trådar till kortet går upp genom stolpen.
+   ![Steg 6](img/steg-06.png)
+7. [ ] **Toppringen** över plattan, **4 skruvar M3 × 16** genom pelarna i insatserna. Tryck på
+   plattan: den ska klicka och fjädra tillbaka.
+   ![Steg 7](img/steg-07.png)
+8. [ ] **Ringen, underifrån:** tryck in lagret (6810-ZZ) till kanten, de 24 magneterna **växelvis
+   N och S** (testa varje mot grannen: de ska dra till sig varandra sidledes), häll i stålkulorna i
+   kanalen och fäst med epoxi.
+   ![Steg 8](img/steg-08.png)
+9. [ ] **Ringen på stolpen:** lagrets innerring trycks på stolpen. Snurra: den ska gå lätt.
+   ![Steg 9](img/steg-09.png)
+10. [ ] **Skärmen:** 8-poliga kontakten i kortets hylslist (kapitel 10), batteriet i kortets
+    batterikontakt, kortet i ramen, ramen på stolpen (lim).
+    ![Steg 10](img/steg-10.png)
+
+**Dockan:** XIAO:n, säkringen och fötterna underifrån, sedan pogo-hanen och magneterna i den sneda ytan.
+
+![Dockan steg 1](img/dock-steg-01.png)
+![Dockan steg 2](img/dock-steg-02.png)

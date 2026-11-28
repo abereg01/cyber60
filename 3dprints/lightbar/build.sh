@@ -5,7 +5,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
-TOOLS=$HERE/../3d/tools
+TOOLS=$HERE/../tools
 WORK=${LIGHTBAR_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/lightbar}
 export DOCKER_CONFIG=${DOCKER_CONFIG:-/srv/mergerfs/pool/docker/appdata/.docker-config}
 docker image inspect cadtools:local >/dev/null 2>&1 ||
@@ -28,8 +28,8 @@ for spec in "$WORK"/spec-*.json; do
         node /t/render.js "/out/$(basename "$spec")" | grep -E '^wrote|rror' || true
 done
 docker run --rm --user "$(id -u):$(id -g)" -v "$TOOLS":/t:ro -v "$HERE/renders":/r cadtools:local \
-    python3 /t/crop.py /r pod-window pod-cutaway pod-exploded bar-whole bar-monitor bar-pod-end
+    python3 /t/crop.py /r pod-window pod-cutaway pod-exploded pod-section bar-whole bar-monitor bar-pod-end
 # the build guide (Swedish) shows these copies, which are in git
 mkdir -p "$ROOT/guides/lightbar/img"
-for f in pod-window pod-cutaway pod-exploded bar-whole bar-monitor bar-pod-end; do cp "$HERE/renders/$f.png" "$ROOT/guides/lightbar/img/"; done
+for f in pod-window pod-cutaway pod-exploded pod-section bar-whole bar-monitor bar-pod-end; do cp "$HERE/renders/$f.png" "$ROOT/guides/lightbar/img/"; done
 ls "$HERE/renders"

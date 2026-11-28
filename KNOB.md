@@ -257,4 +257,4 @@ dock's angle, width and slot depth, colours. Then run:
 
 `3dprints/knob/report.json` must show 0 for every check (no parts overlapping).
 The mock screen comes from `3dprints/knob/ui.py`. The render tools are shared
-with the other cases (`3dprints/3d/tools/`).
+with the other cases (`3dprints/tools/`).

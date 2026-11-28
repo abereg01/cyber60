@@ -6,11 +6,11 @@
 #   ./build.sh stl    just the print files + report.json
 #
 # stand.py holds every dimension. Change it, rerun, and read report.json.
-# Tools (Dockerfile, render.js) are shared with the Shoko case in ../../3d/tools.
+# Tools (Dockerfile, render.js) are shared by every model in 3dprints/tools.
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-TOOLS=$HERE/../../3d/tools
+TOOLS=$HERE/../../tools
 WORK=${STAND_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/stand}/case
 export DOCKER_CONFIG=${DOCKER_CONFIG:-/srv/mergerfs/pool/docker/appdata/.docker-config}
 

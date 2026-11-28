@@ -11,14 +11,15 @@
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
+TOOLS=$HERE/../../tools
 CACHE=${SHOKO_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/shoko}
 WORK=$CACHE/case
 FONTS=$CACHE/ttf
-UI=${SHOKO_UI:-$HERE/../../draw/shoko} # 1-base-typing.png, from tools/shoko/preview.sh (not in git)
+UI=${SHOKO_UI:-$HERE/../../../draw/shoko} # 1-base-typing.png, from tools/shoko/preview.sh (not in git)
 export DOCKER_CONFIG=${DOCKER_CONFIG:-/srv/mergerfs/pool/docker/appdata/.docker-config}
 
 docker image inspect cadtools:local >/dev/null 2>&1 ||
-    docker build --network=host -t cadtools:local -f "$HERE/tools/Dockerfile.cadtools" "$HERE/tools"
+    docker build --network=host -t cadtools:local -f "$TOOLS/Dockerfile.cadtools" "$TOOLS"
 
 font=$FONTS/DelaGothicOne-Regular.ttf
 [ -s "$font" ] || { mkdir -p "$FONTS"; curl -fsSL -o "$font" \
@@ -35,10 +36,10 @@ cat "$HERE/report.json"
 
 echo "==> renders"
 mkdir -p "$HERE/renders"
-docker run --rm --user "$(id -u):$(id -g)" -v "$HERE/tools":/t:ro -v "$WORK":/out cadtools:local \
-    python3 /t/mkspec.py /out /ui/1-base-typing.png
+docker run --rm --user "$(id -u):$(id -g)" -v "$HERE":/src:ro -v "$WORK":/out cadtools:local \
+    python3 /src/mkspec.py /out /ui/1-base-typing.png
 for spec in "$WORK"/spec-*.json; do
-    docker run --rm --network host --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$HERE/tools":/t:ro -v "$WORK":/out -v "$HERE/renders":/renders \
+    docker run --rm --network host --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$TOOLS":/t:ro -v "$WORK":/out -v "$HERE/renders":/renders \
         -v "$UI":/ui:ro -w /app clipsnag:local node /t/render.js "/out/$(basename "$spec")" |
         grep -E '^wrote|rror' || true
 done

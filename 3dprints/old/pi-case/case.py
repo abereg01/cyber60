@@ -697,7 +697,7 @@ def main():
         bb = m.bounding_box()
         m = m.translate((-bb[0] + x, -bb[1], -bb[2]))
         mesh = tm(m)
-        mesh.export(os.path.join(out, f"deck-{name}.stl"))
+        mesh.export(os.path.join(out, f"pi-case-{name}.stl"))
         mesh.export(os.path.join(asm, f"print-{name}.stl"))
         scene.add_geometry(mesh, node_name=name, geom_name=name)
         x += (bb[3] - bb[0]) + 10
@@ -706,7 +706,7 @@ def main():
                                  "pieces": len(m.decompose()),
                                  "overhang_mm2": overhang_mm2(mesh),
                                  "volume_cm3": round(m.volume() / 1000, 1)}
-    scene.export(os.path.join(out, "deck-case.3mf"))
+    scene.export(os.path.join(out, "pi-case.3mf"))
 
     # Test prints: one STL each, and all of them on one P1S plate in a 3MF
     # (the plate along the bottom, the small pieces in a row above it).
@@ -731,7 +731,7 @@ def main():
                                  "pieces": len(m.decompose())}
     allb = scene.bounds
     report["tests_plate_mm"] = [round(float(v), 1) for v in allb[1][:2]]
-    scene.export(os.path.join(tdir, "deck-tests.3mf"))
+    scene.export(os.path.join(tdir, "pi-case-tests.3mf"))
 
     report["mat"] = MAT
     report["outside_mm"] = {m: [round(Deck(m).x1 - Deck(m).x0, 1), round(Deck(m).y1 - Deck(m).y0, 1)]
@@ -761,7 +761,7 @@ def main():
     print(json.dumps(report, indent=1))
 
 
-# ── Render specs for 3dprints/3d/tools/render.js ─────────────────────────────────
+# ── Render specs for 3dprints/tools/render.js ─────────────────────────────────
 
 IVORY, GLASS, BOARD, DARK = "#ebe5d8", "#101317", "#2f6b43", "#34373c"
 

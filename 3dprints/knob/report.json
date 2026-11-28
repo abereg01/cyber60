@@ -35,13 +35,36 @@
   "header_plug vs mid_frame": 0.0,
   "header_plug vs battery": 0.0,
   "pogo_pads vs knob_magnets": 0.0,
+  "base_top vs base": -0.0,
+  "base_top vs plate": -0.0,
+  "base_top vs ring": 0.0,
+  "base_top vs mid_frame": 0.0,
+  "screws vs plate": 0.0,
+  "screws vs ring": 0.0,
+  "screws vs battery": 0.0,
+  "mid_frame vs drv2605": 0.0,
+  "mid_frame vs plate": 0.0,
+  "tmag vs switches": 0.0,
+  "tmag vs drv2605": 0.0,
+  "tmag vs mid_frame": 0.0,
+  "tmag vs lra": 0.0,
+  "lra vs plate": 0.0,
+  "lra vs mid_frame": 0.0,
+  "drv2605 vs switches": 0.0,
+  "drv2605 vs battery": 0.0,
+  "switches vs battery": 0.0,
+  "diode vs base": 0.0,
+  "diode vs battery": 0.0,
+  "switches vs base_top": 0.0,
   "dock vs docked knob": 0.0,
   "dock_feet vs docked knob": 0.0,
   "xiao vs docked knob": 0.0,
+  "xiao_usb vs docked knob": 0.0,
   "ptc vs docked knob": 0.0,
   "pogo_pins vs docked knob": 0.0,
   "dock_magnets vs docked knob": 0.0,
   "dock vs xiao": 0.0,
+  "dock vs xiao_usb": 0.0,
   "dock vs ptc": 0.0,
   "dock vs pogo_pins": 0.0,
   "dock vs dock_magnets": 0.0,
@@ -74,12 +97,71 @@
   "tip_margin_mm (centre of mass in front of the slot's back edge, rough)": 10.6
  },
  "volume_cm3": {
-  "base": 47.6,
-  "ring": 54.7,
-  "plate": 14.6,
+  "base": 38.5,
+  "base_top": 7.1,
+  "ring": 53.8,
+  "plate": 15.5,
   "bezel": 4.2,
-  "mid_frame": 15.2,
+  "mid_frame": 15.8,
   "dock": 74.0
+ },
+ "print_files": {
+  "knob-tray": {
+   "size_mm": [
+    104.0,
+    104.0,
+    22.2
+   ],
+   "steep_overhang_mm2": 214.0
+  },
+  "knob-top-ring": {
+   "size_mm": [
+    99.6,
+    99.6,
+    3.3
+   ],
+   "steep_overhang_mm2": 0.0
+  },
+  "knob-mid-frame": {
+   "size_mm": [
+    92.0,
+    92.0,
+    10.5
+   ],
+   "steep_overhang_mm2": 0.0
+  },
+  "knob-press-plate": {
+   "size_mm": [
+    91.0,
+    91.0,
+    12.4
+   ],
+   "steep_overhang_mm2": 496.9
+  },
+  "knob-ring": {
+   "size_mm": [
+    94.0,
+    94.0,
+    16.0
+   ],
+   "steep_overhang_mm2": 1778.0
+  },
+  "knob-bezel": {
+   "size_mm": [
+    54.0,
+    54.0,
+    7.2
+   ],
+   "steep_overhang_mm2": 0.0
+  },
+  "dock": {
+   "size_mm": [
+    60.0,
+    60.1,
+    41.8
+   ],
+   "steep_overhang_mm2": 623.6
+  }
  },
  "bbox_dock": {
   "dock": [
@@ -103,6 +185,14 @@
    19.37,
    1.2,
    8.9,
+   40.37,
+   4.0
+  ],
+  "xiao_usb": [
+   -4.47,
+   34.32,
+   2.2,
+   4.47,
    41.62,
    5.46
   ],
@@ -124,11 +214,63 @@
   ],
   "dock_magnets": [
    -21.0,
-   12.81,
-   15.52,
+   12.25,
+   16.09,
    21.0,
-   21.02,
-   23.72
+   20.45,
+   24.29
+  ]
+ },
+ "anchor": {
+  "qwiic_1": [
+   19.567153193855304,
+   9.606906967227452,
+   17.0
+  ],
+  "qwiic_2": [
+   8.202388022547872,
+   -22.87649251409242,
+   17.6
+  ],
+  "int_wire": [
+   18.616638633016354,
+   1.6176744041767321,
+   18.286412818919995
+  ],
+  "lra_wires": [
+   -33.724823537124244,
+   -20.233411761278113,
+   16.80835294031953
+  ],
+  "sw_com": [
+   45.0,
+   -29.069736412883117,
+   10.3
+  ],
+  "sw_no": [
+   44.0,
+   -29.668816993567688,
+   9.6
+  ],
+  "pogo_plus": [
+   2.5407120127228726,
+   -42.57470167066444,
+   4.636205250599666
+  ],
+  "pogo_vbus": [
+   4.0,
+   -23.30453158757101,
+   16.567901009865125
+  ],
+  "pogo_gnd": [
+   -4.0,
+   -20.447113390542434,
+   16.700598449355613
+  ],
+  "bat_lead": [
+   -17.925925433451926,
+   0.0,
+   11.0
   ]
  }
 }

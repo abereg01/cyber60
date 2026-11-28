@@ -7,11 +7,11 @@
   "angle": 105
  },
  "radar_bay": {
-  "flat_face_from_axis_mm": 9.2,
-  "inner_flat_mm": 6.8,
-  "bore_width_at_inner_flat_mm": 21.28,
-  "outer_flat_width_mm": 23.72,
-  "board_plus_rails_mm": 19.5,
+  "aim_deg (180 forward, 225 the light, 270 down)": 190.0,
+  "turned_towards_you_from_the_light_deg": 35.0,
+  "board_face_from_axis_mm": 4.5,
+  "board_offset_mm": -3.25,
+  "bore_width_at_board_face_mm": 17.29,
   "board_x_range": [
    -381.6,
    -359.2
@@ -20,15 +20,14 @@
    -359.2,
    -358.0
   ],
-  "air_gap_mm": 1.2,
-  "window_insert_mm": [
-   23.6,
-   16.0,
-   1.2
-  ],
-  "opening_mm": [
+  "frame_opening_mm": [
    19.0,
    13.0
+  ],
+  "window_plug_mm": [
+   19.6,
+   9.9,
+   14.8
   ]
  },
  "parts_mm": {
@@ -60,7 +59,7 @@
  },
  "pod_watertight": true,
  "cap_watertight": true,
- "pod_volume_cm3": 19.64,
+ "pod_volume_cm3": 19.61,
  "bore_fit": {
   "18.0 mm wide board": "14.0 mm tall max",
   "20.0 mm wide board": "12.5 mm tall max"

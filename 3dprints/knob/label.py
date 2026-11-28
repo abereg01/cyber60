@@ -48,6 +48,55 @@ DOCK = [
 ]
 
 
+ELEC = [
+    (None, "Waveshare board", "Skärmkortet (baksidan)", ["pcb", "pcb_parts", "panel"]),
+    (None, "8-pin plug, down the post", "8-polig kontakt, ner i stolpen", ["header_plug"]),
+    (None, "Qwiic 1: plug -> TMAG", "Qwiic-kabel 1: kontakten → TMAG", ["qwiic_1"]),
+    (2, "TMAG5273, under the press plate", "TMAG5273, under pressplattan", ["tmag"]),
+    (None, "INT wire: TMAG -> pin 8", "INT-tråd: TMAG → stift 8", ["int_wire"]),
+    (None, "Qwiic 2: TMAG -> DRV2605L", "Qwiic-kabel 2: TMAG → DRV2605L", ["qwiic_2"]),
+    (5, "DRV2605L, on the mid frame", "DRV2605L, på mellanramen", ["drv2605"]),
+    (6, "LRA, under the press plate", "LRA, under pressplattan", ["lra"]),
+    (None, "LRA wires: DRV motor + / -", "LRA-trådar: DRV:ns motor + / −", ["lra_wires"]),
+    (8, "3 switches", "3 mikrobrytare", ["switches"]),
+    (None, "Switches: COM (black), NO (grey)", "Brytarna: COM (svart), NO (grå)", ["sw_com", "sw_no"]),
+    (7, "LiPo", "LiPo-batteriet", ["battery"]),
+    (None, "Battery lead to the board", "Batterikabeln upp till kortet", ["bat_lead"]),
+    (14, "Pogo pads (charging)", "Pogo-hona (laddningen)", ["pogo_pads"]),
+    (None, "1N5819 diode", "Dioden 1N5819", ["diode", "pogo_plus"]),
+    (None, "Charging wires to pins 1 + 2", "Laddtrådar till stift 1 + 2", ["pogo_vbus", "pogo_gnd"]),
+]
+
+
+def two_columns(img, rows, font, small, dst, note):
+    """Labels on both sides: anchors in the left half get a column on the left, the rest on the right."""
+    INK, LINE = (40, 52, 62), (122, 153, 172)
+    probe = ImageDraw.Draw(img)
+    mid = img.width / 2
+    left = [r for r in rows if r[0][0] < mid]
+    right = [r for r in rows if r[0][0] >= mid]
+    wl = max([probe.textlength(t, font=font) for _, _, t in left] or [0]) + 60
+    wr = max([probe.textlength(t, font=font) for _, _, t in right] or [0]) + 60
+    canvas = Image.new("RGB", (int(img.width + wl + wr), img.height), img.getpixel((5, 5)))
+    canvas.paste(img, (int(wl), 0))
+    dr = ImageDraw.Draw(canvas)
+    for side, items in (("l", left), ("r", right)):
+        last_y = 60
+        for anchor, num, text in sorted(items, key=lambda r: r[0][1]):
+            ax, ay = anchor[0] + wl, anchor[1]
+            y = max(ay, last_y + 46)
+            last_y = y
+            x_text = wl - 20 if side == "l" else wl + img.width + 20
+            x_line = x_text + (6 if side == "l" else -6)
+            dr.line([(ax, ay), (x_line, y)], fill=LINE, width=3)
+            dr.ellipse([ax - 5, ay - 5, ax + 5, ay + 5], fill=LINE)
+            dr.text((x_text, y), text, font=font, fill=INK, anchor="rm" if side == "l" else "lm")
+    if note:
+        dr.text((42, 30), note, font=small, fill=INK, anchor="lm")
+    canvas.save(f"{renders}/{dst}.png")
+    print("wrote", dst)
+
+
 def label(spec_name, view, groups, bbox, lang, dst, note):
     spec = json.load(open(f"{out}/spec-{spec_name}.json"))
     off = {p["file"].rsplit("/", 1)[1][:-4]: np.array(p.get("offset", [0, 0, 0]), float) for p in spec["parts"]}
@@ -60,6 +109,9 @@ def label(spec_name, view, groups, bbox, lang, dst, note):
         return (c[0] / c[3] + 1) / 2 * W, (1 - c[1] / c[3]) / 2 * H
 
     def anchor_of(names):
+        anchors = info.get("anchor", {})
+        if spec_name.startswith("electronics") and names[0] in anchors:   # a wire: halfway along it
+            return project(np.array(anchors[names[0]]) + off[names[0]])
         lo, hi = np.full(3, 1e9), np.full(3, -1e9)
         for n in names:
             b = np.array(bbox[n], float)
@@ -73,8 +125,10 @@ def label(spec_name, view, groups, bbox, lang, dst, note):
     INK, LINE, R = (40, 52, 62), (122, 153, 172), 18
     rows = sorted(((anchor_of(n), num, en if lang == "en" else sv) for num, en, sv, n in groups),
                   key=lambda r: r[0][1])
-    col_x = max(a[0] for a, _, _ in rows) + 90
     img = Image.open(f"{renders}/{view}.png").convert("RGB")
+    if spec_name.startswith("electronics"):
+        return two_columns(img, rows, font, small, dst, note)
+    col_x = max(a[0] for a, _, _ in rows) + 90
     text_x = col_x + (2 * R + 14 if lang == "en" else 0)
     right = int(text_x + max(ImageDraw.Draw(img).textlength(t, font=font) for _, _, t in rows) + 40)
     if right > img.width:  # widen the canvas first, so no label is cut off
@@ -111,3 +165,7 @@ label("dock-exploded", "dock-exploded", DOCK, info["bbox_dock"], "en", "dock-exp
       "= row n in the shopping list (KNOB.md), not how many")
 label("dock-exploded", "dock-exploded", DOCK, info["bbox_dock"], "sv", "dock-exploded-sv",
       "Dockan isärtagen: delarna sätts i underifrån")
+label("electronics", "electronics", ELEC, info["bbox"], "sv", "electronics-sv",
+      "Elektroniken på plats (skalet genomskinligt)")
+label("electronics-top", "electronics-top", ELEC, info["bbox"], "sv", "electronics-top-sv",
+      "Elektroniken uppifrån")

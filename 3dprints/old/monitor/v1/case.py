@@ -45,7 +45,7 @@ TAPE_T = 1.0  # foam tape between the case top and the monitor
 EYE_DIST = 650.0  # chair → monitor, for the seat-view check and renders
 CURVE_R = 1000.0  # monitor curvature (1000R), only for the stand-in in the renders
 
-# Waveshare 1.69" Touch LCD Module (27057), as in 3dprints/3d (from its drawing + STEP).
+# Waveshare 1.69" Touch LCD Module (27057), as in 3dprints/old/prospector-case (from its drawing + STEP).
 GLASS_W, GLASS_H, GLASS_R, GLASS_T = 41.13, 33.13, 7.0, 1.8
 LCM_W, LCM_H, LCM_R = 38.5, 31.07, 5.0  # panel behind the glass
 PCB_W, PCB_H = 37.16, 29.8
@@ -54,7 +54,7 @@ SO_DEPTH = 9.31  # glass front → standoff ends (V2 module; V1 is 9.51)
 CONN_DEPTH = 11.0  # glass front → back of the 12-pin connector
 WIRE_BEND = 5.0  # room behind the connector for the plug and the wires' bend
 
-# Fits for a Bambu P1S, PLA, 0.4 mm nozzle (per side), same as 3dprints/3d.
+# Fits for a Bambu P1S, PLA, 0.4 mm nozzle (per side), same as 3dprints/old/prospector-case.
 FIT_GLASS = 0.15
 FIT_LCM_U, FIT_LCM_V = 0.55, 0.3
 FIT = 0.25
@@ -67,7 +67,7 @@ TOP_T = 2.0  # top wall, under the tape
 CLEAR = 0.5  # gap between the parts inside and the walls
 RISE = 60.0  # behind the module the bottom rises this steeply to the bay
 #              (prints without support with the case top down)
-BAR_T, BAR_GAP = 2.4, 0.15  # bars the module is screwed to (as in 3dprints/3d)
+BAR_T, BAR_GAP = 2.4, 0.15  # bars the module is screwed to (as in 3dprints/old/prospector-case)
 
 # Base + XIAO nRF52840 (21 x 17.8, USB-C on a short edge), lying face down
 BASE_T = 2.4
@@ -76,7 +76,7 @@ XIAO_LIFT = 3.6  # base top → XIAO component side
 SHIELD_H, XTAPE_T = 1.9, 1.0  # RF can height, foam tape under it
 USB_W, USB_H, USB_OUT = 8.94, 3.26, 1.5  # receptacle, and how far it sticks out
 WIRE_H = 2.5  # solder + wire stubs on the XIAO's (upward) back side
-RST_X, RST_Y = 6.0, 8.8  # reset button from the XIAO centre, face down (as in 3dprints/3d)
+RST_X, RST_Y = 6.0, 8.8  # reset button from the XIAO centre, face down (as in 3dprints/old/prospector-case)
 PLUG_W, PLUG_H, PLUG_R = 12.8, 7.2, 3.0  # USB-C plug overmould opening
 SLOT_W = USB_W + 0.9  # slot under it: the receptacle slides up through it
 LEDGE_D, LEDGE_H, LEDGE_HW = 2.5, 1.2, 11.5  # ledge the base's front rests on
@@ -659,7 +659,7 @@ def main():
                      indent=1))
 
 
-# ── Render specs (tools in ../3d/tools/render.js) ────────────────────────────
+# ── Render specs (tools in ../tools/render.js) ────────────────────────────
 
 
 def write_specs(out, info):

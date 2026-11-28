@@ -7,11 +7,11 @@
 #
 # knob.py holds every dimension (top of the file). Change, rerun, look at
 # renders/*.png. report.json: every check must stay 0 (no parts overlap).
-# The mock screen comes from ui.py. Tools are shared with ../3d/tools.
+# The mock screen comes from ui.py. Tools are shared with ../tools.
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-TOOLS=$HERE/../3d/tools
+TOOLS=$HERE/../tools
 WORK=${KNOB_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/knob}/case
 FONTS=${SHOKO_FONTS:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/shoko/ttf} # from tools/shoko/gen-assets.sh
 export DOCKER_CONFIG=${DOCKER_CONFIG:-/srv/mergerfs/pool/docker/appdata/.docker-config}
@@ -24,6 +24,9 @@ rm -rf "$WORK" && mkdir -p "$WORK/ui"
 docker run --rm --user "$(id -u):$(id -g)" -v "$HERE":/src:ro -v "$WORK":/out cadtools:local \
     python3 /src/knob.py /out >"$HERE/report.json"
 cat "$HERE/report.json"
+# print files (the knob is ours: these are in git)
+mkdir -p "$HERE/print"
+cp "$WORK"/print/*.stl "$HERE/print/"
 [ "${1:-all}" = model ] && exit 0
 
 echo "==> mock screen"
@@ -49,7 +52,8 @@ done
 # the Swedish build guide's pictures (cropped copies, in git)
 GUIDE=$HERE/../../guides/knob/img
 mkdir -p "$GUIDE"
-G="hero hero-dock dock-empty dock-back bottom cutaway docked-cutaway exploded-sv dock-exploded-sv"
+G="hero hero-dock dock-empty dock-back bottom cutaway docked-cutaway exploded-sv dock-exploded-sv electronics-sv electronics-top-sv"
+G="$G steg-01 steg-02 steg-03 steg-04 steg-05 steg-06 steg-07 steg-08 steg-09 steg-10 dock-steg-01 dock-steg-02"
 for f in $G; do cp "$HERE/renders/$f.png" "$GUIDE/"; done
 docker run --rm --user "$(id -u):$(id -g)" -v "$TOOLS":/t:ro -v "$GUIDE":/r cadtools:local python3 /t/crop.py /r $G
 ls "$HERE/renders"

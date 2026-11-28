@@ -40,12 +40,12 @@ Nothing else, and no cables in sight.
 
 | File | What | Print |
 |---|---|---|
-| `deck-frame.stl` | the mat, the glass tray, 4 heat-set insert holes in the top and bottom bands | face down, no supports |
-| `deck-shell.stl` | back panel + Pi pod: 4 bosses for the display's M3 holes, the fan's 4 screw holes and its exhaust slots in the roof, intake slots low on the back, SD slot on the right, USB-C hole and dovetail groove underneath | standing on its bottom face, no supports (only short bridges); brim recommended (it's 130 mm tall and thin at the wings) |
-| `deck-foot-08/12/18.stl` | the foot per lean: dovetail tongue, magnet pocket, cable slot, 3 pockets underneath for washers as weight | as it sits |
-| `deck-case.3mf` | all of the above in one file | |
+| `pi-case-frame.stl` | the mat, the glass tray, 4 heat-set insert holes in the top and bottom bands | face down, no supports |
+| `pi-case-shell.stl` | back panel + Pi pod: 4 bosses for the display's M3 holes, the fan's 4 screw holes and its exhaust slots in the roof, intake slots low on the back, SD slot on the right, USB-C hole and dovetail groove underneath | standing on its bottom face, no supports (only short bridges); brim recommended (it's 130 mm tall and thin at the wings) |
+| `pi-case-foot-08/12/18.stl` | the foot per lean: dovetail tongue, magnet pocket, cable slot, 3 pockets underneath for washers as weight | as it sits |
+| `pi-case.3mf` | all of the above in one file | |
 
-Test prints (`tests/`, all on one plate in `tests/deck-tests.3mf`, 199 × 168 mm).
+Test prints (`tests/`, all on one plate in `tests/pi-case-tests.3mf`, 199 × 168 mm).
 Each is a cut of the real part, printed the way that part prints:
 
 | File | Checks |
@@ -98,8 +98,8 @@ display's driver board within the Pi's footprint, a straight USB-C plug of
 
 ## How it's made
 
-Like the Prospector's keycap case (`3dprints/3d/`), and sharing its tools in
-`3dprints/3d/tools/`: a parametric `case.py` (manifold3d) and `build.sh` in the
+Like the Prospector's keycap case (`3dprints/old/prospector-case/`), and sharing its tools in
+`3dprints/tools/`: a parametric `case.py` (manifold3d) and `build.sh` in the
 `cadtools:local` Docker image; renders through the same Chromium + three.js
 path.
 

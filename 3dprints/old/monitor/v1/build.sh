@@ -9,11 +9,11 @@
 # report.json: every "vs" check must stay 0 (no part touches another part or
 # the stand-ins for the screen module, screws, wires, XIAO and USB plug), and
 # seat_view_mm2_showing says how much of the case shows from a few seats.
-# Tools (Dockerfile, render.js) are shared with the Shoko case in ../../../3d/tools.
+# Tools (Dockerfile, render.js) are shared by every model in 3dprints/tools.
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-TOOLS=$HERE/../../../3d/tools
+TOOLS=$HERE/../../../tools
 WORK=${MONITOR_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/monitor}/case
 UI=${MONITOR_UI:-$HERE/../../../../draw/shoko} # 1-base-typing.png, from tools/shoko/preview.sh (not in git)
 export DOCKER_CONFIG=${DOCKER_CONFIG:-/srv/mergerfs/pool/docker/appdata/.docker-config}

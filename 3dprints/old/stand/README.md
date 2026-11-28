@@ -67,4 +67,4 @@ Everything is in `stand.py`: `LEAN`, `Z_FRONT` (height), the measurements at the
 (`./build.sh stl` for the print files only). `report.json` lists the checks: the
 items must not touch the stand (`checks` all 0), the material under each slot
 floor, the walls between the slots and the tip-over angles. Runs in Docker with the
-same tools as the other cases (`../3d/tools/`); `renders/` is not in git.
+same tools as the other cases (`../tools/`); `renders/` is not in git.

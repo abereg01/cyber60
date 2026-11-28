@@ -8,7 +8,7 @@ to do in the list, regardless, is the case").
 
 The Pi desk screen (`pi/`) works on the real hardware: a Raspberry Pi 4 behind
 the official 7" Touch Display 1 (800×480). The user measured it for its case.
-The design brief is `3dprints/old/deck/README.md` (approved 2026-10-29): a Japandi
+The design brief is `3dprints/old/pi-case/README.md` (approved 2026-10-29): a Japandi
 picture frame in Bambu PLA Matte Ivory White, a wide matte bezel, soft corners,
 no visible screws, no logo, one cable, a low foot, felt underneath.
 
@@ -96,13 +96,13 @@ print shows otherwise.
 - **Print.** The Bambu P1S bed is 256 × 256. The frame prints face-down, the
   shell open side up, with minimal supports.
 
-## Toolchain (reuse `3dprints/3d/`)
+## Toolchain (reuse `3dprints/old/prospector-case/`)
 
-- New `3dprints/old/deck/case.py` (parametric, manifold3d) and `3dprints/old/deck/build.sh`,
-  structured like `3dprints/3d/case.py` and `3dprints/3d/build.sh`. Read both first and
+- New `3dprints/old/pi-case/case.py` (parametric, manifold3d) and `3dprints/old/pi-case/build.sh`,
+  structured like `3dprints/old/prospector-case/case.py` and `3dprints/old/prospector-case/build.sh`. Read both first and
   keep their conventions (parameters at the top, STL + one 3MF out, renders,
   `report.json`).
-- Share `3dprints/3d/tools/` rather than copying it: `Dockerfile.cadtools` (image
+- Share `3dprints/tools/` rather than copying it: `Dockerfile.cadtools` (image
   `cadtools:local`, already built on OMV), `render.js` (renders through
   `clipsnag:local` Chromium + three.js), `mkspec.py`, `overhangs.py`.
 - Dummy parts for the collision checks (`report.json` must show 0), all from
@@ -111,9 +111,9 @@ print shows otherwise.
   - the Pi 4 with its USB/Ethernet block;
   - a USB-C plug body;
   - the FPC/adapter zone.
-- Outputs: STLs + one 3MF in `3dprints/old/deck/`, renders in `3dprints/old/deck/renders/`.
+- Outputs: STLs + one 3MF in `3dprints/old/pi-case/`, renders in `3dprints/old/pi-case/renders/`.
   The repo cleanup in `pi/PLAN.md` will gitignore renders.
-- Update `3dprints/old/deck/README.md`: replace "Measurements needed" with the numbers
+- Update `3dprints/old/pi-case/README.md`: replace "Measurements needed" with the numbers
   above, and set the status.
 
 ## Steps (live loop with the user)
@@ -146,6 +146,6 @@ print shows otherwise.
 
 ## Files
 
-- New: `3dprints/old/deck/case.py`, `3dprints/old/deck/build.sh`, outputs and renders.
-- Updated: `3dprints/old/deck/README.md`.
-- Pattern: `3dprints/3d/case.py`, `3dprints/3d/build.sh`, `3dprints/3d/tools/*`.
+- New: `3dprints/old/pi-case/case.py`, `3dprints/old/pi-case/build.sh`, outputs and renders.
+- Updated: `3dprints/old/pi-case/README.md`.
+- Pattern: `3dprints/old/prospector-case/case.py`, `3dprints/old/prospector-case/build.sh`, `3dprints/tools/*`.

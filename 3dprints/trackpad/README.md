@@ -56,4 +56,4 @@ Everything is in `tray.py`: `RAISE`, `TOP`, `WRIST`, `LEVEL` (where the taper st
 `ZEND` (nose height), `NOSE_R`, `PLAN_R`, `EDGE_R`, pad size. `./build.sh` rebuilds
 (`./build.sh stl` for the print files only); `report.json` lists the sizes, the heights
 along the wrist rest and that the trackpad does not touch the tray. Same tools as the
-other cases (`../3d/tools/`); `renders/` is not in git.
+other cases (`../tools/`); `renders/` is not in git.

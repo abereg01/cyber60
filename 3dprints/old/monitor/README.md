@@ -196,7 +196,7 @@ taper are all worked out from the stand-ins, so they follow the parameters by
 themselves.
 
 It runs in Docker on the OMV box, with the same tools as the Shoko case
-(`../3d/tools/`): `cadtools:local` for the model, and the `clipsnag:local`
+(`../tools/`): `cadtools:local` for the model, and the `clipsnag:local`
 image's headless Chromium for the renders. The screen picture in the renders
 is `draw/shoko/1-base-typing.png` from `tools/shoko/preview.sh`. The renders
 of the case on its own are grey so the shapes read; print it black.

@@ -54,7 +54,14 @@ BASE_TOP_W = 100.0  # width at the top
 BASE_R = 20.0  # corner radius at the bottom (scales with the width)
 BASE_H = 24.0
 TOP_CHAMFER = 2.0  # top edge
-WALL, FLOOR, DECK_T = 2.4, 2.0, 2.4
+WALL, FLOOR = 2.4, 2.0
+# The base is two prints: the TRAY (floor + walls) and the TOP RING, which traps the press plate's flange
+# and is screwed through the mid frame's pillars into heat-set inserts in the tray's corner bosses.
+Z_DECK_U = 22.2          # top ring underside = the plate flange's top at rest (the switches push it up)
+FLANGE_R, FLANGE_T = 45.5, 1.2
+CORNER = 40.0            # screws at (±CORNER, ±CORNER)
+INSERT_D, INSERT_L = 4.0, 5.5   # hole for an M3 heat-set insert (about 4.6 OD, 5.7 long; melts into a 4.0 hole)
+SCREW_D = 3.4
 FOOT_D, FOOT_H, FOOT_AT = 12.0, 1.5, 38.0  # silicone feet at (±FOOT_AT, ±FOOT_AT)
 
 # Ring (the knob)
@@ -86,15 +93,23 @@ PRESS_TRAVEL = 0.6
 # Magnets (ring underside) + the TMAG5273 under them
 MAG_N, MAG_D, MAG_T, MAG_AT = 24, 5.0, 2.0, 38.0
 STEEL_IN, STEEL_OUT, STEEL_H = 41.5, 44.9, 9.6  # weight channel: 3.4 wide, 3 layers of 3 mm steel balls (220 pcs)
-TMAG_ANGLE = 60.0
+TMAG_ANGLE = -20.0  # where the sensor sits under the magnet track (clear of the switches)
+# Adafruit TMAG5273 STEMMA QT board: 25.4 x 17.8 x 1.6, Qwiic sockets at both short ends, all parts on one
+# side. It is glued with its BACK against the plate's underside (parts facing down), long side along the
+# track: the chip is then about 5.6 mm under the ring magnets, plenty for the A2 version.
+TMAG_L, TMAG_W, TMAG_POCKET = 25.4, 17.8, 0.8
 
 # Click switches: mouse micro switches, Omron D2F-size body
 SW_L, SW_W, SW_H = 12.8, 5.8, 6.5
-SW_AT = 33.0
-SW_ANGLES = (90.0, 210.0, 330.0)
+SW_FREE = 7.3  # Omron D2F: plunger top above the body's base, free position (operates at 6.9)
+# (x, y, long-axis angle): outside the battery's footprint, so the pins go through the mid frame into the
+# gap beside the battery, where they are soldered
+SWITCHES = ((-21.0, 34.5, 0.0), (21.0, 34.5, 0.0), (0.0, -37.5, 0.0))
+DRV_AT = (-26.0, -9.0)        # DRV2605L board on the mid frame, long side along x
+LRA_AT = (-19.0, -23.0)       # LRA glued under the press plate, near the DRV
 
 # Flat LiPo pack, largest that fits
-BAT_W, BAT_L, BAT_T = 60.0, 86.0, 8.5
+BAT_W, BAT_L, BAT_T = 60.0, 86.0, 8.5   # lies with its long side along x (x 86, y 60)
 
 # 45° dock: a slot the knob drops into. Narrower than the knob, and narrower
 # than the gap between its feet, so it hides behind the knob and the feet hang
@@ -122,7 +137,7 @@ POGO_FIT = 0.15  # per side
 DOCK_MAG_D, DOCK_MAG_T = 10.0, 1.6
 KMAG_D, KMAG_T = 10.0, 1.6
 DOCK_MAG_X, DOCK_MAG_AT = 16.0, 22.0  # ±x; this far in from the knob's front edge
-MAG_SKIN = 0.8  # plastic over the dock's magnets (2 layers at 0.4; 0.3 printed as one weak layer)
+# (the dock's magnets sit flush in the face, glued: no print pause needed to bury them)
 
 # The hub: XIAO nRF52840 (21 x 17.8, 1.0 board; USB-C receptacle 8.94 x 7.35 x 3.26 on
 # top, 1.3 past the board's end), in a pocket open at the bottom, USB-C out the back.
@@ -135,7 +150,7 @@ PTC_W, PTC_T, PTC_H = 7.5, 3.6, 9.0   # 0.75 A polyfuse body (Electrokit 4101219
 
 Z_TOP = BASE_H  # base top = press plate top
 Z_PLATE0 = Z_TOP - PLATE_T
-Z_DECK0 = Z_TOP - DECK_T
+Z_DECK0 = Z_DECK_U
 Z_MID0, Z_MID1 = 11.5, 13.5  # mid frame
 Z_RING0 = Z_TOP + RING_LIFT
 Z_RING1 = Z_RING0 + RING_H
@@ -238,48 +253,90 @@ def pogo_box(grow, z0, z1):
 
 
 def base():
-    wf, wd = base_width(FLOOR) - 2 * WALL, base_width(Z_DECK0) - 2 * WALL
+    """The TRAY: floor, walls up to the top ring, corner bosses with insert holes, the pogo boss."""
+    wf, wd = base_width(FLOOR) - 2 * WALL, base_width(Z_DECK_U) - 2 * WALL
     cavity = Manifold.batch_hull([rr_slab(wf, corner_r(wf) - WALL, FLOOR),
-                                  rr_slab(wd, corner_r(wd) - WALL, Z_DECK0 - 0.01)])
-    m = base_outer() - cavity
-    m -= cyl(PLATE_D + 0.8, Z_DECK0 - 0.5, BASE_H + 1)  # press plate opening
-    m -= box(-4.6, 4.6, 40.0, 60.0, 14.4, 17.6)  # USB-C
+                                  rr_slab(wd, corner_r(wd) - WALL, Z_DECK_U + 1.0)])
+    m = (base_outer() ^ box(-60, 60, -60, 60, -1, Z_DECK_U)) - cavity
+    m -= box(-4.6, 4.6, 40.0, 60.0, 14.4, 17.6)  # USB-C (optional extension)
     m += pogo_box(1.4, FLOOR - 0.01, POGO_H + 1.2)  # boss inside: the socket is 4 tall, the floor 2
     m -= pogo_box(POGO_FIT, -0.01, POGO_H + 0.05)  # the flat pogo half, flush with the bottom
     m -= pogo_box(-0.6, POGO_H, POGO_H + 1.3)  # its two PCB pins + solder (wires go up into the base)
     for sx in (-1, 1):  # magnets, flush with the bottom
         m -= cyl(KMAG_D + 0.3, -0.01, KMAG_T + 0.1, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48)
-    for sx in (-1, 1):  # bosses for the mid frame
+    for sx in (-1, 1):  # corner bosses for the mid frame, with heat-set insert holes
         for sy in (-1, 1):
-            m += cyl(7.0, FLOOR - 0.01, Z_MID0, 40.0 * sx, 40.0 * sy, seg=48)
+            m += cyl(7.0, FLOOR - 0.01, Z_MID0, CORNER * sx, CORNER * sy, seg=48)
+            m -= cyl(INSERT_D, Z_MID0 - INSERT_L, Z_MID0 + 0.1, CORNER * sx, CORNER * sy, seg=32)
+    return m
+
+
+def base_top():
+    """The TOP RING: the base's top, round opening for the press plate, a locating lip inside the tray's
+    wall, 4 screw holes in the corners. It holds the plate's flange down."""
+    wd = base_width(Z_DECK_U) - 2 * WALL
+    m = base_outer() ^ box(-60, 60, -60, 60, Z_DECK_U, BASE_H + 1)
+    lip = rr_prism(wd - 0.4, wd - 0.4, corner_r(wd) - WALL - 0.2, Z_DECK_U - 1.5, Z_DECK_U + 0.01) - \
+        rr_prism(wd - 2.8, wd - 2.8, corner_r(wd) - WALL - 1.4, Z_DECK_U - 2, Z_DECK_U + 1)
+    for sx in (-1, 1):  # clear of the mid frame's pillars
+        for sy in (-1, 1):
+            lip -= cyl(8.2, Z_DECK_U - 3, Z_DECK_U + 0.5, CORNER * sx, CORNER * sy, seg=48)
+    m += lip
+    m -= cyl(PLATE_D + 0.8, Z_DECK_U - 2, BASE_H + 1)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            m -= cyl(SCREW_D, Z_DECK_U - 2, BASE_H + 1, CORNER * sx, CORNER * sy, seg=32)
     return m
 
 
 def mid_frame():
+    """Holds the battery down, carries the 3 switches (locating rims, pin slots), the DRV2605L board,
+    and 4 pillars that the top ring's screws go through."""
     m = rr_prism(92, 92, 12, Z_MID0, Z_MID1)
-    m -= cyl(30, Z_MID0 - 1, Z_MID1 + 1)  # wires
+    m -= cyl(30, Z_MID0 - 1, Z_MID1 + 1)  # wires up to the board (battery, pogo, switches)
+    for y in (-46.0, 46.0):  # notches front and back for wires coming up from the floor
+        m -= box(-5, 5, y - 3, y + 3, Z_MID0 - 1, Z_MID1 + 1)
+    for (x, y, a) in SWITCHES:
+        rim = box(-SW_L / 2 - 1.35, SW_L / 2 + 1.35, -SW_W / 2 - 1.35, SW_W / 2 + 1.35, Z_MID1 - 0.01, Z_MID1 + 1.0) - \
+            box(-SW_L / 2 - 0.15, SW_L / 2 + 0.15, -SW_W / 2 - 0.15, SW_W / 2 + 0.15, Z_MID1 - 1, Z_MID1 + 2)
+        m += rim.rotate((0, 0, a)).translate((x, y, 0))
+        m -= box(-5.5, 5.5, -1.0, 1.0, Z_MID0 - 1, Z_MID1 + 1).rotate((0, 0, a)).translate((x, y, 0))  # pin slot
+    dx, dy = DRV_AT  # a shallow locating pocket for the DRV2605L board
+    m -= box(dx - 12.9, dx + 12.9, dy - 9.2, dy + 9.2, Z_MID1 - 0.6, Z_MID1 + 1)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            m -= cyl(3.2, Z_MID0 - 1, Z_MID1 + 1, 40.0 * sx, 40.0 * sy, seg=32)
+            m += cyl(7.0, Z_MID1 - 0.01, Z_DECK_U - 0.2, CORNER * sx, CORNER * sy, seg=48)  # pillar
+            m -= cyl(SCREW_D, Z_MID0 - 1, Z_DECK_U + 1, CORNER * sx, CORNER * sy, seg=32)
     return m
 
 
 def plate():
-    """Press plate + centre post: one printed part."""
+    """Press plate + centre post (one part) with a flange the top ring holds down. Underneath: pockets
+    for the TMAG5273 board (under the magnet track) and the LRA."""
     m = cyl(PLATE_D, Z_PLATE0, Z_TOP)
+    m += annulus(PLATE_D / 2 - 1.0, FLANGE_R, Z_PLATE0, Z_PLATE0 + FLANGE_T)
     m += cyl(BRG_ID - 0.04, Z_TOP - 0.01, Z_POST1)  # post: bearing seat
     m += cyl(54.8, Z_TOP - 0.01, Z_BRG0)  # flange under the bearing's inner race
     m -= cyl(POST_ID, Z_PLATE0 - 1, Z_POST1 + 1)
-    m -= polar(box(-6.8, 6.8, -6.8, 6.8, Z_TOP - 2.0, Z_TOP + 0.1), MAG_AT, TMAG_ANGLE)
+    m -= tmag_box(0.2, Z_PLATE0 - 1, Z_PLATE0 + TMAG_POCKET)
+    m -= cyl(10.4, Z_PLATE0 - 1, Z_PLATE0 + 1.5, *LRA_AT, seg=48)
     return m
+
+
+def tmag_box(grow, z0, z1):
+    """The TMAG board's footprint: long side along the magnet track, centred under it."""
+    return box(-TMAG_W / 2 - grow, TMAG_W / 2 + grow, -TMAG_L / 2 - grow, TMAG_L / 2 + grow, z0, z1) \
+        .rotate((0, 0, TMAG_ANGLE)).translate((MAG_AT * math.cos(math.radians(TMAG_ANGLE)),
+                                               MAG_AT * math.sin(math.radians(TMAG_ANGLE)), 0))
 
 
 def ring():
     ro, rb, z0, z1 = RING_OD / 2, RING_BORE / 2, Z_RING0, Z_RING1
     rh = BRG_OD / 2 + 0.05  # holds the bearing's outer race
+    # the lip over the bearing's outer race slopes at 45 degrees, so the ring prints upright without support
     m = revolve([(rh, z0), (ro - 0.6, z0), (ro, z0 + 0.6), (ro, z1 - 1.6), (ro - 1.6, z1),
-                 (rb + 0.8, z1), (rb, z1 - 0.8), (rb, Z_SHOULDER), (28.5, Z_SHOULDER),
-                 (28.5, Z_BRG1), (rh, Z_BRG1)])
+                 (rb + 0.8, z1), (rb, z1 - 0.8), (rb, Z_BRG1 + (rh - 1.5 - rb)),
+                 (rh - 1.5, Z_BRG1), (rh, Z_BRG1)])  # 1.5 mm flat ledge: the bearing's outer race stops here
     m -= union([box(ro - KNURL_DEPTH, ro + 1, -KNURL_W / 2, KNURL_W / 2, z0 + 1.6, z1 - 2.6)
                 .rotate((0, 0, i * 360 / KNURL_N)) for i in range(KNURL_N)])
     a = DIMPLE_D / 2
@@ -335,9 +392,8 @@ def dock():
     m -= base_outer().transform(M)  # exact seat for the knob
     m -= pogo_box(POGO_FIT, -POGO_H - DOCK_CLEAR - 0.05, 0.5).transform(M)  # the spring pogo half, face flush
     m -= pogo_box(-0.6, -POGO_H - DOCK_CLEAR - 3.0, -POGO_H).transform(M)  # its pins + solder + wires
-    top = -DOCK_CLEAR - MAG_SKIN
-    m -= union([cyl(DOCK_MAG_D + 0.3, top - DOCK_MAG_T - 0.1, top, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT,
-                    seg=48) for sx in (-1, 1)]).transform(M)  # magnets, MAG_SKIN under the face
+    m -= union([cyl(DOCK_MAG_D + 0.3, -DOCK_CLEAR - DOCK_MAG_T - 0.1, 0.5, sx * DOCK_MAG_X,
+                    -BASE_W / 2 + DOCK_MAG_AT, seg=48) for sx in (-1, 1)]).transform(M)  # magnets, flush with the face
     x0, x1, y0, y1, z0, z1 = xiao_pocket()
     m -= box(x0, x1, y0, y1, -0.01, z1)  # XIAO pocket, open at the bottom: it goes in from below
     zc = XIAO_Z0 + XIAO_PCB + 3.26 / 2
@@ -411,7 +467,7 @@ def knob_magnets():
 
 
 def dock_magnets():
-    top = -DOCK_CLEAR - MAG_SKIN - 0.02
+    top = -DOCK_CLEAR - 0.02
     return union([cyl(DOCK_MAG_D, top - DOCK_MAG_T, top, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48)
                   for sx in (-1, 1)]).transform(dock_matrix())
 
@@ -444,9 +500,13 @@ def steel():
 
 
 def switches():
+    """3 Omron D2FC (D2F size): body on the mid frame, plunger 0.2 under the plate at rest, 3 pins down
+    through the frame's slot."""
     one = (box(-SW_L / 2, SW_L / 2, -SW_W / 2, SW_W / 2, Z_MID1, Z_MID1 + SW_H)
-           + box(-1.0, 1.0, -0.8, 0.8, Z_MID1 + SW_H - 0.01, Z_PLATE0 - 0.2))
-    return union([polar(one.rotate((0, 0, 90)), SW_AT, a) for a in SW_ANGLES])
+           + box(-1.0, 1.0, -0.8, 0.8, Z_MID1 + SW_H - 0.01, Z_MID1 + SW_FREE))
+    for px in (-5.08, 0.0, 5.08):
+        one += box(px - 0.3, px + 0.3, -0.3, 0.3, Z_MID0 - 1.5, Z_MID1 + 0.01)
+    return union([one.rotate((0, 0, a)).translate((x, y, 0)) for x, y, a in SWITCHES])
 
 
 def header_plug():
@@ -457,25 +517,100 @@ def header_plug():
 
 
 def drv2605():
-    return (box(-12.5, 12.5, -9, 9, Z_MID1, Z_MID1 + 1.6)
-            + box(-2, 2, -1.5, 1.5, Z_MID1 + 1.59, Z_MID1 + 2.6)).translate((0, -31, 0))
+    """Adafruit DRV2605L (STEMMA QT): board in its pocket on the mid frame, chip, Qwiic socket at each end."""
+    dx, dy = DRV_AT
+    zb = Z_MID1 - 0.6
+    m = box(dx - 12.7, dx + 12.7, dy - 8.9, dy + 8.9, zb, zb + 1.6)
+    m += box(dx - 2, dx + 2, dy - 2, dy + 2, zb + 1.59, zb + 2.6)
+    for sx in (-1, 1):
+        m += box(dx + sx * 10.2 - 3, dx + sx * 10.2 + 3, dy - 2.1, dy + 2.1, zb + 1.59, zb + 4.6)
+    return m
 
 
 def lra():
-    return cyl(10.0, Z_PLATE0 - 4.0, Z_PLATE0 - 0.02, -10.0, -28.0, seg=48)  # VG1040003D: 10 x 4 mm
+    return cyl(10.0, Z_PLATE0 + 1.5 - 4.0, Z_PLATE0 + 1.48, *LRA_AT, seg=48)  # VG1040003D: 10 x 4 mm, in its pocket
 
 
 def tmag():
-    m = box(-6.5, 6.5, -6.5, 6.5, Z_TOP - 1.8, Z_TOP - 0.2) + box(-1.5, 1.5, -1.5, 1.5, Z_TOP - 0.21, Z_TOP - 0.05)
-    return polar(m, MAG_AT, TMAG_ANGLE)
+    """Adafruit TMAG5273 board, back against the plate's underside, chip + Qwiic sockets facing down."""
+    zb1 = Z_PLATE0 + TMAG_POCKET - 0.02
+    zb0 = zb1 - 1.6
+    m = box(-TMAG_W / 2, TMAG_W / 2, -TMAG_L / 2, TMAG_L / 2, zb0, zb1)
+    m += box(-1.5, 1.5, -1.5, 1.5, zb0 - 1.0, zb0 + 0.01)  # the sensor chip
+    for sy in (-1, 1):
+        m += box(-3.0, 3.0, sy * 10.2 - 2.1, sy * 10.2 + 2.1, zb0 - 3.0, zb0 + 0.01)  # Qwiic sockets
+    a = math.radians(TMAG_ANGLE)
+    return m.rotate((0, 0, TMAG_ANGLE)).translate((MAG_AT * math.cos(a), MAG_AT * math.sin(a), 0))
 
 
 def battery():
-    return box(-BAT_W / 2, BAT_W / 2, -BAT_L / 2, BAT_L / 2, FLOOR + 0.1, FLOOR + 0.1 + BAT_T)
+    return box(-BAT_L / 2, BAT_L / 2, -BAT_W / 2, BAT_W / 2, FLOOR + 0.1, FLOOR + 0.1 + BAT_T)
 
 
 def usb_c():
     return box(-6, 6, 42.0, 47.6, 14.0, 18.0) + box(-4.4, 4.4, 47.59, 50.3, 14.6, 17.4)
+
+
+def inserts():
+    """M3 heat-set inserts in the tray's corner bosses (melted into the 4.0 holes)."""
+    return union([cyl(4.6, Z_MID0 - INSERT_L, Z_MID0 - 0.02, CORNER * sx, CORNER * sy, seg=32)
+                  for sx in (-1, 1) for sy in (-1, 1)])
+
+
+def screws():
+    """4 x M3 x 16 pan head: top ring -> pillar -> mid frame -> insert."""
+    one = cyl(5.5, BASE_H + 0.02, BASE_H + 2.0, seg=32) + cyl(2.9, BASE_H - 16.0, BASE_H + 0.03, seg=24)
+    return union([one.translate((CORNER * sx, CORNER * sy, 0)) for sx in (-1, 1) for sy in (-1, 1)])
+
+
+def diode():
+    """1N5819 on the pogo socket's + lead, lying on the floor near the front."""
+    return (Manifold.cylinder(5.2, 1.35, 1.35, 24).rotate((0, 90, 0)).translate((6.0, -41.0, 4.4))
+            + Manifold.cylinder(0.8, 1.38, 1.38, 24).rotate((0, 90, 0)).translate((10.4, -41.0, 4.4)))
+
+
+def cables():
+    """The wires, as tubes along a plausible route (for the pictures; real lengths: see the guide)."""
+    a = math.radians(TMAG_ANGLE)
+    c = np.array([MAG_AT * math.cos(a), MAG_AT * math.sin(a)])
+    d = np.array([-math.sin(a), math.cos(a)])  # the TMAG board's long side
+    tz = Z_PLATE0 + TMAG_POCKET - 1.6 - 1.5
+    tA, tB = c - 13.5 * d, c + 13.5 * d
+    plug = (0.0, 16.7, Z_PCB0 - 17.0)
+    dx, dy = DRV_AT
+    lx, ly = LRA_AT
+    routes = {
+        "qwiic_1": ([plug, (0, 16.7, 17.0), (24, 8, 17.0), (tB[0], tB[1], tz)], 1.2),
+        "qwiic_2": ([(tA[0], tA[1], tz), (18, -29, 17.6), (-6, -14, 17.6), (dx + 13.5, dy, 16.0)], 1.2),
+        "int_wire": ([(c[0], c[1], tz + 0.5), (17, 3, 18.2), (2.0, 16.7, Z_PCB0 - 16.5)], 0.5),
+        "lra_wires": ([(dx - 13.0, dy, 15.0), (dx - 15, dy - 8, 16), (lx - 4, ly - 2, 18.0), (lx, ly, 18.6)], 0.5),
+        "sw_com": ([(-21, 34.5, 10.3), (21, 34.5, 10.3), (45, 34.5, 10.3), (45, -37.5, 10.3), (0, -37.5, 10.3),
+                    (0, -46, 10.3), (0, -46, 15.0), (0, -12, 16.5), (-1.0, 16.7, Z_PCB0 - 16.5)], 0.5),
+        "sw_no": ([(-21, 35.7, 9.6), (21, 35.7, 9.6), (44, 35.7, 9.6), (44, -38.7, 9.6), (0, -38.7, 9.6),
+                   (1.2, -46.5, 9.6), (1.2, -46.5, 15.5), (1.2, -12, 17.0), (-2.0, 16.7, Z_PCB0 - 16.5)], 0.5),
+        "pogo_plus": ([(1.25, -47, POGO_H + 1.3), (3.0, -41, 4.4), (6.0, -41, 4.4)], 0.5),
+        "pogo_vbus": ([(11.2, -41, 4.4), (4, -46.3, 8), (4, -46.3, 15.5), (4, -14, 17.0), (3.0, 16.7, Z_PCB0 - 16.5)], 0.5),
+        "pogo_gnd": ([(-1.25, -47, POGO_H + 1.3), (-4, -46.3, 8), (-4, -46.3, 15.5), (-4, -14, 17.0),
+                      (-3.0, 16.7, Z_PCB0 - 16.5)], 0.5),
+        "bat_lead": ([(-BAT_L / 2, 0, FLOOR + 5), (-BAT_L / 2 - 1.5, 0, 11.0), (-12, 0, 11.0), (-12, 0, 24.0),
+                      (-12, 6, Z_PCB0 - 2.0)], 0.7),
+    }
+    out = {}
+    for name, (pts, r) in routes.items():
+        pts = [np.array(p, float) for p in pts]
+        parts = [trimesh.creation.cylinder(radius=r, segment=[p0, p1], sections=16) for p0, p1 in zip(pts, pts[1:])]
+        parts += [trimesh.creation.icosphere(subdivisions=1, radius=r).apply_translation(p) for p in pts]
+        mesh = trimesh.util.concatenate(parts)
+        # where a label should point: halfway along the wire
+        seg = [np.linalg.norm(p1 - p0) for p0, p1 in zip(pts, pts[1:])]
+        half, acc = sum(seg) / 2, 0.0
+        for (p0, p1), L in zip(zip(pts, pts[1:]), seg):
+            if acc + L >= half:
+                mesh.metadata["anchor"] = (p0 + (p1 - p0) * (half - acc) / L).tolist()
+                break
+            acc += L
+        out[name] = mesh
+    return out
 
 
 def feet():
@@ -489,19 +624,21 @@ COLOURS = {  # Shoko: white caps, slate 5425 C, aqua 2975 C
     "ring": "#f4f5f3", "base": "#62808f", "dock": "#dde5ed", "bezel": "#1c1f23",
     "pogo_pads": "#2a2c30", "pogo_pins": "#2a2c30", "dock_feet": "#2b2d31", "xiao": "#2f5d9e",
     "xiao_usb": "#c7cacd", "ptc": "#e3b23c", "knob_magnets": "#aeb4ba", "dock_magnets": "#aeb4ba",
-    "header_plug": "#f4c542",
+    "header_plug": "#f4c542", "base_top": "#62808f", "inserts": "#c9a64b", "screws": "#8c9196", "diode": "#3a3a3a",
+    "qwiic_1": "#2b2b2b", "qwiic_2": "#2b2b2b", "int_wire": "#f2f2f2", "lra_wires": "#c0392b", "sw_com": "#1b1b1b",
+    "sw_no": "#8d99ae", "pogo_plus": "#d62828", "pogo_vbus": "#d62828", "pogo_gnd": "#1b1b1b", "bat_lead": "#d62828",
     "glass": "#08090b", "panel": "#15181c", "pcb": "#1b1e22", "pcb_parts": "#3b4650",
     "plate": "#c3cad0", "mid_frame": "#a9b4bc", "bearing": "#cfd3d7", "steel": "#7b8188",
     "magnets_n": "#c4575b", "magnets_s": "#4d7db5", "battery": "#c9d0d6", "switches": "#26272b",
-    "drv2605": "#1f2d3a", "lra": "#9aa1a8", "tmag": "#b33a3a", "usb_c": "#d9dadc", "feet": "#2b2d31",
+    "drv2605": "#1f2d3a", "lra": "#9aa1a8", "tmag": "#2d6cb5", "usb_c": "#d9dadc", "feet": "#2b2d31",
 }
 
 # Exploded view: how far each part moves up (mm)
 EXPLODE = {
-    "feet": -16, "base": 0, "usb_c": 0, "pogo_pads": -10, "knob_magnets": -10, "battery": 34, "mid_frame": 58,
-    "switches": 58, "drv2605": 58, "header_plug": 150,
-    "plate": 84, "lra": 84, "tmag": 84, "bearing": 108, "steel": 118, "magnets_n": 118,
-    "magnets_s": 118, "ring": 134, "bezel": 156, "pcb_parts": 174, "pcb": 174, "panel": 174, "glass": 174,
+    "feet": -16, "base": 0, "usb_c": 0, "pogo_pads": -10, "knob_magnets": -10, "inserts": 14, "battery": 34,
+    "diode": 34, "mid_frame": 60, "switches": 60, "drv2605": 60, "plate": 88, "lra": 88, "tmag": 88,
+    "base_top": 110, "screws": 128, "bearing": 146, "steel": 156, "magnets_n": 156, "magnets_s": 156,
+    "ring": 172, "bezel": 194, "header_plug": 188, "pcb_parts": 212, "pcb": 212, "panel": 212, "glass": 212,
 }
 
 
@@ -526,7 +663,8 @@ def main():
              **screen_parts(), "bearing": bearing(), "steel": steel(), "magnets_n": magnets(0),
              "magnets_s": magnets(1), "switches": switches(), "drv2605": drv2605(), "lra": lra(),
              "tmag": tmag(), "battery": battery(), "usb_c": usb_c(), "feet": feet(), "pogo_pads": pogo_pads(),
-             "knob_magnets": knob_magnets(), "header_plug": header_plug()}
+             "knob_magnets": knob_magnets(), "header_plug": header_plug(), "base_top": base_top(),
+             "inserts": inserts(), "screws": screws(), "diode": diode()}
     M = dock_matrix()
     dock_parts = {"dock": dock(), "dock_feet": dock_feet(), "xiao": xiao(), "xiao_usb": xiao_usb(), "ptc": ptc(),
                   "pogo_pins": pogo_pins(), "dock_magnets": dock_magnets()}
@@ -536,6 +674,34 @@ def main():
     for name, m in dock_parts.items():
         tm(m).export(os.path.join(dock_dir, f"{name}.stl"))
     st = dock_parts["dock"]
+    wires = cables()
+    M4 = np.vstack([M, [0, 0, 0, 1]])
+    for name, m in wires.items():
+        m.export(os.path.join(flat_dir, f"{name}.stl"))
+        m.copy().apply_transform(M4).export(os.path.join(dock_dir, f"{name}.stl"))
+
+    # ── print files, each in the way it prints (no supports anywhere) ──
+    pdir = os.path.join(out, "print")
+    os.makedirs(pdir, exist_ok=True)
+    prints = {
+        "knob-tray": parts["base"],
+        "knob-top-ring": parts["base_top"].rotate((180, 0, 0)),          # its top face on the bed
+        "knob-mid-frame": parts["mid_frame"],
+        "knob-press-plate": parts["plate"],
+        "knob-ring": parts["ring"],
+        "knob-bezel": parts["bezel"],
+        "dock": st,
+    }
+    overhang = {}
+    for name, m in prints.items():
+        bb = m.bounding_box()
+        m = m.translate((-(bb[0] + bb[3]) / 2, -(bb[1] + bb[4]) / 2, -bb[2]))
+        mesh = tm(m)
+        mesh.export(os.path.join(pdir, f"{name}.stl"))
+        n = mesh.face_normals
+        cz = mesh.triangles_center[:, 2]
+        bad = (n[:, 2] < -0.72) & (cz > 0.4)  # facing down, steeper than about 45 degrees, not on the bed
+        overhang[name] = {"size_mm": size(m), "steep_overhang_mm2": round(float(mesh.area_faces[bad].sum()), 1)}
 
     # Every pair that must not overlap (mm³; touching faces count as 0).
     pairs = [("ring", "bezel"), ("ring", "bearing"), ("ring", "base"), ("ring", "plate"),
@@ -547,7 +713,13 @@ def main():
              ("pogo_pads", "base"), ("pogo_pads", "battery"), ("knob_magnets", "base"),
              ("knob_magnets", "battery"), ("knob_magnets", "feet"), ("header_plug", "plate"),
              ("header_plug", "bezel"), ("header_plug", "pcb_parts"), ("header_plug", "mid_frame"),
-             ("header_plug", "battery"), ("pogo_pads", "knob_magnets")]
+             ("header_plug", "battery"), ("pogo_pads", "knob_magnets"),
+             ("base_top", "base"), ("base_top", "plate"), ("base_top", "ring"), ("base_top", "mid_frame"),
+             ("screws", "plate"), ("screws", "ring"), ("screws", "battery"), ("mid_frame", "drv2605"),
+             ("mid_frame", "plate"), ("tmag", "switches"), ("tmag", "drv2605"), ("tmag", "mid_frame"),
+             ("tmag", "lra"), ("lra", "plate"), ("lra", "mid_frame"), ("drv2605", "switches"),
+             ("drv2605", "battery"), ("switches", "battery"), ("diode", "base"), ("diode", "battery"),
+             ("switches", "base_top"), ("plate", "bearing")]
     checks = {f"{a} vs {b}": round((parts[a] ^ parts[b]).volume(), 2) for a, b in pairs}
     knob_all = union([parts[n].transform(M) for n in parts])
     for n, m in dock_parts.items():
@@ -576,12 +748,17 @@ def main():
         "docked": {"angle_deg": DOCK_ANGLE, "screen_centre_above_desk_mm": round(float(screen_c[2]), 1),
                    "tip_margin_mm (centre of mass in front of the slot's back edge, rough)":
                        round(float(back_end - com[1]), 1)},
-        "volume_cm3": {n: round(parts[n].volume() / 1000, 1) for n in ("base", "ring", "plate", "bezel", "mid_frame")}
+        "volume_cm3": {n: round(parts[n].volume() / 1000, 1) for n in ("base", "base_top", "ring", "plate", "bezel", "mid_frame")}
         | {"dock": round(st.volume() / 1000, 1)},
+        "print_files": overhang,
     }
     v = [0.0, math.cos(a), math.sin(a)]
     info["bbox"] = {n: [round(float(x), 2) for x in parts[n].bounding_box()] for n in parts}
     info["bbox_dock"] = {n: [round(float(x), 2) for x in m.bounding_box()] for n, m in dock_parts.items()}
+    info["anchor"] = {}
+    for n, m in wires.items():
+        info["bbox"][n] = [round(float(x), 2) for x in np.concatenate(m.bounds)]
+        info["anchor"][n] = m.metadata["anchor"]
 
     def bbox_all(ms):
         b = np.array([m.bounding_box() for m in ms], float)
@@ -598,14 +775,14 @@ def main():
     }
     with open(os.path.join(out, "assembly", "info.json"), "w") as f:
         json.dump(info, f, indent=1)
-    write_specs(out, list(parts), info)
+    write_specs(out, list(parts), info, list(wires))
     print(json.dumps({k: v for k, v in info.items() if k not in ("decal", "bbox", "scene")}, indent=1))
 
 
-# ── Render specs (tools in ../3d/tools/render.js) ───────────────────────────
+# ── Render specs (tools in ../tools/render.js) ───────────────────────────
 
 
-def write_specs(out, names, info):
+def write_specs(out, names, info, wire_names=()):
     a = "/out/assembly/"
     d = info["decal"]
 
@@ -631,8 +808,8 @@ def write_specs(out, names, info):
         "cutaway": dict(common, size=[1400, 1000], parts=flat, shadow=90, views=[
             {"name": "cutaway", "dir": [1.0, -0.75, 0.55], "zoom": 0.85,
              "section": {"normal": [-1, 0, 0], "at": 0.0}}]),
-        "exploded": dict(common, size=[1900, 1500], cameraOut="/out", parts=exploded, decals=decal("flat", EXPLODE["glass"]),
-                         shadow=170, views=[{"name": "exploded", "dir": [-0.85, -1.1, 0.5], "zoom": 1.0, "target": [44.0, -34.0, 98.5]}]),
+        "exploded": dict(common, size=[1900, 1700], cameraOut="/out", parts=exploded, decals=decal("flat", EXPLODE["glass"]),
+                         shadow=170, views=[{"name": "exploded", "dir": [-0.85, -1.1, 0.5], "zoom": 1.0, "target": [44.0, -34.0, 112.0]}]),
         "dock": dict(common, size=[1400, 1000], parts=docked, decals=decal("dock"), shadow=110, views=[
             hero_dock,
             {"name": "dock-side", "dir": [1.0, 0.0, 0.02], "zoom": 0.95},
@@ -660,6 +837,71 @@ def write_specs(out, names, info):
                  zoom=hero_dock["zoom"] * sc["radius_ratio"]),
             {"name": "dock-close", "dir": [-0.7, -1.0, 0.7], "zoom": 1.0}]),
     }
+    # ── the electronics on their own, in place, with a ghost of the tray ──
+    elec = ("pcb", "pcb_parts", "panel", "header_plug", "tmag", "drv2605", "lra", "switches", "battery",
+            "pogo_pads", "diode", "usb_c")
+    see_through = {"pcb": 0.3, "pcb_parts": 0.3, "panel": 0.25}   # the board is see-through: what's under it shows
+    E = [dict({"file": a + f"flat/{n}.stl", "color": COLOURS[n]}, **({"opacity": see_through[n]} if n in see_through else {}))
+         for n in elec] + [{"file": a + f"flat/{n}.stl", "color": COLOURS[n]} for n in wire_names]
+    specs["electronics"] = dict(common, size=[1700, 1300], cameraOut="/out", shadow=90, parts=E + [
+        {"file": a + "flat/base.stl", "color": "#9fb3bf", "opacity": 0.16}], views=[
+        {"name": "electronics", "dir": [-0.55, -1.0, 0.85], "zoom": 0.78, "ground": False}])
+    specs["electronics-top"] = dict(common, size=[1500, 1400], cameraOut="/out", shadow=90, parts=E, views=[
+        {"name": "electronics-top", "dir": [0.0, -0.08, 1.0], "zoom": 0.72, "ground": False}])
+
+    # ── how to put it together: one picture per step; the parts that go in now hover where they come from ──
+    def P(n, off=(0, 0, 0), where="flat", colour=None, opacity=None):
+        d_ = {"file": a + f"{where}/{n}.stl", "color": colour or COLOURS[n], "offset": [float(v) for v in off]}
+        if opacity is not None:
+            d_["opacity"] = opacity
+        return d_
+
+    TRAY = ["base", "feet", "pogo_pads", "knob_magnets"]
+    INSIDE = ["inserts", "battery", "usb_c", "diode", "pogo_plus", "pogo_vbus", "pogo_gnd"]
+    FRAME = ["mid_frame", "switches", "drv2605", "sw_com", "sw_no"]
+    PLATE = ["plate", "tmag", "lra"]
+    WIRES_UP = ["qwiic_1", "qwiic_2", "int_wire", "lra_wires", "bat_lead"]
+    RING = ["ring", "bearing", "magnets_n", "magnets_s", "steel"]
+    SCREEN = ["glass", "panel", "pcb", "pcb_parts"]
+    above = {"dir": [-0.62, -1.0, 0.85], "zoom": 0.9}
+    below = {"dir": [0.35, -0.6, -1.0], "zoom": 0.85, "ground": False}
+    steps = [
+        ("steg-01", [P(n) for n in ["base"]] + [P("pogo_pads", (0, 0, -16)), P("knob_magnets", (0, 0, -16)),
+                                                 P("feet", (0, 0, -30))], below),
+        ("steg-02", [P(n) for n in TRAY] + [P("inserts", (0, 0, 16)), P("battery", (0, 0, 34)),
+                                            P("diode", (0, 0, 24)), P("pogo_plus", (0, 0, 24)),
+                                            P("pogo_vbus", (0, 0, 24)), P("pogo_gnd", (0, 0, 24)),
+                                            P("usb_c", (0, 16, 0))], above),
+        ("steg-03", [P("mid_frame"), P("switches", (0, 0, 16)), P("drv2605", (0, 0, 16))],
+         {"dir": [-0.55, -1.0, 1.1], "zoom": 0.85}),
+        ("steg-04", [P(n) for n in TRAY + INSIDE] + [P(n, (0, 0, 34)) for n in FRAME], above),
+        ("steg-05", [P("plate"), P("tmag", (0, 0, -14)), P("lra", (0, 0, -14))],
+         {"dir": [0.45, -0.75, -1.0], "zoom": 0.8, "ground": False}),
+        ("steg-06", [P(n) for n in TRAY + INSIDE + FRAME] + [P(n, (0, 0, 30)) for n in PLATE] +
+         [P(n) for n in WIRES_UP], above),
+        ("steg-07", [P(n) for n in TRAY + INSIDE + FRAME + PLATE + WIRES_UP] +
+         [P("base_top", (0, 0, 22)), P("screws", (0, 0, 40))], above),
+        ("steg-08", [P("ring"), P("bearing", (0, 0, -18)), P("magnets_n", (0, 0, -9)), P("magnets_s", (0, 0, -9)),
+                     P("steel", (0, 0, -26))], {"dir": [0.35, -0.65, -1.0], "zoom": 0.85, "ground": False}),
+        ("steg-09", [P(n) for n in TRAY + INSIDE + FRAME + PLATE + WIRES_UP + ["base_top", "screws"]] +
+         [P(n, (0, 0, 30)) for n in RING], above),
+        ("steg-10", [P(n) for n in TRAY + INSIDE + FRAME + PLATE + WIRES_UP + ["base_top", "screws"] + RING] +
+         [P("header_plug", (0, 0, 22)), P("bezel", (0, 0, 22))] + [P(n, (0, 0, 44)) for n in SCREEN], above),
+    ]
+    for name, parts_, view in steps:
+        specs[name] = dict(common, size=[1400, 1100], shadow=150, parts=parts_, views=[dict(view, name=name)])
+    specs["steg-10"]["decals"] = decal("flat", 44.0)
+    # the dock: XIAO, polyfuse and feet from below; then the pins and magnets into the slanted face
+    DOCK_IN = ["dock", "xiao", "xiao_usb", "ptc", "dock_feet"]
+    specs["dock-steg-01"] = dict(common, size=[1400, 1100], shadow=150, parts=[
+        P("dock", where="dock"), P("xiao", (0, 0, -24), "dock"), P("xiao_usb", (0, 0, -24), "dock"),
+        P("ptc", (0, 0, -14), "dock"), P("dock_feet", (0, 0, -36), "dock")],
+        views=[{"name": "dock-steg-01", "dir": [0.5, 0.7, -1.0], "zoom": 0.95, "ground": False}])
+    nrm = [0.0, -math.sin(math.radians(DOCK_ANGLE)), math.cos(math.radians(DOCK_ANGLE))]
+    specs["dock-steg-02"] = dict(common, size=[1400, 1100], shadow=150, parts=[P(n, where="dock") for n in DOCK_IN] + [
+        P("pogo_pins", [14 * v for v in nrm], "dock"), P("dock_magnets", [14 * v for v in nrm], "dock")],
+        views=[{"name": "dock-steg-02", "dir": [-0.75, -1.0, 0.9], "zoom": 0.95}])
+
     for name, s in specs.items():
         with open(os.path.join(out, f"spec-{name}.json"), "w") as f:
             json.dump(s, f)

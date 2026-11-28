@@ -1,5 +1,7 @@
 # Bygg ljuslisten (med närvaroradar)
 
+*Bygger på **DIY Monitor Light Bar** av **Made by Jade** (MakerWorld, "MakerWorld Exclusive License"; [hennes video](https://www.youtube.com/watch?v=Z6de5To7LlU)). Hennes utskriftsfiler hämtas från hennes MakerWorld-sida; här finns våra ändringar, bilderna och elektroniken.*
+
 En 700 mm lång ljuslist som hänger över skärmen och lyser ner på skrivbordet.
 Längst till vänster sitter **podden**: ett svart rör som rymmer all elektronik
 och en **radar** som känner av om du sitter vid skrivbordet. Ljuslisten får
@@ -148,6 +150,10 @@ Undantaget är radarfönstret: en enkel platta som är vår egen, så den finns 
 
 Platta 3 i 3MF-filen har podden, locket, fönstret och de tre diffusorbitarna.
 **Byt filament på fönstret** till samma vita som diffusorn innan du skivar.
+
+**Radarn tittar framåt mot dig** (35° mer framåt än ljuset, se bilden). Fönstret är en bit av poddens främre hörn som skrivs ut separat i vitt eller klart och limmas tillbaka.
+
+![Snitt genom podden: ljuset (gult) och radarn (grönt)](img/pod-section.png)
 
 **Varför ett vitt fönster?** Svart filament är ofta färgat med kolsvart, som
 dämpar radarvågor (24 GHz). Ett tunt vitt fönster släpper igenom dem.

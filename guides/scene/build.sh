@@ -4,7 +4,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
-TOOLS=$ROOT/3dprints/3d/tools
+TOOLS=$ROOT/3dprints/tools
 LB=${LIGHTBAR_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/lightbar}
 KN=${KNOB_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/knob}/case
 WORK=${SCENE_CACHE:-/srv/mergerfs/pool/docker/appdata/zmk-west/.cache/desk-scene}

@@ -4,7 +4,7 @@
 >
 > 2026-11-20: the strip is a 5 V SK6812 RGBW (one data wire, 60 LED/m, IP30).
 
-Our version of *DIY Monitor Light Bar* by Made by Jade
+Our version of *DIY Monitor Light Bar* by Made by Jade (MakerWorld, "MakerWorld Exclusive License")
 ([video](https://www.youtube.com/watch?v=Z6de5To7LlU), MakerWorld model, personal
 use): a diffuser-lit LED bar on a hinged arm that hangs on the back of the monitor
 top. Here it is **700 mm** instead of 350, runs on **USB-C**, and is meant to be
