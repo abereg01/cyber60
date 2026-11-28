@@ -11,9 +11,10 @@ ström från en USB-C-kontakt i poddens lock.
 nivåkortet, gul = strömblocket. Locket med USB-C sitter längst till vänster.*
 
 **Läget (2026-11-28):** modellen är klar och kontrollerad i datorn (inga delar
-krockar), men inget är utskrivet eller byggt. Firmware v0.2 styr ljuset men
-**läser inte radarn än**; det kommer i v0.3. Du kan bygga och koppla in radarn
-nu, den gör ingen skada så länge den inte används.
+krockar), men inget är utskrivet eller byggt. **Firmware v0.3** styr ljuset och
+läser radarn. Den är byggd och testad i datorn, men har **aldrig körts på ett
+riktigt kort med en riktig radar**. Den startar i läget "bara logga": den slår
+inte av något förrän du säger till (kapitel 11).
 
 Guiden går i den ordning du bygger: skriv ut, löd de två små korten, löd
 trådarna, testa på bordet, montera, häng upp, ställ in radarn. Bocka av stegen
@@ -112,6 +113,7 @@ Filerna ligger i `3dprints/lightbar/` på poolen. De finns **inte på GitHub**:
 grundmodellen är Made by Jades och hennes licens tillåter inte att den sprids,
 så allt som bygger på hennes former hålls utanför det publika repot. Bygg om dem
 med `./build.sh` i den mappen (de läser hennes original från `original/`).
+Undantaget är radarfönstret: en enkel platta som är vår egen, så den finns i git.
 
 | Fil | Vad | Färg | Hur |
 |---|---|---|---|
@@ -127,6 +129,9 @@ Platta 3 i 3MF-filen har podden, locket, fönstret och de tre diffusorbitarna.
 
 **Varför ett vitt fönster?** Svart filament är ofta färgat med kolsvart, som
 dämpar radarvågor (24 GHz). Ett tunt vitt fönster släpper igenom dem.
+**Genomskinligt** (klar PETG/PLA) fungerar lika bra för radarn: färgen spelar
+ingen roll så länge den inte är kolsvart. Blir fönstret inte bra går det att
+köra helt utan: radarn ser igenom hålet.
 
 **Inställningar** (du har ett 0,6 mm munstycke):
 
@@ -255,17 +260,19 @@ Röda trådar från rad 1 och svarta från rad 4, i samma kolumn:
 
 ![C3-Zero, plattorna vi använder](img/c3-zero.svg)
 
-Plattorna saknar tryckta nummer: räkna från USB-C-änden, längs vänster kant
-när du ser kortet ovanifrån.
+Siffrorna är tryckta på **baksidan**. Med USB-C uppåt och baksidan mot dig står
+det i högra raden, uppifrån: `5V GND 3V3 0 1 2 3 4 5`, och i vänstra: `21 20 19
+18 10 9 8 7 6`. Du löder alltså på den högra raden när du ser baksidan (den
+vänstra när du ser framsidan).
 
-| Platta | Namn | Till | Färg |
-|---|---|---|---|
-| 1 | 5V | strömblock F1 | röd |
-| 2 | GND | strömblock F4 | svart |
-| 4 | GP0 | nivåkortet **B9** (DATA IN) | gul |
-| 7 | GP3 | radarns **TX** | grön |
-| 8 | GP4 | radarns **RX** | grå/vit |
-| 9 | GP5 | radarns **OUT** | lila |
+| Märkt på baksidan | Till | Färg |
+|---|---|---|
+| 5V | strömblock **F1** | röd |
+| GND | strömblock **F4** | svart |
+| 0 | nivåkortet **B9** (DATA IN) | gul |
+| 3 | radarns **TX** | grön |
+| 4 | radarns **RX** | grå/vit |
+| 5 | radarns **OUT** | lila |
 
 1. [ ] Förtenna plattorna, löd trådarna, krympslang på de som sitter tätt.
 2. [ ] **Stiften GP2, GP8 och GP9** bestämmer hur C3:an startar. Löd inget till
@@ -273,14 +280,26 @@ när du ser kortet ovanifrån.
 
 ### 7.4 Radarn
 
-1. [ ] **Läs namnen** vid stiften på din radar (`VCC`, `GND`, `TX`, `RX`,
-   `OUT`). Källorna är oense om ordningen, så lita på texten på kortet.
-2. [ ] Löd trådarna på stiftens ände (eller på korta hylsor), cirka 8 cm:
-   VCC röd → strömblock B1, GND svart → B4, TX grön → C3 platta 7, RX grå →
-   platta 8, OUT lila → platta 9.
-3. [ ] Böj stiften och trådarna så att de pekar **bort från antennsidan**.
-   Antennsidan är den släta sidan med de guldfärgade mönstren (inga
-   komponenter). Den ska ligga mot fönstret.
+Din radar har de fem stiften märkta på framsidan, i ordningen **TX, RX, OUT,
+GND, VCC**. På baksidan finns fyra små plattor märkta ungefär `VIN`, `DM`(?),
+`UP`/`DP`(?) och `GND`. De ser ut som en uppdateringsport (5 V, D−, D+, jord):
+**använd dem inte**.
+
+1. [ ] **Antennsidan:** den sida där det sitter två–tre guldfärgade rektanglar
+   (antennerna) och nästan inga komponenter. Den ska ligga mot fönstret. Är du
+   osäker, ta en bild på båda sidorna och fråga.
+2. [ ] **Stiften måste peka bort från antennsidan.** Sticker de ut på
+   antennsidan går kortet inte att lägga mot fönstret: klipp dem korta och löd
+   trådarna från andra sidan.
+3. [ ] Löd trådarna, cirka 8 cm, krympslang på varje:
+
+   | Stift | Till | Färg |
+   |---|---|---|
+   | TX | C3 platta **3** (GP3) | grön |
+   | RX | C3 platta **4** (GP4) | grå/vit |
+   | OUT | C3 platta **5** (GP5) | lila |
+   | GND | strömblock **B4** | svart |
+   | VCC | strömblock **B1** (+5 V) | röd |
 
 ### 7.5 LED-listen
 
@@ -325,7 +344,8 @@ pio run -t upload
 
 Bara första gången behöver du hålla in BOOT. På OMV bygger `./fw-build.sh`
 samma firmware och kör testerna, men flashningen görs från datorn där kortet
-sitter.
+sitter. Firmware är **v0.3.0** (ljus + radar). Kolla med
+`python3 lightbar-ble.py info`.
 
 ### 8.3 Testa ljuset
 
@@ -392,25 +412,109 @@ först och längst in.*
 
 ## 11. Radarn
 
-**Vad den gör (när firmware v0.3 finns):** C3:an läser radarn genom GP3/GP4 och
-väger ihop den med tangentbordet och ratten (via dockan). Sitter du där: ljus på.
-Har det varit tomt i flera minuter: listen dimmar en halv minut som varning, sedan
-släcks lamporna (Shelly) och datorn låses med Win+L. Den låser aldrig upp åt dig.
-Den första veckan loggar den bara vad den *skulle* ha gjort, så vi kan finjustera.
+### 11.1 Så bestämmer den om du är där
 
-**Det du kan göra redan nu:** LD2410C har egen Bluetooth. Med appen
-**HLKRadarTool** (iPhone/Android) ser du live vad radarn ser, och kan ställa in
-den:
+Firmware v0.3 läser radarn tio gånger i sekunden. Den räknar dig som **närvarande**
+om något av detta gäller:
 
-1. [ ] Ge listen ström. Öppna appen, välj radarn i listan.
-2. [ ] Sätt **avståndsupplösningen till 0,2 m** om appen erbjuder det
-   (varje "lucka" blir då 20 cm i stället för 75 cm).
-3. [ ] Sätt dig som vanligt och **sitt helt still** i en minut. Titta på
-   staplarna för *stilla* energi: din stol ska ligga på 0,6–1,0 m.
-4. [ ] Begränsa största avstånd till strax bakom stolen. Det finns inget bakom
-   dig, så det här är mest för att slippa reflexer från väggen.
-5. [ ] När allt fungerar: **stäng av radarns Bluetooth** i appen, så att ingen
-   annan i närheten kan ändra den. (Firmware kan också göra det.)
+- radarn ser ett mål (rörligt **eller stilla**) närmare än zonen, 150 cm från början
+- du har rört ljuset (eller, när dockan finns: tangentbordet eller ratten)
+- du har tryckt "stanna kvar" (ett antal minuter)
+- **radarn har slutat svara**: en trasig eller urkopplad radar får aldrig släcka
+  skrivbordet
+
+Har inget av det hänt på **5 minuter** blir det **varning** i 30 sekunder (listen
+dimmar, om du har slagit på det). Minsta tecken på dig avbryter. Sedan **borta**:
+listen släcks, Shelly-pluggen slås av, och (när dockan finns) datorn låses med
+Win+L. Kommer du tillbaka tänds det som släcktes. Datorn låses aldrig upp åt dig.
+
+### 11.2 Första veckan: bara logga
+
+Från början är **alla åtgärder avslagna**. Radarn och logiken går, men det enda som
+händer är att den skriver i sin logg vad den *skulle* ha gjort. Använd verktyget
+från Macen (i `3dprints/lightbar/fw`):
+
+```sh
+python3 lightbar-ble.py presence    # läget just nu: present/WARNING/AWAY, vad radarn ser
+python3 lightbar-ble.py watch       # samma, varje sekund (Ctrl-C för att sluta)
+python3 lightbar-ble.py gates       # radarns energi per avståndslucka: rörligt och stilla
+python3 lightbar-ble.py log         # de senaste händelserna (tid = sedan start)
+```
+
+1. [ ] Sitt som vanligt och kör `watch`. Den ska säga `present` och `sees still`
+   eller `sees moving` på 50–100 cm.
+2. [ ] **Sitt helt still** en stund, läs eller titta på en film. Säger den fortfarande
+   `present`? Det är det viktigaste testet.
+3. [ ] Gå iväg. Efter 5 minuter ska loggen säga `warning … (log only)` och 30 sekunder
+   senare `away (log only)`. Kom tillbaka: `arrived`.
+4. [ ] Står det någon gång `warning` medan du satt där: skriv upp när, och titta på
+   `gates`. Då justerar vi.
+
+**Finare avståndsluckor:** radarn delar avståndet i 9 luckor. Normalt är de 75 cm,
+men den kan ställas på **20 cm** (då täcker luckorna 0–1,8 m, precis skrivbordet):
+
+```sh
+python3 lightbar-ble.py radar res-0.2   # radarn startar om, några sekunder
+```
+
+### 11.3 Slå på åtgärderna
+
+När loggen har stämt en vecka:
+
+```sh
+python3 lightbar-ble.py pconfig                 # visa: away 300 s, warn 30 s, zone 150 cm, flags 0
+python3 lightbar-ble.py pconfig 300 30 150 7    # slå på: 1 listen + 2 Shelly + 4 dimma = 7
+```
+
+Talen är: sekunder tyst innan varning, sekunder varning, zonen i cm, och flaggor
+som summeras: **1** = släck/tänd listen, **2** = skicka till Shelly-pluggen,
+**4** = dimma som varning, **8** = lås datorn (kräver dockan, gör inget än).
+
+Knappar för vardagen (kommer på ratten senare, finns redan i verktyget):
+
+```sh
+python3 lightbar-ble.py stay 90     # stanna kvar 90 minuter oavsett vad radarn ser
+python3 lightbar-ble.py stay 0      # sluta stanna
+python3 lightbar-ble.py leave       # jag går nu: borta direkt (radarn ignoreras i 20 s)
+```
+
+### 11.4 Shelly-pluggen
+
+Listen skickar "här" eller "borta" som en Bluetooth-sändning (BTHome). Ett litet
+skript **i pluggen** lyssnar och slår av och på reläet. Inget Wi-Fi, ingen Home
+Assistant, inget jobbnät.
+
+Det kräver en Shelly med Bluetooth-skript: **Plus, Pro, Gen3 eller Gen4**. En
+"Shelly Plus Plug S" duger; Gen3/Gen4 ger inget extra här. Den gamla "Shelly Plug S"
+(Gen1) saknar Bluetooth: ta då Plus-pluggen hemifrån.
+
+1. [ ] Hämta listens Bluetooth-adress: `python3 lightbar-ble.py info` → `mac=…`.
+2. [ ] Öppna pluggens webbsida (dess IP-adress, eller dess eget Wi-Fi
+   `ShellyPlusPlugS-…` → `192.168.33.1`).
+3. [ ] På firmware äldre än 2.0: **Settings → Bluetooth → Enable**.
+4. [ ] **Scripts → Create script**, klistra in `3dprints/lightbar/fw/shelly/lightbar-presence.js`.
+   Skriv in adressen från steg 1 i `bar_mac` (små bokstäver, med kolon).
+5. [ ] **Save**, **Start**, och slå på **Run on startup**.
+6. [ ] I skriptets konsol ska det stå `[lightbar] listening for …`. Står det att
+   `Start` eller `Subscribe` inte finns: skriv `start` och `subscribe` med små
+   bokstäver (Shellys dokumentation och deras egna exempel är oense).
+7. [ ] Slå på flagga 2 i listen (steg 11.3). Testa med `python3 lightbar-ble.py leave`:
+   pluggen ska slå av. Rör ljuset (eller vänta på radarn): den slår på igen.
+
+Pluggen slår bara på igen om **skriptet** slog av den: en lampa du själv släckte
+förblir släckt. Slutar listen sända (urkopplad) händer ingenting.
+
+### 11.5 Radarns egen Bluetooth
+
+LD2410C har egen Bluetooth för appen **HLKRadarTool**, där du kan se samma sak
+som `gates` visar. Den är på från fabrik. När allt fungerar, stäng av den så att
+ingen annan i närheten kan ändra radarn:
+
+```sh
+python3 lightbar-ble.py radar bt-off
+```
+
+(`radar bt-on` slår på den igen.)
 
 ---
 

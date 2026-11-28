@@ -323,37 +323,43 @@ def power_block():
 
 
 def c3_pads():
-    s = SVG(900, 560, "ESP32-C3-Zero: plattorna vi använder")
-    s.text(20, 58, "Sett ovanifrån, USB-C uppåt. Bara vänster kant används.", 14, color="#444")
-    bx, by, bw, bh = 330, 110, 240, 330
-    s.rect(bx, by, bw, bh, fill="#3d5a99", stroke="#1d2f5a", sw=3, r=14)
-    s.rect(bx + 80, by - 18, 80, 40, fill="#b8bec7", stroke="#6b7280", sw=2, r=8)
-    s.text(bx + 120, by + 6, "USB-C", 13, "middle", "bold")
-    s.rect(bx + 70, by + 120, 100, 100, fill="#20242a", stroke="#000", sw=2, r=6)
-    s.text(bx + 120, by + 175, "ESP32-C3", 13, "middle", "bold", color="#fff")
-    s.text(bx + 120, by + 300, "BOOT- och RESET-knapparna sitter överst", 11, "middle", "bold", color="#fff")
-    left = [("1", "5V", COL["5v"], "+5 V från strömblocket"), ("2", "GND", COL["gnd"], "GND från strömblocket"),
-            ("3", "3V3", None, "används inte"), ("4", "GP0", COL["data"], "→ nivåkortet DATA IN (B9)"),
-            ("5", "GP1", None, "används inte"), ("6", "GP2", None, "startstift, används inte"),
-            ("7", "GP3", COL["rtx"], "← radarns TX"), ("8", "GP4", COL["rrx"], "→ radarns RX"),
-            ("9", "GP5", COL["rout"], "← radarns OUT")]
-    right = ["GP21", "GP20", "GP19 (USB)", "GP18 (USB)", "GP10 (lysdiod)", "GP9 (BOOT)", "GP8 (start)", "GP7", "GP6"]
-    for i, (n, name, col, what) in enumerate(left):
-        y = by + 40 + i * 32
-        s.rect(bx - 8, y - 8, 16, 16, fill="#f4c542" if col else "#9aa5b1", stroke="#7a5c00", sw=1.5, r=3)
-        s.text(bx + 16, y + 5, f"{n} {name}", 12, "start", "bold", color="#fff")
-        if col:
-            s.wire([(bx - 8, y), (bx - 60, y)], col, 5)
-            s.text(bx - 68, y + 5, what, 13, "end", "bold")
+    s = SVG(1240, 600, "ESP32-C3-Zero: plattorna vi använder")
+    s.text(20, 58, "Vänster: framsidan (komponenterna, USB-C uppåt). Höger: baksidan, där siffrorna är tryckta. Samma kort, spegelvänt.", 14, color="#444")
+    used = {"5V": ("+5 V från strömblocket", COL["5v"]), "GND": ("GND från strömblocket", COL["gnd"]),
+            "0": ("→ nivåkortet DATA IN (B9)", COL["data"]), "3": ("← radarns TX", COL["rtx"]),
+            "4": ("→ radarns RX", COL["rrx"]), "5": ("← radarns OUT", COL["rout"])}
+    edge_a = ["5V", "GND", "3V3", "0", "1", "2", "3", "4", "5"]          # front: left edge, top down
+    edge_b = ["21", "20", "19", "18", "10", "9", "8", "7", "6"]          # front: right edge, top down
+
+    def draw(bx, by, front):
+        bw, bh = 240, 330
+        s.rect(bx, by, bw, bh, fill="#3d5a99" if front else "#2f4677", stroke="#1d2f5a", sw=3, r=14)
+        s.rect(bx + 80, by - 18, 80, 40, fill="#b8bec7", stroke="#6b7280", sw=2, r=8)
+        s.text(bx + 120, by + 6, "USB-C", 13, "middle", "bold")
+        if front:
+            s.rect(bx + 70, by + 120, 100, 100, fill="#20242a", stroke="#000", sw=2, r=6)
+            s.text(bx + 120, by + 175, "ESP32-C3", 13, "middle", "bold", color="#fff")
         else:
-            s.text(bx - 20, y + 5, what, 12, "end", color="#999")
-    for i, name in enumerate(right):
-        y = by + 40 + i * 32
-        s.rect(bx + bw - 8, y - 8, 16, 16, fill="#9aa5b1", stroke="#555", sw=1.5, r=3)
-        s.text(bx + bw - 16, y + 5, f"{18 - i}", 12, "end", "bold", color="#fff")
-        s.text(bx + bw + 16, y + 5, name, 12, "start", color="#999")
-    s.text(20, 500, "Källa: Waveshares pinout-bild för ESP32-C3-Zero. Plattornas nummer står inte på kortet: räkna från USB-C-änden.", 13, color="#444")
-    s.text(20, 522, "Kortets egen lysdiod sitter på GP10 och används av firmware för status.", 13, color="#444")
+            s.text(bx + 120, by + 175, "BAKSIDAN", 15, "middle", "bold", color="#fff")
+        left, right = (edge_a, edge_b) if front else (edge_b, edge_a)
+        for side, names in (("l", left), ("r", right)):
+            for i, n in enumerate(names):
+                y = by + 40 + i * 32
+                x = bx if side == "l" else bx + bw
+                u = used.get(n)
+                s.rect(x - 8, y - 8, 16, 16, fill="#f4c542" if u else "#9aa5b1", stroke="#7a5c00" if u else "#555", sw=1.5, r=3)
+                lab = n if n in ("5V", "GND", "3V3") else ("GP" + n if front else n)
+                s.text(x + (16 if side == "l" else -16), y + 5, lab, 12, "start" if side == "l" else "end",
+                       "bold" if u else "normal", color="#fff" if u else "#cfd6e4")
+                if u and (side == "l") == front:
+                    d = -1 if side == "l" else 1
+                    s.wire([(x + 8 * d, y), (x + 60 * d, y)], u[1], 5)
+                    s.text(x + 68 * d, y + 5, u[0], 13, "end" if d < 0 else "start", "bold")
+
+    draw(300, 110, True)
+    draw(700, 110, False)
+    s.text(20, 520, "Används: 5V, GND, GP0, GP3, GP4, GP5. Rör inte GP2, GP8 och GP9 (startstift) eller GP10 (kortets lysdiod).", 13, color="#444")
+    s.text(20, 542, "Källa: Waveshares pinout-bild och siffrorna på ditt eget kort (baksidan).", 13, color="#444")
     s.save(f"{HERE}/lightbar/img/c3-zero.svg")
 
 

@@ -1,80 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="20" y="34" font-family="Helvetica, Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold" fill="#1b1b1b">ESP32-C3-Zero: plattorna vi använder</text>
-<text x="20" y="58" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#444">Sett ovanifrån, USB-C uppåt. Bara vänster kant används.</text>
-<rect x="330" y="110" width="240" height="330" rx="14" fill="#3d5a99" stroke="#1d2f5a" stroke-width="3"/>
-<rect x="410" y="92" width="80" height="40" rx="8" fill="#b8bec7" stroke="#6b7280" stroke-width="2"/>
-<text x="450" y="116" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1b1b1b">USB-C</text>
-<rect x="400" y="230" width="100" height="100" rx="6" fill="#20242a" stroke="#000" stroke-width="2"/>
-<text x="450" y="285" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#fff">ESP32-C3</text>
-<text x="450" y="410" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">BOOT- och RESET-knapparna sitter överst</text>
-<rect x="322" y="142" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
-<text x="346" y="155" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">1 5V</text>
-<polyline points="322,150 270,150" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="322,150 270,150" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="262" y="155" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">+5 V från strömblocket</text>
-<rect x="322" y="174" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
-<text x="346" y="187" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">2 GND</text>
-<polyline points="322,182 270,182" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="322,182 270,182" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="262" y="187" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">GND från strömblocket</text>
-<rect x="322" y="206" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#7a5c00" stroke-width="1.5"/>
-<text x="346" y="219" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">3 3V3</text>
-<text x="310" y="219" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#999">används inte</text>
-<rect x="322" y="238" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
-<text x="346" y="251" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">4 GP0</text>
-<polyline points="322,246 270,246" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="322,246 270,246" fill="none" stroke="#e9c400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="262" y="251" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">→ nivåkortet DATA IN (B9)</text>
-<rect x="322" y="270" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#7a5c00" stroke-width="1.5"/>
-<text x="346" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">5 GP1</text>
-<text x="310" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#999">används inte</text>
-<rect x="322" y="302" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#7a5c00" stroke-width="1.5"/>
-<text x="346" y="315" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">6 GP2</text>
-<text x="310" y="315" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#999">startstift, används inte</text>
-<rect x="322" y="334" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
-<text x="346" y="347" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">7 GP3</text>
-<polyline points="322,342 270,342" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="322,342 270,342" fill="none" stroke="#2b9348" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="262" y="347" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">← radarns TX</text>
-<rect x="322" y="366" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
-<text x="346" y="379" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">8 GP4</text>
-<polyline points="322,374 270,374" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="322,374 270,374" fill="none" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="322,374 270,374" fill="none" stroke="#555" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="262" y="379" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">→ radarns RX</text>
-<rect x="322" y="398" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
-<text x="346" y="411" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">9 GP5</text>
-<polyline points="322,406 270,406" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="322,406 270,406" fill="none" stroke="#7b2cbf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="262" y="411" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">← radarns OUT</text>
-<rect x="562" y="142" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
-<text x="554" y="155" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">18</text>
-<text x="586" y="155" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#999">GP21</text>
-<rect x="562" y="174" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
-<text x="554" y="187" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">17</text>
-<text x="586" y="187" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#999">GP20</text>
-<rect x="562" y="206" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
-<text x="554" y="219" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">16</text>
-<text x="586" y="219" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#999">GP19 (USB)</text>
-<rect x="562" y="238" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
-<text x="554" y="251" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">15</text>
-<text x="586" y="251" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#999">GP18 (USB)</text>
-<rect x="562" y="270" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
-<text x="554" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">14</text>
-<text x="586" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#999">GP10 (lysdiod)</text>
-<rect x="562" y="302" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
-<text x="554" y="315" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">13</text>
-<text x="586" y="315" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#999">GP9 (BOOT)</text>
-<rect x="562" y="334" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
-<text x="554" y="347" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">12</text>
-<text x="586" y="347" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#999">GP8 (start)</text>
-<rect x="562" y="366" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
-<text x="554" y="379" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">11</text>
-<text x="586" y="379" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#999">GP7</text>
-<rect x="562" y="398" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
-<text x="554" y="411" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">10</text>
-<text x="586" y="411" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#999">GP6</text>
-<text x="20" y="500" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#444">Källa: Waveshares pinout-bild för ESP32-C3-Zero. Plattornas nummer står inte på kortet: räkna från USB-C-änden.</text>
-<text x="20" y="522" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#444">Kortets egen lysdiod sitter på GP10 och används av firmware för status.</text>
+<text x="20" y="58" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#444">Vänster: framsidan (komponenterna, USB-C uppåt). Höger: baksidan, där siffrorna är tryckta. Samma kort, spegelvänt.</text>
+<rect x="300" y="110" width="240" height="330" rx="14" fill="#3d5a99" stroke="#1d2f5a" stroke-width="3"/>
+<rect x="380" y="92" width="80" height="40" rx="8" fill="#b8bec7" stroke="#6b7280" stroke-width="2"/>
+<text x="420" y="116" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1b1b1b">USB-C</text>
+<rect x="370" y="230" width="100" height="100" rx="6" fill="#20242a" stroke="#000" stroke-width="2"/>
+<text x="420" y="285" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#fff">ESP32-C3</text>
+<rect x="292" y="142" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="316" y="155" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">5V</text>
+<polyline points="292,150 240,150" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292,150 240,150" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232" y="155" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">+5 V från strömblocket</text>
+<rect x="292" y="174" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="316" y="187" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">GND</text>
+<polyline points="292,182 240,182" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292,182 240,182" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232" y="187" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">GND från strömblocket</text>
+<rect x="292" y="206" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="316" y="219" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">3V3</text>
+<rect x="292" y="238" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="316" y="251" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">GP0</text>
+<polyline points="292,246 240,246" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292,246 240,246" fill="none" stroke="#e9c400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232" y="251" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">→ nivåkortet DATA IN (B9)</text>
+<rect x="292" y="270" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="316" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">GP1</text>
+<rect x="292" y="302" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="316" y="315" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">GP2</text>
+<rect x="292" y="334" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="316" y="347" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">GP3</text>
+<polyline points="292,342 240,342" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292,342 240,342" fill="none" stroke="#2b9348" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232" y="347" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">← radarns TX</text>
+<rect x="292" y="366" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="316" y="379" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">GP4</text>
+<polyline points="292,374 240,374" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292,374 240,374" fill="none" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292,374 240,374" fill="none" stroke="#555" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232" y="379" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">→ radarns RX</text>
+<rect x="292" y="398" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="316" y="411" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#fff">GP5</text>
+<polyline points="292,406 240,406" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292,406 240,406" fill="none" stroke="#7b2cbf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232" y="411" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="bold" fill="#1b1b1b">← radarns OUT</text>
+<rect x="532" y="142" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="524" y="155" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">GP21</text>
+<rect x="532" y="174" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="524" y="187" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">GP20</text>
+<rect x="532" y="206" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="524" y="219" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">GP19</text>
+<rect x="532" y="238" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="524" y="251" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">GP18</text>
+<rect x="532" y="270" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="524" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">GP10</text>
+<rect x="532" y="302" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="524" y="315" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">GP9</text>
+<rect x="532" y="334" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="524" y="347" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">GP8</text>
+<rect x="532" y="366" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="524" y="379" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">GP7</text>
+<rect x="532" y="398" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="524" y="411" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">GP6</text>
+<rect x="700" y="110" width="240" height="330" rx="14" fill="#2f4677" stroke="#1d2f5a" stroke-width="3"/>
+<rect x="780" y="92" width="80" height="40" rx="8" fill="#b8bec7" stroke="#6b7280" stroke-width="2"/>
+<text x="820" y="116" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1b1b1b">USB-C</text>
+<text x="820" y="285" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">BAKSIDAN</text>
+<rect x="692" y="142" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="716" y="155" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">21</text>
+<rect x="692" y="174" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="716" y="187" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">20</text>
+<rect x="692" y="206" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="716" y="219" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">19</text>
+<rect x="692" y="238" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="716" y="251" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">18</text>
+<rect x="692" y="270" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="716" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">10</text>
+<rect x="692" y="302" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="716" y="315" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">9</text>
+<rect x="692" y="334" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="716" y="347" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">8</text>
+<rect x="692" y="366" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="716" y="379" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">7</text>
+<rect x="692" y="398" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="716" y="411" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#cfd6e4">6</text>
+<rect x="932" y="142" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="924" y="155" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">5V</text>
+<polyline points="948,150 1000,150" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="948,150 1000,150" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1008" y="155" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#1b1b1b">+5 V från strömblocket</text>
+<rect x="932" y="174" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="924" y="187" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">GND</text>
+<polyline points="948,182 1000,182" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="948,182 1000,182" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1008" y="187" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#1b1b1b">GND från strömblocket</text>
+<rect x="932" y="206" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="924" y="219" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">3V3</text>
+<rect x="932" y="238" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="924" y="251" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">0</text>
+<polyline points="948,246 1000,246" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="948,246 1000,246" fill="none" stroke="#e9c400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1008" y="251" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#1b1b1b">→ nivåkortet DATA IN (B9)</text>
+<rect x="932" y="270" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="924" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">1</text>
+<rect x="932" y="302" width="16" height="16" rx="3" fill="#9aa5b1" stroke="#555" stroke-width="1.5"/>
+<text x="924" y="315" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#cfd6e4">2</text>
+<rect x="932" y="334" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="924" y="347" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">3</text>
+<polyline points="948,342 1000,342" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="948,342 1000,342" fill="none" stroke="#2b9348" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1008" y="347" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#1b1b1b">← radarns TX</text>
+<rect x="932" y="366" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="924" y="379" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">4</text>
+<polyline points="948,374 1000,374" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="948,374 1000,374" fill="none" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="948,374 1000,374" fill="none" stroke="#555" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1008" y="379" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#1b1b1b">→ radarns RX</text>
+<rect x="932" y="398" width="16" height="16" rx="3" fill="#f4c542" stroke="#7a5c00" stroke-width="1.5"/>
+<text x="924" y="411" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#fff">5</text>
+<polyline points="948,406 1000,406" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="948,406 1000,406" fill="none" stroke="#7b2cbf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1008" y="411" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#1b1b1b">← radarns OUT</text>
+<text x="20" y="520" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#444">Används: 5V, GND, GP0, GP3, GP4, GP5. Rör inte GP2, GP8 och GP9 (startstift) eller GP10 (kortets lysdiod).</text>
+<text x="20" y="542" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#444">Källa: Waveshares pinout-bild och siffrorna på ditt eget kort (baksidan).</text>
 </svg>

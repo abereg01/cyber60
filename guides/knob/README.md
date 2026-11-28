@@ -79,7 +79,7 @@ adress (0x5A).
 | Qwiic-kabel 100 mm | 1 | Electrokit | 41032085 | 18 | Sensor → haptikkortet |
 | DRV2605L, Adafruit 2305 (Qwiic) | 1 | DigiKey | 1528-1346-ND | — | **Beställd 2026-11-21** |
 | LRA Vybronics VG1040003D | 1 | DigiKey | 1670-VG1040003D-ND | — | **Beställd 2026-11-21** |
-| Magneter Ø5 × 2 mm N52, axiellt magnetiserade | 30 | supermagnete.se eller AliExpress | `S-05-02-N52N` | 40–120 | Köp alla på en gång |
+| Magneter Ø5 × 2 mm N52, axiellt magnetiserade | 24 (+ reserver) | | | | **Beställda: 100 st** (2026-11-28) |
 | Kullager 6810-ZZ | 1 | Amazon.se | | 85–169 | ZZ, inte 2RS |
 | LiPo ~3000 mAh, högst 8,5 × 60 × 86 mm, **MX1.25-kontakt**, med skyddskrets | 1 | AliExpress | `805080 lipo 3000mAh` | 100–150 | Electrokits 3000 mAh har JST-PH och passar inte direkt |
 | Magnet-pogo 2-pol **hona** | 1 | Electrokit | 41035992 | 17 | I rattens botten |
@@ -96,7 +96,7 @@ adress (0x5A).
 | XIAO nRF52840 | 1 | från Prospectorn | — | 0 | **Har du** |
 | Magnet-pogo 2-pol **hane** (fjädrande) | 1 | Electrokit | 41035991 | 25 | |
 | Polyswitch 0,75 A | 1 | Electrokit | 41012197 | 6 | Skyddar datorns USB-port |
-| Dina egna starka magneter | 2 + 2 | | | 0 | **Har du**, mät dem |
+| Magneter Ø10 × 1,6 mm | 2 + 2 (dockan + ratten) | | | 0 | **Har du** (10 st). 1,6 mm ryms i rattens 2 mm golv |
 | Silikonfötter Ø10 mm | 4 | | | 20 | |
 
 Plus tunn tråd (28–30 AWG) i flera färger och krympslang, som du har.
