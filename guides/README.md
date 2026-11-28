@@ -2,10 +2,16 @@
 
 Steg-för-steg-guider (på svenska) för det som byggs till skrivbordet.
 
+![Hela skrivbordet när allt är klart: ljuslisten på skärmen, Cyber60, styrplattan i sin bricka och ratten i dockan](img/skrivbordet.png)
+
+*Så här ser det ut när allt är klart. Ljuslisten och ratten är ritade från de riktiga
+modellerna; skärmen, tangentbordet och styrplattan är enkla platshållare. Ljuslistens
+klämma och arm (Jades original) är inte med i bilden.*
+
 | Guide | Vad | Läge |
 |---|---|---|
-| [Ljuslisten](lightbar/README.md) | 700 mm ljuslist över skärmen, med närvaroradar i podden | Allt ritat; firmware för radarn saknas (v0.3) |
-| [Ratten och dockan](knob/README.md) | Trådlös ratt med pekskärm, och dockan som är hubben | Elektroniken klar; skalen ritas efter dockan |
+| [Ljuslisten](lightbar/README.md) | 700 mm ljuslist över skärmen, med närvaroradar i podden | Allt ritat; firmware v0.3 (ljus + radar) klar men inte provad på riktiga kort |
+| [Ratten och dockan](knob/README.md) | Trådlös ratt med pekskärm, och dockan som är hubben | Elektroniken klar, dockan omritad som hubb; skalen ännu inte utskriftsfiler |
 
 **Samma regler i alla guider:**
 
@@ -17,7 +23,8 @@ Steg-för-steg-guider (på svenska) för det som byggs till skrivbordet.
 
 **Bilderna** görs från källorna, så de stämmer med modellerna:
 
+- Hela skrivbordet: `guides/scene/build.sh` (efter ljuslistens och rattens bygge).
 - Kopplingsbilderna: `python3 guides/diagrams.py` (inga beroenden) skriver
   `guides/*/img/*.svg`.
-- Renderingarna av podden: `3dprints/lightbar/build.sh` kopierar dem till
-  `guides/lightbar/img/`.
+- Renderingarna: `3dprints/lightbar/build.sh` och `3dprints/knob/build.sh` kopierar sina
+  till `guides/lightbar/img/` och `guides/knob/img/`.

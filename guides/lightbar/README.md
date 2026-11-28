@@ -41,6 +41,28 @@ med `[x]` om du vill.
 
 ## 1. Så hänger det ihop
 
+**När den är klar** sitter listen ovanpå skärmens överkant och lyser ner mot
+skrivbordet. Podden med elektroniken är den mörka biten längst till vänster.
+
+![Ljuslisten på skärmen, sedd från stolen: podden till vänster, den tända diffusorn längs hela listen](img/bar-monitor.png)
+
+*Från stolen. Skärmen är en platshållare för din 49". Klämman och armen som håller
+listen (Jades original, monteras som i hennes video) är inte med i bilden.*
+
+![Hela listen, 798 mm, sedd snett underifrån](img/bar-whole.png)
+
+![Poddens ände på nära håll: USB-C-hålet i locket, det vita radarfönstret och diffusorn](img/bar-pod-end.png)
+
+*Poddens ände. Längst ut sitter locket med USB-C-hålet. Det vita fönstret är radarns,
+och sedan börjar diffusorn. Radarn tittar åt samma håll som ljuset.*
+
+**Inuti podden**, från golvet och utåt: radarn mot fönstret, C3-kortet ihop med
+nivåkortet, strömblocket och sist locket med USB-C-kortet:
+
+![Podden i genomskärning](img/pod-cutaway.png)
+
+**Så kopplas allt ihop:**
+
 ![Hela kopplingen](img/koppling-oversikt.svg)
 
 - **USB-C-kortet** i locket tar emot 5 V från en vanlig laddare (minst 3 A).

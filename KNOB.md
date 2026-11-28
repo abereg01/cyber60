@@ -13,9 +13,9 @@ the shopping list. Nothing has been bought, and there are no print files yet.
 
 > **2026-11-28:** the dock becomes the **hub**: the Prospector's XIAO nRF52840 moves into it
 > (USB-C to the computer, the keyboard's dongle), and the knob and the light bar join it as extra
-> ZMK halves. The dock gets redrawn for that next. Wiring, parts and bench tests for the knob and
-> the dock, in Swedish: [`guides/knob/`](guides/knob/README.md). This file gets restructured in
-> the repo overhaul.
+> ZMK halves. The dock was redrawn for it the same day (below). Wiring, parts, bench tests and
+> labelled pictures for the knob and the dock, in Swedish: [`guides/knob/`](guides/knob/README.md).
+> This file gets restructured in the repo overhaul.
 
 ![Hero](img/knob/hero.png)
 
@@ -26,30 +26,24 @@ the shopping list. Nothing has been bought, and there are no print files yet.
 
 ![Exploded, labelled](img/knob/exploded-labelled.png)
 
+![The dock exploded, labelled](img/knob/dock-exploded-labelled.png)
+
 These are copies in `img/knob/`. `3dprints/knob/build.sh` writes every render
 to `3dprints/knob/renders/` (not in git), including `front`, `top`, `cutaway`,
 `dock-back` and `screen-ui` (the mock screen), and refreshes these copies.
 
 ## To do
 
-- [ ] **You: measure your magnets**: diameter × thickness, and how many you
-  have. Their size sets the pockets in the dock and the knob.
-- [ ] **Magnets on both sides, so the knob snaps into the dock.** Today the
-  dock has 2 magnets that pull on 2 steel discs in the knob's bottom. With
-  magnets in the knob too (opposite poles facing), it snaps in harder and
-  centres itself. The catch: the knob's floor is only 2 mm, with the battery
-  right above it, so magnets thicker than about 2 mm need a small bump inside
-  the base or the battery moved back. The model changes once your sizes are in.
-- [ ] **You: find a magnetic charging connector** of the kind where one part
-  stays in the device for good. Send its measurements: the size and depth of
-  the part that stays in the knob, how many contacts it has, and whether it
-  carries data.
-- [ ] **Then place it:** the part that stays goes flush in the knob's bottom
-  near the front edge. There it's hidden when the knob lies on the desk and
-  meets the dock when docked. The other part goes in the dock's back face,
-  with a USB-C socket in the back of the dock. If it's a magnetic USB-C tip
-  that carries data, it could replace the USB-C extension in the back of the
-  base: one port for charging off the dock, docking and flashing.
+- [x] **Magnets on both sides** (2026-11-28): your 10 × 1.6 mm discs, 2 flush in the knob's
+  bottom (1.6 fits the 2 mm floor) and 2 in the dock, 0.8 mm under the slot's back face.
+- [x] **Magnetic charging connector** (2026-11-28): Electrokit's 2-pin pair, flat half
+  41035992 flush in the knob's bottom near the front edge (on a small boss inside, since it is
+  4 mm tall), spring half 41035991 in the dock's back face. From the datasheet: 14.5 × 4.0,
+  4.0 tall, pins 2.5 apart, 1.0 proud, 1.1 travel. `report.json` checks the pins reach the pads.
+- [x] **The dock is the hub** (2026-11-28): the XIAO nRF52840 lies in a pocket open at the
+  bottom, USB-C through the back wall (0.3 inside an overmould recess, so a plug seats), 5 V
+  through a 0.75 A polyfuse in a groove to the pogo pins.
+- [ ] Print files for the knob and the dock (today the model is for renders and checks).
 - [ ] The "Before ordering" checks further down.
 
 ## What it has to do

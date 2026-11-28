@@ -6,15 +6,19 @@ kloss med en 45°-ficka. Dockan är också **hubben**: XIAO-kortet från Prospec
 sitter i den, med sin USB-C mot datorn. Tangentbordet, ratten och ljuslisten
 pratar alla med dockan, och datorn ser bara ett vanligt USB-tangentbord.
 
-**Läget (2026-11-28):** elektroniken är bestämd och ritad här. **Rattens och
-dockans skal är inte färdigritade** (dockan ska göras om för XIAO:n), så kapitlen
-om att montera i skalet kommer senare. Det här kan du göra nu: köpa delar, testa
+**Läget (2026-11-28):** elektroniken är bestämd, och **dockan är omritad som hubb**
+(XIAO-fack, pogo-hane, magneter 10 × 1,6). Modellen är kontrollerad (inga delar
+krockar, pogo-stiften når honan), men skalen är ännu inte gjorda till utskriftsfiler,
+så kapitlen om att montera i skalet kommer senare. Det här kan du göra nu: köpa delar, testa
 korten på bordet och löda kontakterna.
+
+![Ratten i dockan](img/hero-dock.png)
 
 ---
 
 ## Innehåll
 
+0. [Så ser den ut](#0-så-ser-den-ut)
 1. [Så hänger det ihop](#1-så-hänger-det-ihop)
 2. [Delar](#2-delar)
 3. [Verktyg och säkerhet](#3-verktyg-och-säkerhet)
@@ -27,6 +31,48 @@ korten på bordet och löda kontakterna.
 10. [Den 8-poliga kontakten](#10-den-8-poliga-kontakten)
 11. [Dockan](#11-dockan)
 12. [Det som återstår](#12-det-som-återstår)
+
+---
+
+## 0. Så ser den ut
+
+Bilderna är ritade från modellen, så måtten stämmer med det som ska skrivas ut.
+
+| Ratten på bordet | I dockan, på skrivbordet |
+|---|---|
+| ![Ratten](img/hero.png) | ![Ratten i dockan bredvid styrplattan](../img/skrivbordet-hoger.png) |
+
+**Isärtagen, uppifrån och ner.** Så här byggs den: varje del ligger ovanför den den
+sitter på. Det gula i mitten är den 8-poliga kontakten med trådarna, som går ner genom
+den ihåliga stolpen till basen.
+
+![Ratten isärtagen, med namn på delarna](img/exploded-sv.png)
+
+**Genomskärning:** skärmen överst, ringen på lagret, magneterna i ringens undersida
+precis över sensorn, pressplattan på de tre brytarna, och batteriet i botten.
+
+![Ratten i genomskärning](img/cutaway.png)
+
+**Undersidan:** de två magneterna (10 × 1,6) och pogo-honan sitter jäms med botten,
+nära framkanten. Fötterna i hörnen.
+
+![Rattens undersida: två magneter, pogo-honan och fyra fötter](img/bottom.png)
+
+**Dockan** är hubben: XIAO:n ligger i ett fack som är öppet nedåt, med USB-C:n genom
+bakväggen. Pogo-hanen sitter i den sneda ytan där ratten vilar, två magneter strax
+under ytan, och polyswitchen i spåret mellan XIAO:n och stiften.
+
+![Dockan isärtagen, med namn på delarna](img/dock-exploded-sv.png)
+
+| Dockan bakifrån: USB-C till datorn | Dockan tom, sedd som ovan |
+|---|---|
+| ![Dockan bakifrån](img/dock-back.png) | ![Den tomma dockan](img/dock-empty.png) |
+
+**I dockan, i genomskärning:** rattens botten vilar på dockans sneda yta. Stiften
+trycker mot pogo-honan, magneterna ligger mitt för varandra, och XIAO:n (blå) och
+säkringen (gul) ligger i botten av dockan.
+
+![Ratten i dockan, genomskärning](img/docked-cutaway.png)
 
 ---
 
@@ -190,6 +236,8 @@ En nedtryckt brytare på det stiftet skulle kortsluta en utgång.
 
 ## 8. Laddningen: pogo och diod
 
+![Rattens undersida](img/bottom.png)
+
 ![Dockan](img/dockan.svg)
 
 **I ratten** sitter pogo-**honan** (de platta ytorna), jäms med botten. **I
@@ -258,6 +306,8 @@ går att dra ut om kortet behöver bytas.
 
 ## 11. Dockan
 
+![Dockan isärtagen](img/dock-exploded-sv.png)
+
 Dockan blir hubben: XIAO:n från Prospectorn kör tangentbordets dongel-firmware
 (ZMK), med USB-C mot datorn. Ratten och ljuslisten kopplar upp sig mot den som
 "extra halvor" av tangentbordet.
@@ -271,6 +321,12 @@ Dockan blir hubben: XIAO:n från Prospectorn kör tangentbordets dongel-firmware
 5. [ ] Krympslang över säkringen och skarvarna.
 6. [ ] Mät med USB-C i: pogo + till − ska ge 5 V. Kortslut **inte** för att
    testa säkringen.
+7. [ ] **I dockan:** pogo-hanen trycks in i fickan i den sneda ytan, stiften utåt
+   (en droppe CA-lim). Trådarna går ner genom hålet bakom den till spåret i botten.
+   Säkringen ligger i spåret, XIAO:n i facket med USB-C:n mot hålet i bakväggen.
+   Fäst XIAO:n med varmlim i kanterna. Magneterna (10 × 1,6) trycks in i sina fickor
+   under ytan innan det; testa först att de **drar till sig** rattens magneter (vänd
+   annars på dem). Sist fötterna.
 
 Varför säkringen? Pogo-stiften är magnetiska och sitter öppet. Fastnar ett gem
 eller en skruv på dem kortsluts datorns USB-port. Säkringen löser ut och
