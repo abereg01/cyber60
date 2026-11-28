@@ -26,17 +26,27 @@
   "feet vs base": 0.0,
   "pogo_pads vs base": 0.0,
   "pogo_pads vs battery": 0.0,
-  "steel_discs vs base": 0.0,
-  "steel_discs vs battery": 0.0,
-  "steel_discs vs feet": 0.0,
+  "knob_magnets vs base": 0.0,
+  "knob_magnets vs battery": 0.0,
+  "knob_magnets vs feet": 0.0,
+  "header_plug vs plate": 0.0,
+  "header_plug vs bezel": 0.0,
+  "header_plug vs pcb_parts": 0.0,
+  "header_plug vs mid_frame": 0.0,
+  "header_plug vs battery": 0.0,
+  "pogo_pads vs knob_magnets": 0.0,
   "dock vs docked knob": 0.0,
   "dock_feet vs docked knob": 0.0,
-  "dock_usb vs docked knob": 0.0,
+  "xiao vs docked knob": 0.0,
+  "ptc vs docked knob": 0.0,
   "pogo_pins vs docked knob": 0.0,
   "dock_magnets vs docked knob": 0.0,
-  "dock vs dock_usb": 0.0,
+  "dock vs xiao": 0.0,
+  "dock vs ptc": 0.0,
   "dock vs pogo_pins": 0.0,
-  "dock vs dock_magnets": 0.0
+  "dock vs dock_magnets": 0.0,
+  "xiao vs ptc": 0.0,
+  "pogo pins reach the pads (must be > 0)": 0.239
  },
  "size_mm": {
   "knob (w, d, h incl. feet)": [
@@ -69,6 +79,56 @@
   "plate": 14.6,
   "bezel": 4.2,
   "mid_frame": 15.2,
-  "dock": 73.8
+  "dock": 74.0
+ },
+ "bbox_dock": {
+  "dock": [
+   -30.0,
+   -17.31,
+   0.0,
+   30.0,
+   42.77,
+   41.77
+  ],
+  "dock_feet": [
+   -27.0,
+   -14.31,
+   -1.5,
+   27.0,
+   39.77,
+   0.0
+  ],
+  "xiao": [
+   -8.9,
+   19.37,
+   1.2,
+   8.9,
+   41.62,
+   5.46
+  ],
+  "ptc": [
+   -3.75,
+   9.07,
+   0.4,
+   3.75,
+   18.07,
+   4.0
+  ],
+  "pogo_pins": [
+   -7.25,
+   2.33,
+   4.51,
+   7.25,
+   7.99,
+   10.16
+  ],
+  "dock_magnets": [
+   -21.0,
+   12.81,
+   15.52,
+   21.0,
+   21.02,
+   23.72
+  ]
  }
 }

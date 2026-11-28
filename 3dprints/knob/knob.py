@@ -16,8 +16,13 @@ holds it like a mixing-desk control (think headphone charging stand). See
     bezel     black  holds the screen module on top of the post
     dock      light  a small block, narrower than the knob, with a V-shaped
                      slot: the knob's front edge drops in, its bottom rests on
-                     the slot's back face. Optional charging: magnetic pogo pins
-                     in that face, pads in the knob's bottom
+                     the slot's back face. Since 2026-11-28 it is the HUB: the
+                     XIAO nRF52840 (the keyboard's dongle) lies in a pocket open
+                     at the bottom, its USB-C through the back wall to the
+                     computer; its 5 V goes through a 0.75 A polyfuse to the
+                     magnetic pogo pins (Electrokit 41035991) in the back face.
+                     The knob has the flat half (41035992) flush in its bottom.
+                     2 + 2 magnets 10 x 1.6 (the owner's) snap it in place
 
 Stand-ins (bought parts): Waveshare ESP32-S3-Touch-AMOLED-1.75 board (sizes
 ASSUMED until we have the drawing), 6810-ZZ bearing, 5x2 mm magnets, steel
@@ -104,16 +109,27 @@ DOCK_ROUND = 3.0
 DOCK_CLEAR = 0.3
 COM_H = 15.0  # rough height of the knob's centre of mass (battery low, ring high)
 
-# Optional charging: a magnetic 2-pin pogo connector. Pads sit flush in the
-# knob's bottom near the front edge (hidden on the desk), spring pins in the
-# dock's back face. Face size + how far in from the knob's front edge.
-POGO_W, POGO_D, POGO_AT = 12.0, 5.0, 6.0
+# Charging: Electrokit's magnetic 2-pin pogo pair (Samzo PR5L-2P, datasheet: body
+# 14.5 x 4.0, 4.0 tall, pins 2.5 apart; the spring half's pins stand 1.0 proud and
+# travel 1.1). The flat half sits flush in the knob's bottom near the front edge
+# (hidden on the desk), the spring half in the dock's back face.
+POGO_W, POGO_D, POGO_H, POGO_AT = 14.5, 4.0, 4.0, 5.0
+POGO_FIT = 0.15  # per side
 
-# Two magnets under the dock's back face pull on two steel discs flush in the
-# knob's bottom, so it snaps into the slot and a tap on the ring can't tip it.
-DOCK_MAG_D, DOCK_MAG_T = 10.0, 3.0
-DISC_D, DISC_T = 10.0, 1.0
+# 2 magnets in the dock (MAG_SKIN under the back face) + 2 flush in the knob's bottom,
+# opposite poles facing: it snaps into the slot. The owner's 10 x 1.6 mm discs
+# (1.6 fits the knob's 2 mm floor without moving the battery).
+DOCK_MAG_D, DOCK_MAG_T = 10.0, 1.6
+KMAG_D, KMAG_T = 10.0, 1.6
 DOCK_MAG_X, DOCK_MAG_AT = 16.0, 22.0  # ±x; this far in from the knob's front edge
+MAG_SKIN = 0.8  # plastic over the dock's magnets (2 layers at 0.4; 0.3 printed as one weak layer)
+
+# The hub: XIAO nRF52840 (21 x 17.8, 1.0 board; USB-C receptacle 8.94 x 7.35 x 3.26 on
+# top, 1.3 past the board's end), in a pocket open at the bottom, USB-C out the back.
+XIAO_W, XIAO_L, XIAO_PCB = 17.8, 21.0, 1.0
+XIAO_Z0 = 1.2       # board bottom above the dock's bottom face (clear of the desk)
+USB_OVER = 1.3
+PTC_W, PTC_T, PTC_H = 7.5, 3.6, 9.0   # 0.75 A polyfuse body (Electrokit 41012197), lying in the groove
 
 # ── Derived heights ─────────────────────────────────────────────────────────
 
@@ -228,9 +244,11 @@ def base():
     m = base_outer() - cavity
     m -= cyl(PLATE_D + 0.8, Z_DECK0 - 0.5, BASE_H + 1)  # press plate opening
     m -= box(-4.6, 4.6, 40.0, 60.0, 14.4, 17.6)  # USB-C
-    m -= pogo_box(0.2, -0.01, FLOOR + 0.01)  # charging pads
-    for sx in (-1, 1):  # steel discs for the dock's magnets
-        m -= cyl(DISC_D + 0.3, -0.01, DISC_T + 0.1, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48)
+    m += pogo_box(1.4, FLOOR - 0.01, POGO_H + 1.2)  # boss inside: the socket is 4 tall, the floor 2
+    m -= pogo_box(POGO_FIT, -0.01, POGO_H + 0.05)  # the flat pogo half, flush with the bottom
+    m -= pogo_box(-0.6, POGO_H, POGO_H + 1.3)  # its two PCB pins + solder (wires go up into the base)
+    for sx in (-1, 1):  # magnets, flush with the bottom
+        m -= cyl(KMAG_D + 0.3, -0.01, KMAG_T + 0.1, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48)
     for sx in (-1, 1):  # bosses for the mid frame
         for sy in (-1, 1):
             m += cyl(7.0, FLOOR - 0.01, Z_MID0, 40.0 * sx, 40.0 * sy, seg=48)
@@ -315,17 +333,38 @@ def dock():
     m ^= rr_prism(DOCK_W, y1 - y0, 8.0, -1, top + 1, y=(y0 + y1) / 2)  # soft corners seen from above
     M = dock_matrix()
     m -= base_outer().transform(M)  # exact seat for the knob
-    m -= pogo_box(0.3, -5.0, 0.5).transform(M)  # pin connector pocket
-    m -= union([cyl(DOCK_MAG_D + 0.3, -DOCK_MAG_T - 0.3 - 0.6, -0.6, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT,
-                    seg=48) for sx in (-1, 1)]).transform(M)  # magnets, 0.6 mm under the face
-    # USB-C in the back, a small cavity for its board, and a wire channel to the pins
-    bf = dock_back_face()
-    m -= box(-8, 8, bf - 15, bf - 1.6, 3.0, 13.0)
-    m -= box(-4.6, 4.6, bf - 2.0, bf + 1.0, 6.4, 10.0)
-    pin_y = float((M @ np.array([0, -BASE_W / 2 + POGO_AT, -2.5, 1]))[1])
-    ztop = DOCK_H0 + pin_y * math.tan(math.radians(DOCK_ANGLE)) - 1.2
-    m -= box(-3, 3, pin_y, bf - 14, 3.0, min(ztop, 9.0))
+    m -= pogo_box(POGO_FIT, -POGO_H - DOCK_CLEAR - 0.05, 0.5).transform(M)  # the spring pogo half, face flush
+    m -= pogo_box(-0.6, -POGO_H - DOCK_CLEAR - 3.0, -POGO_H).transform(M)  # its pins + solder + wires
+    top = -DOCK_CLEAR - MAG_SKIN
+    m -= union([cyl(DOCK_MAG_D + 0.3, top - DOCK_MAG_T - 0.1, top, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT,
+                    seg=48) for sx in (-1, 1)]).transform(M)  # magnets, MAG_SKIN under the face
+    x0, x1, y0, y1, z0, z1 = xiao_pocket()
+    m -= box(x0, x1, y0, y1, -0.01, z1)  # XIAO pocket, open at the bottom: it goes in from below
+    zc = XIAO_Z0 + XIAO_PCB + 3.26 / 2
+    m -= box(-4.7, 4.7, y1 - 0.01, dock_back_face() + 0.5, zc - 1.8, zc + 1.8)  # USB-C hole (9.4 x 3.6)
+    m -= box(-6.4, 6.4, dock_back_face() - 0.8, dock_back_face() + 0.5, zc - 3.6, zc + 3.6)  # plug overmould recess
+    # wire groove (open at the bottom) from the XIAO to under the pogo pocket, room for the polyfuse
+    py0, py1, pz = pogo_bottom()
+    m -= box(-PTC_W / 2 - 0.6, PTC_W / 2 + 0.6, py0 - 1.0, y0 + 0.5, -0.01, PTC_T + 1.4)
+    m -= box(-3.0, 3.0, py0 - 1.0, py1 + 1.0, -0.01, pz + 0.5)  # up to the pins
     return m
+
+
+def xiao_pocket():
+    """The XIAO's pocket in dock coordinates, USB-C end towards the back (+y). The board's end
+    stops 0.3 short of the pocket's back wall; only the receptacle goes on through the USB hole,
+    its face 1.1 inside the back face (0.3 inside the plug recess), so a plug seats fully."""
+    y_end = dock_back_face() - 1.1 - USB_OVER + 0.3
+    return (-XIAO_W / 2 - 0.3, XIAO_W / 2 + 0.3, y_end - XIAO_L - 0.6, y_end, XIAO_Z0, XIAO_Z0 + XIAO_PCB + 3.6)
+
+
+def pogo_bottom():
+    """y range and the lowest z of the spring pogo pocket's back end (where the wires leave)."""
+    M = dock_matrix()
+    c = [M @ np.array([x, y, -POGO_H - DOCK_CLEAR - 3.0, 1.0])
+         for x in (-POGO_W / 2, POGO_W / 2) for y in (-BASE_W / 2 + POGO_AT - 2, -BASE_W / 2 + POGO_AT + 2)]
+    ys, zs = [float(p[1]) for p in c], [float(p[2]) for p in c]
+    return min(ys), max(ys), max(zs)
 
 
 def dock_feet():
@@ -334,25 +373,46 @@ def dock_feet():
                   for sx in (-1, 1) for y in (y0 + 8, y1 - 8)])
 
 
-def dock_usb():
-    bf = dock_back_face()
-    return box(-7, 7, bf - 13, bf - 1.8, 4.6, 6.4) + box(-4.4, 4.4, bf - 8, bf - 0.2, 6.6, 9.8)
+def xiao():
+    x0, x1, y0, y1, z0, z1 = xiao_pocket()
+    yb1 = y1 - 0.3  # board end; the receptacle hangs USB_OVER past it
+    zb = XIAO_Z0
+    m = box(-XIAO_W / 2, XIAO_W / 2, yb1 - XIAO_L, yb1, zb, zb + XIAO_PCB)
+    m += box(-5.0, 5.0, yb1 - 18.0, yb1 - 8.0, zb + XIAO_PCB, zb + XIAO_PCB + 1.8)  # the nRF52840 module can
+    return m
+
+
+def xiao_usb():
+    x0, x1, y0, y1, z0, z1 = xiao_pocket()
+    yb1, zb = y1 - 0.3, XIAO_Z0 + XIAO_PCB
+    return box(-4.47, 4.47, yb1 - 7.35 + USB_OVER, yb1 + USB_OVER - 0.05, zb, zb + 3.26)
+
+
+def ptc():
+    x0, x1, y0, y1, z0, z1 = xiao_pocket()
+    return box(-PTC_W / 2, PTC_W / 2, y0 - PTC_H - 1.0, y0 - 1.0, 0.4, 0.4 + PTC_T)
 
 
 def pogo_pins():
-    return pogo_box(0.0, -4.0, 0.0).transform(dock_matrix())
+    """The spring half, its face flush with the slot's back face; pins pressed into the knob's half."""
+    body = pogo_box(0.0, -POGO_H - DOCK_CLEAR, -DOCK_CLEAR)
+    y = -BASE_W / 2 + POGO_AT
+    pins = union([cyl(0.9, -DOCK_CLEAR - 0.01, -0.01, sx * 1.25, y, seg=24) for sx in (-1, 1)])
+    return (body + pins).transform(dock_matrix())
 
 
 def pogo_pads():
-    return pogo_box(0.0, 0.0, FLOOR)
+    """The flat half, flush in the knob's bottom."""
+    return pogo_box(0.0, 0.0, POGO_H)
 
 
-def steel_discs():
-    return union([cyl(DISC_D, 0.0, DISC_T, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48) for sx in (-1, 1)])
+def knob_magnets():
+    return union([cyl(KMAG_D, 0.0, KMAG_T, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48) for sx in (-1, 1)])
 
 
 def dock_magnets():
-    return union([cyl(DOCK_MAG_D, -DOCK_MAG_T - 0.75, -0.75, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48)
+    top = -DOCK_CLEAR - MAG_SKIN - 0.02
+    return union([cyl(DOCK_MAG_D, top - DOCK_MAG_T, top, sx * DOCK_MAG_X, -BASE_W / 2 + DOCK_MAG_AT, seg=48)
                   for sx in (-1, 1)]).transform(dock_matrix())
 
 
@@ -389,6 +449,13 @@ def switches():
     return union([polar(one.rotate((0, 0, 90)), SW_AT, a) for a in SW_ANGLES])
 
 
+def header_plug():
+    """Waveshare's 8-pin female header (about 8 mm tall) and our 8-pin plug with its wires,
+    hanging down through the hollow post. Position on the board ASSUMED."""
+    return (box(-10.2, 10.2, 15.5, 18.0, Z_PCB0 - 8.5, Z_PCB0)
+            + box(-10.0, 10.0, 15.7, 17.8, Z_PCB0 - 17.0, Z_PCB0 - 8.5))
+
+
 def drv2605():
     return (box(-12.5, 12.5, -9, 9, Z_MID1, Z_MID1 + 1.6)
             + box(-2, 2, -1.5, 1.5, Z_MID1 + 1.59, Z_MID1 + 2.6)).translate((0, -31, 0))
@@ -420,8 +487,9 @@ def feet():
 
 COLOURS = {  # Shoko: white caps, slate 5425 C, aqua 2975 C
     "ring": "#f4f5f3", "base": "#62808f", "dock": "#dde5ed", "bezel": "#1c1f23",
-    "pogo_pads": "#c9a64b", "pogo_pins": "#c9a64b", "dock_feet": "#2b2d31", "dock_usb": "#d9dadc",
-    "steel_discs": "#7b8188", "dock_magnets": "#aeb4ba",
+    "pogo_pads": "#2a2c30", "pogo_pins": "#2a2c30", "dock_feet": "#2b2d31", "xiao": "#2f5d9e",
+    "xiao_usb": "#c7cacd", "ptc": "#e3b23c", "knob_magnets": "#aeb4ba", "dock_magnets": "#aeb4ba",
+    "header_plug": "#f4c542",
     "glass": "#08090b", "panel": "#15181c", "pcb": "#1b1e22", "pcb_parts": "#3b4650",
     "plate": "#c3cad0", "mid_frame": "#a9b4bc", "bearing": "#cfd3d7", "steel": "#7b8188",
     "magnets_n": "#c4575b", "magnets_s": "#4d7db5", "battery": "#c9d0d6", "switches": "#26272b",
@@ -430,7 +498,8 @@ COLOURS = {  # Shoko: white caps, slate 5425 C, aqua 2975 C
 
 # Exploded view: how far each part moves up (mm)
 EXPLODE = {
-    "feet": -16, "base": 0, "usb_c": 0, "pogo_pads": 0, "steel_discs": 0, "battery": 34, "mid_frame": 58, "switches": 58, "drv2605": 58,
+    "feet": -16, "base": 0, "usb_c": 0, "pogo_pads": -10, "knob_magnets": -10, "battery": 34, "mid_frame": 58,
+    "switches": 58, "drv2605": 58, "header_plug": 150,
     "plate": 84, "lra": 84, "tmag": 84, "bearing": 108, "steel": 118, "magnets_n": 118,
     "magnets_s": 118, "ring": 134, "bezel": 156, "pcb_parts": 174, "pcb": 174, "panel": 174, "glass": 174,
 }
@@ -457,10 +526,10 @@ def main():
              **screen_parts(), "bearing": bearing(), "steel": steel(), "magnets_n": magnets(0),
              "magnets_s": magnets(1), "switches": switches(), "drv2605": drv2605(), "lra": lra(),
              "tmag": tmag(), "battery": battery(), "usb_c": usb_c(), "feet": feet(), "pogo_pads": pogo_pads(),
-             "steel_discs": steel_discs()}
+             "knob_magnets": knob_magnets(), "header_plug": header_plug()}
     M = dock_matrix()
-    dock_parts = {"dock": dock(), "dock_feet": dock_feet(), "dock_usb": dock_usb(), "pogo_pins": pogo_pins(),
-                  "dock_magnets": dock_magnets()}
+    dock_parts = {"dock": dock(), "dock_feet": dock_feet(), "xiao": xiao(), "xiao_usb": xiao_usb(), "ptc": ptc(),
+                  "pogo_pins": pogo_pins(), "dock_magnets": dock_magnets()}
     for name, m in parts.items():
         tm(m).export(os.path.join(flat_dir, f"{name}.stl"))
         tm(m.transform(M)).export(os.path.join(dock_dir, f"{name}.stl"))
@@ -475,15 +544,22 @@ def main():
              ("plate", "switches"), ("plate", "bearing"), ("plate", "tmag"), ("mid_frame", "battery"),
              ("mid_frame", "base"), ("mid_frame", "switches"), ("drv2605", "lra"), ("lra", "switches"),
              ("battery", "base"), ("usb_c", "base"), ("usb_c", "mid_frame"), ("feet", "base"),
-             ("pogo_pads", "base"), ("pogo_pads", "battery"), ("steel_discs", "base"),
-             ("steel_discs", "battery"), ("steel_discs", "feet")]
+             ("pogo_pads", "base"), ("pogo_pads", "battery"), ("knob_magnets", "base"),
+             ("knob_magnets", "battery"), ("knob_magnets", "feet"), ("header_plug", "plate"),
+             ("header_plug", "bezel"), ("header_plug", "pcb_parts"), ("header_plug", "mid_frame"),
+             ("header_plug", "battery"), ("pogo_pads", "knob_magnets")]
     checks = {f"{a} vs {b}": round((parts[a] ^ parts[b]).volume(), 2) for a, b in pairs}
     knob_all = union([parts[n].transform(M) for n in parts])
     for n, m in dock_parts.items():
         checks[f"{n} vs docked knob"] = round((m ^ knob_all).volume(), 2)
-    checks["dock vs dock_usb"] = round((st ^ dock_parts["dock_usb"]).volume(), 2)
-    checks["dock vs pogo_pins"] = round((st ^ dock_parts["pogo_pins"]).volume(), 2)
-    checks["dock vs dock_magnets"] = round((st ^ dock_parts["dock_magnets"]).volume(), 2)
+    for n in ("xiao", "xiao_usb", "ptc", "pogo_pins", "dock_magnets"):
+        checks[f"dock vs {n}"] = round((st ^ dock_parts[n]).volume(), 2)
+    checks["xiao vs ptc"] = round((dock_parts["xiao"] ^ dock_parts["ptc"]).volume(), 2)
+    # the pins must reach the knob's half: touching (0 overlap) but not 0.2 mm short
+    pads_docked = parts["pogo_pads"].transform(M)
+    checks["pogo pins reach the pads (must be > 0)"] = round(
+        (dock_parts["pogo_pins"] ^ pads_docked.translate((0, 0.2 * math.sin(math.radians(DOCK_ANGLE)),
+                                                           -0.2 * math.cos(math.radians(DOCK_ANGLE))))).volume(), 3)
 
     bb_st = st.bounding_box()
     a = math.radians(DOCK_ANGLE)
@@ -505,6 +581,7 @@ def main():
     }
     v = [0.0, math.cos(a), math.sin(a)]
     info["bbox"] = {n: [round(float(x), 2) for x in parts[n].bounding_box()] for n in parts}
+    info["bbox_dock"] = {n: [round(float(x), 2) for x in m.bounding_box()] for n, m in dock_parts.items()}
 
     def bbox_all(ms):
         b = np.array([m.bounding_box() for m in ms], float)
@@ -539,8 +616,8 @@ def write_specs(out, names, info):
         return [x]
 
     flat = [{"file": a + f"flat/{n}.stl", "color": COLOURS[n]} for n in names]
-    dock_only = [{"file": a + f"dock/{n}.stl", "color": COLOURS[n]}
-                 for n in ("dock", "dock_feet", "dock_usb", "pogo_pins", "dock_magnets")]
+    dock_names = ("dock", "dock_feet", "xiao", "xiao_usb", "ptc", "pogo_pins", "dock_magnets")
+    dock_only = [{"file": a + f"dock/{n}.stl", "color": COLOURS[n]} for n in dock_names]
     docked = [{"file": a + f"dock/{n}.stl", "color": COLOURS[n]} for n in names] + dock_only
     sc = info["scene"]
     hero_dock = {"name": "hero-dock", "dir": [-0.7, -1.0, 0.42], "zoom": 0.95}
@@ -560,6 +637,23 @@ def write_specs(out, names, info):
             hero_dock,
             {"name": "dock-side", "dir": [1.0, 0.0, 0.02], "zoom": 0.95},
             {"name": "dock-back", "dir": [0.75, 1.0, 0.55], "zoom": 0.95}]),
+        # From below: the magnets and the flat pogo half in the knob's bottom
+        "bottom": dict(common, size=[1400, 1000], parts=flat, shadow=90, views=[
+            {"name": "bottom", "dir": [0.25, -0.55, -1.0], "zoom": 0.85, "ground": False}]),
+        # The dock on its own, parts pulled out downwards (they go in from below / from the slot)
+        "dock-exploded": dict(common, size=[1500, 1300], cameraOut="/out", shadow=110, parts=[
+            {"file": a + "dock/dock.stl", "color": COLOURS["dock"]},
+            {"file": a + "dock/xiao.stl", "color": COLOURS["xiao"], "offset": [0, 0, -34]},
+            {"file": a + "dock/xiao_usb.stl", "color": COLOURS["xiao_usb"], "offset": [0, 0, -34]},
+            {"file": a + "dock/ptc.stl", "color": COLOURS["ptc"], "offset": [0, 0, -22]},
+            {"file": a + "dock/pogo_pins.stl", "color": COLOURS["pogo_pins"], "offset": [0, -16, 16]},
+            {"file": a + "dock/dock_magnets.stl", "color": COLOURS["dock_magnets"], "offset": [0, -28, 28]},
+            {"file": a + "dock/dock_feet.stl", "color": COLOURS["dock_feet"], "offset": [0, 0, -52]}],
+            views=[{"name": "dock-exploded", "dir": [-0.9, -0.75, 0.35], "zoom": 1.25, "ground": False}]),
+        # Docked, cut through the middle: pins on pads, magnets on magnets, the XIAO and its groove
+        "docked-cutaway": dict(common, size=[1400, 1000], parts=docked, shadow=110, views=[
+            {"name": "docked-cutaway", "dir": [1.0, 0.0, 0.05], "zoom": 0.9,
+             "section": {"normal": [-1, 0, 0], "at": 0.0}}]),
         # Same camera as hero-dock, knob taken away: how much is left on the desk
         "dock-empty": dict(common, size=[1400, 1000], parts=dock_only, shadow=110, views=[
             dict(hero_dock, name="dock-empty", target=sc["docked_centre"],

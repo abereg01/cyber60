@@ -1,6 +1,6 @@
 // Render STL parts to PNGs with three.js in headless Chromium.
 // Usage: node render.js spec.json   (run in the clipsnag:local image: Playwright + Chromium)
-// spec: { out: dir, size: [w,h], parts: [{file, color, offset:[x,y,z], opacity}],
+// spec: { out: dir, size: [w,h], parts: [{file, color, offset:[x,y,z], opacity, emissive}],
 //         views: [{name, dir:[x,y,z], up:[0,0,1], zoom, section: {axis, at}}],
 //         optional: bg, fov, near, far, exposure, shadow (half-size of the shadow box, default 80),
 //         shadowBias, normalBias, cameraOut (dir for <view>.camera.json);
@@ -38,8 +38,9 @@ for (const p of spec.parts) {
   const buf = await (await fetch('/files/' + encodeURIComponent(p.file))).arrayBuffer();
   const g = loader.parse(buf); g.computeVertexNormals();
   const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color:p.color||'#ffffff', roughness:0.55, metalness:0.0,
-      transparent: (p.opacity??1) < 1, opacity: p.opacity??1, side: THREE.DoubleSide, clippingPlanes: []}));
-  m.castShadow = true; m.receiveShadow = true;
+      transparent: (p.opacity??1) < 1, opacity: p.opacity??1, side: THREE.DoubleSide, clippingPlanes: [],
+      emissive: p.emissive || '#000000', emissiveIntensity: p.emissiveIntensity ?? 1}));  // emissive: a lit diffuser
+  m.castShadow = !p.emissive; m.receiveShadow = !p.emissive;
   if (p.offset) m.position.set(...p.offset);
   if (p.rotate) m.rotation.set(...p.rotate.map(d=>d*Math.PI/180));
   scene.add(m); meshes.push(m); box.expandByObject(m);

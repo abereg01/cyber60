@@ -43,7 +43,13 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$HERE":/src:ro -v "$WORK":/out -v
     -v "$FONTS":/fonts:ro cadtools:local python3 /src/label.py /out /renders /fonts
 # renders/ is gitignored; KNOB.md shows these copies (in git)
 mkdir -p "$HERE/../../img/knob"
-for f in hero hero-dock dock-empty dock-side dock-close exploded-labelled; do
+for f in hero hero-dock dock-empty dock-side dock-close exploded-labelled dock-exploded-labelled; do
     cp "$HERE/renders/$f.png" "$HERE/../../img/knob/"
 done
+# the Swedish build guide's pictures (cropped copies, in git)
+GUIDE=$HERE/../../guides/knob/img
+mkdir -p "$GUIDE"
+G="hero hero-dock dock-empty dock-back bottom cutaway docked-cutaway exploded-sv dock-exploded-sv"
+for f in $G; do cp "$HERE/renders/$f.png" "$GUIDE/"; done
+docker run --rm --user "$(id -u):$(id -g)" -v "$TOOLS":/t:ro -v "$GUIDE":/r cadtools:local python3 /t/crop.py /r $G
 ls "$HERE/renders"

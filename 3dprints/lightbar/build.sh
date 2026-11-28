@@ -28,8 +28,8 @@ for spec in "$WORK"/spec-*.json; do
         node /t/render.js "/out/$(basename "$spec")" | grep -E '^wrote|rror' || true
 done
 docker run --rm --user "$(id -u):$(id -g)" -v "$TOOLS":/t:ro -v "$HERE/renders":/r cadtools:local \
-    python3 /t/crop.py /r pod-window pod-cutaway pod-exploded
+    python3 /t/crop.py /r pod-window pod-cutaway pod-exploded bar-whole bar-monitor bar-pod-end
 # the build guide (Swedish) shows these copies, which are in git
 mkdir -p "$ROOT/guides/lightbar/img"
-for f in pod-window pod-cutaway pod-exploded; do cp "$HERE/renders/$f.png" "$ROOT/guides/lightbar/img/"; done
+for f in pod-window pod-cutaway pod-exploded bar-whole bar-monitor bar-pod-end; do cp "$HERE/renders/$f.png" "$ROOT/guides/lightbar/img/"; done
 ls "$HERE/renders"

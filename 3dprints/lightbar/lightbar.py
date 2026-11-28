@@ -322,8 +322,11 @@ BLACK, WHITE, GREEN, NAVY, AMBER = "#454b52", "#ece6d6", "#2e9b5f", "#3d5a99", "
 NV = np.array([0, NY, NZ]); TV = np.array([0, TY, TZ])
 
 
-def P(nm, color, off=(0, 0, 0), opacity=1.0):
-    return {"file": f"/out/assembly/{nm}.stl", "color": color, "offset": [float(v) for v in off], "opacity": opacity}
+def P(nm, color, off=(0, 0, 0), opacity=1.0, glow=None):
+    d = {"file": f"/out/assembly/{nm}.stl", "color": color, "offset": [float(v) for v in off], "opacity": opacity}
+    if glow:
+        d["emissive"], d["emissiveIntensity"] = glow, 0.9
+    return d
 
 
 inside = [P("radar", GREEN), P("c3", NAVY), P("fuse", AMBER)]
@@ -344,6 +347,32 @@ specs = {
         P("c3", NAVY, (-118, 0, 0)), P("radar", GREEN, (-185, 0, 0))], views=[
         {"name": "pod-exploded", "dir": [-0.25, -1.0, -0.45], "zoom": 0.62, "ground": False}]),
 }
+# The whole bar, put together (pictures only: her tubes are not in git), and a 49" monitor stand-in.
+# The clip and arm from her original are left out: they hang the bar on the monitor's top edge.
+joints = trimesh.util.concatenate([at(P5, x).copy() for x in JOINT_X])
+joints.apply_translation([0, 3.657, 3.657])
+bar_parts = {"bar_p4": at(P4, -300), "bar_n1": at(N, -162.5), "bar_p1": P1, "bar_n2": at(N, 162.5),
+             "bar_p3": at(P3, 301), "bar_joints": joints,
+             "diffuser": lbox(-350, 350, FLAT_OUT - 1.8, FLAT_OUT - 0.2, -11.0, 11.0)}
+for nm, m in bar_parts.items():
+    m.export(f"{AS}/{nm}.stl")
+MON = {"monitor": trimesh.creation.box(extents=[1200, 30, 360]), "screen": trimesh.creation.box(extents=[1180, 1, 340])}
+MON["monitor"].apply_translation([0, 20 + 15, -25 - 180])
+MON["screen"].apply_translation([0, 19.4, -25 - 180])
+for nm, m in MON.items():
+    m.export(f"{AS}/{nm}.stl")
+BAR = [P(n, "#fffaf0", glow="#fff4e0") if n == "diffuser" else P(n, BLACK) for n in bar_parts] + \
+      [P("pod", BLACK), P("cap", BLACK), P("window", WHITE)]   # the diffuser glows: the light is on
+SCREEN = [P("monitor", "#2a2d31"), P("screen", "#101317")]
+specs["bar"] = dict(base, size=[2400, 900], shadowBias=-0.0005, normalBias=0.6, parts=BAR, views=[
+    {"name": "bar-whole", "dir": [-0.18, -1.0, -0.42], "zoom": 0.5, "ground": False}])
+specs["bar-monitor"] = dict(base, size=[2200, 1100], far=9000, shadow=800, shadowBias=-0.0005, normalBias=0.6,
+                           parts=BAR + SCREEN, views=[
+    # from your chair: eyes about 65 cm away and a little below the bar
+    {"name": "bar-monitor", "dir": [0.0, -1.0, -0.17], "zoom": 0.68, "ground": False},
+    # the pod end, close: the white radar window looks the same way as the light
+    {"name": "bar-pod-end", "dir": [-0.55, -1.0, -0.45], "zoom": 0.16, "ground": False,
+     "target": [-395.0, 0.0, 0.0]}])
 for nm, s in specs.items():
     json.dump(s, open(f"{OUT}/spec-{nm}.json", "w"))
 
