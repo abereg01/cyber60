@@ -13,15 +13,14 @@ steered by the KNOB over Bluetooth (brightness, white temperature, colour).
 **Status (2026-11-28): print files, parts list and build guide.** Nothing is
 printed. Firmware **0.3.0** drives the light and reads the radar (compiles, host-tested, never run on hardware); it starts in log-only mode.
 
-## Her files are not in this repo
+## Her files and ours
 
-Her licence doesn't allow passing her model on, and this repo is public. So
-`Monitor_Light_Bar.3mf`, `Monitor+Light+Bar+-+Diffuser.stl` (in the CYBER60 root)
-and `original/` are in `.gitignore`, and so are **all the STL/3MF files here**: the
-pod and cap are cut from her end-cap outline and plug, and the rest is her meshes
-stretched. Only what is ours is tracked: `lightbar.py`, `build.sh`, this README and
-`report.json`. `./build.sh` rebuilds every print file locally from her originals
-(it reads `original/`, or the CYBER60 root).
+Her untouched originals (`Monitor_Light_Bar.3mf`, `Monitor+Light+Bar+-+Diffuser.stl`
+in the CYBER60 root, and `original/`) are in `.gitignore`. The print files here
+**are tracked** (since 2026-12-01, so they can be fetched from GitHub): the pod,
+cap and radar window are cut from her end-cap outline and plug, and the rest is her
+meshes stretched. Credit for the design is hers (link above). `./build.sh` rebuilds
+every print file locally from her originals (it reads `original/`, or the CYBER60 root).
 
 ## What changed (and nothing else)
 
@@ -43,12 +42,12 @@ end to end; the pod is a dark stub at the left end with a small white window.
 
 | File | What | In git |
 |---|---|---|
-| `lightbar-pod.stl` | Controller pod (print standing, open end down) | no (her cap plug) |
-| `lightbar-cap.stl` | USB-C end cap (print flange down) | no (her outline) |
-| `lightbar-radar-window.stl` | Radar window: the piece of the pod's front corner in front of the radar, cut out and printed on its own (standing, like the pod) in white or clear (black is often carbon-filled and soaks up 24 GHz); it wedges in from outside | no (cut from her outline) |
-| `Monitor_Light_Bar-700.3mf` | Her project made 700 mm: plate 1 tubes (her 3 + 2 new), plate 2 mount + 4 joiners, plate 3 pod + cap + radar window + 3 diffusers (fixed 2026-11-28: the pod and cap used to stand on the diffusers) | no (her geometry) |
+| `lightbar-pod.stl` | Controller pod (print standing, open end down) | yes |
+| `lightbar-cap.stl` | USB-C end cap (print flange down) | yes |
+| `lightbar-radar-window.stl` | Radar window: the piece of the pod's front corner in front of the radar, cut out and printed on its own (standing, like the pod) in white or clear (black is often carbon-filled and soaks up 24 GHz); it wedges in from outside | yes |
+| `Monitor_Light_Bar-700.3mf` | Her project made 700 mm: plate 1 tubes (her 3 + 2 new), plate 2 mount + 4 joiners, plate 3 pod + cap + radar window + 3 diffusers (fixed 2026-11-28: the pod and cap used to stand on the diffusers) | yes |
 | `renders/` | `pod-window`, `pod-cutaway`, `pod-exploded`, `pod-section` (light and radar arrows), `bar-whole`, `bar-monitor`, `bar-pod-end` (cropped copies go to the guide) | no (rebuilt) |
-| `lightbar-tube-175.stl`, `lightbar-diffuser-233.stl`, `Monitor+Light+Bar+-+Diffuser-700.stl` | The pieces on their own, for any slicer | no |
+| `lightbar-tube-175.stl`, `lightbar-diffuser-233.stl`, `Monitor+Light+Bar+-+Diffuser-700.stl` | The pieces on their own, for any slicer | yes |
 | `lightbar.py`, `build.sh`, `report.json` | Generator, runner, checks | yes |
 
 **Not opened in Bambu Studio yet.** The 3MF reloads cleanly in a mesh library

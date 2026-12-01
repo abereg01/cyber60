@@ -133,11 +133,9 @@ listen till cirka 1,8 A, men C3:an och radarn ska också få ström.
 
 ## 4. Skriv ut
 
-Filerna ligger i `3dprints/lightbar/` på poolen. De finns **inte på GitHub**:
-grundmodellen är Made by Jades och hennes licens tillåter inte att den sprids,
-så allt som bygger på hennes former hålls utanför det publika repot. Bygg om dem
-med `./build.sh` i den mappen (de läser hennes original från `original/`).
-Undantaget är radarfönstret: en enkel platta som är vår egen, så den finns i git.
+Filerna ligger i [`3dprints/lightbar/`](../../3dprints/lightbar/) (på GitHub och på poolen).
+De bygger på Made by Jades former; bygg om dem med `./build.sh` i den mappen
+(de läser hennes original från `original/`, som inte ligger i git).
 
 | Fil | Vad | Färg | Hur |
 |---|---|---|---|

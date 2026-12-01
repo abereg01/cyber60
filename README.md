@@ -161,7 +161,7 @@ draw/                   the keymap drawing's sources (keymap-drawer); screen pre
 img/                    the pictures in this README
 pi/                     the desk screen: app/ (LVGL), image/ (SD card), tools/
 3dprints/knob/          the desk knob + dock (concept model, renders)
-3dprints/lightbar/      the 700 mm light bar: generator, firmware (fw/), BLE spec; print files stay local (licence)
+3dprints/lightbar/      the 700 mm light bar: generator, print files (STL/3MF), firmware (fw/), BLE spec
 3dprints/trackpad/      Magic Trackpad tray with wrist rest
 3dprints/tools/         the shared CAD + render tools (Dockerfile, render.js, crop.py)
 3dprints/old/           no longer needed: prospector-case/, monitor/, pi-case/ (the Pi desk screen's case), stand/
