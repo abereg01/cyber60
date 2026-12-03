@@ -1,69 +1,5 @@
 {
  "checks": {
-  "ring vs bezel": 0.0,
-  "ring vs bearing": 0.0,
-  "ring vs base": 0.0,
-  "ring vs plate": 0.0,
-  "ring vs tmag": 0.0,
-  "ring vs magnets_n": 0.0,
-  "ring vs steel": 0.0,
-  "bezel vs glass": 0.0,
-  "bezel vs panel": 0.0,
-  "bezel vs pcb_parts": 0.0,
-  "plate vs pcb_parts": 0.0,
-  "plate vs base": 0.0,
-  "plate vs switches": 0.0,
-  "plate vs bearing": 0.0,
-  "plate vs tmag": 0.0,
-  "mid_frame vs battery": 0.0,
-  "mid_frame vs base": -0.0,
-  "mid_frame vs switches": 0.0,
-  "drv2605 vs lra": 0.0,
-  "lra vs switches": 0.0,
-  "battery vs base": 0.0,
-  "usb_c vs base": 0.0,
-  "usb_c vs mid_frame": 0.0,
-  "feet vs base": 0.0,
-  "pogo_pads vs base": 0.0,
-  "pogo_pads vs battery": 0.0,
-  "knob_magnets vs base": 0.0,
-  "knob_magnets vs battery": 0.0,
-  "knob_magnets vs feet": 0.0,
-  "header_plug vs plate": 0.0,
-  "header_plug vs bezel": 0.0,
-  "header_plug vs pcb_parts": 0.0,
-  "header_plug vs mid_frame": 0.0,
-  "header_plug vs battery": 0.0,
-  "pogo_pads vs knob_magnets": 0.0,
-  "base_top vs base": -0.0,
-  "base_top vs plate": -0.0,
-  "base_top vs ring": 0.0,
-  "base_top vs mid_frame": 0.0,
-  "screws vs plate": 0.0,
-  "screws vs ring": 0.0,
-  "screws vs battery": 0.0,
-  "mid_frame vs drv2605": 0.0,
-  "mid_frame vs plate": 0.0,
-  "tmag vs switches": 0.0,
-  "tmag vs drv2605": 0.0,
-  "tmag vs mid_frame": 0.0,
-  "tmag vs lra": 0.0,
-  "lra vs plate": 0.0,
-  "lra vs mid_frame": 0.0,
-  "drv2605 vs switches": 0.0,
-  "drv2605 vs battery": 0.0,
-  "switches vs battery": 0.0,
-  "diode vs base": 0.0,
-  "diode vs battery": 0.0,
-  "switches vs base_top": 0.0,
-  "tmag vs base_top": 0.0,
-  "tmag vs base": 0.0,
-  "tmag vs bezel": 0.0,
-  "screws vs base": 0.0,
-  "screws vs mid_frame": 0.0,
-  "screws vs feet": 0.0,
-  "screws vs base_top": 0.0,
-  "feet vs knob_magnets": 0.0,
   "dock vs docked knob": 0.0,
   "dock_feet vs docked knob": 0.0,
   "xiao vs docked knob": 0.0,
@@ -92,10 +28,10 @@
   "knob (w, d, h incl. feet)": [
    104.0,
    104.0,
-   42.5
+   43.0
   ],
   "ring": [
-   94.0,
+   90.0,
    16.0
   ],
   "dock (w, d, h)": [
@@ -104,88 +40,144 @@
    41.8
   ]
  },
- "ring_top_above_desk_mm": 42.5,
- "screen_glass_d_mm": 48.0,
- "ring_width_mm": 19.4,
- "press_travel_mm": 0.6,
+ "ring_top_above_desk_mm": 43.0,
+ "screen_glass_d_mm": 48.96,
+ "ring_width_mm": 17.8,
+ "press": {
+  "floating_part_g (ring, plate, bearing, screen\u2026)": 147,
+  "spring_preload_N (default shims)": 5.1,
+  "installed_spring_length_mm (default shims)": 9.3,
+  "press_to_click_N by shims under each spring (centre, dimple, ring edge)": {
+   "0": [
+    2.4,
+    1.3,
+    1.2
+   ],
+   "1": [
+    3.3,
+    1.9,
+    1.7
+   ],
+   "2": [
+    4.3,
+    2.4,
+    2.1
+   ],
+   "3": [
+    5.2,
+    2.9,
+    2.6
+   ],
+   "4": [
+    6.2,
+    3.5,
+    3.1
+   ]
+  },
+  "centre_travel_at_the_stops_mm": [
+   0.44,
+   0.5
+  ],
+  "click_before_the_stop_mm (grub: in until it clicks on the stops, then 1/4 turn)": 0.125,
+  "ring_edge_drop_at_the_stops_mm (must be < RING_LIFT)": 1.0,
+  "ring_lift_mm": 1.5,
+  "tmag_chip_to_magnets_mm": 4.7
+ },
  "docked": {
   "angle_deg": 45.0,
-  "screen_centre_above_desk_mm": 70.8,
+  "screen_centre_above_desk_mm": 71.1,
   "tip_margin_mm (centre of mass in front of the slot's back edge, rough)": 10.6
  },
  "volume_cm3": {
-  "base": 38.8,
-  "base_top": 8.2,
-  "ring": 53.8,
-  "plate": 15.5,
-  "bezel": 4.2,
-  "mid_frame": 14.8,
+  "base": 52.5,
+  "base_top": 7.2,
+  "ring": 37.8,
+  "ring_cap": 15.7,
+  "plate": 19.2,
+  "bezel": 2.7,
+  "mid_frame": 26.6,
   "dock": 68.5
  },
  "print_files": {
   "knob-tray": {
    "size_mm": [
-    104.0,
-    104.0,
+    104.6,
+    104.6,
     22.2
    ],
-   "steep_overhang_mm2": 297.9
+   "steep_overhang_mm2": 299.8
   },
   "knob-top-ring": {
    "size_mm": [
-    99.6,
-    99.6,
-    10.5
+    100.2,
+    100.2,
+    8.0
    ],
    "steep_overhang_mm2": 0.0
   },
   "knob-mid-frame": {
    "size_mm": [
-    92.0,
-    92.0,
-    3.0
+    92.6,
+    92.6,
+    8.0
    ],
-   "steep_overhang_mm2": 0.0
+   "steep_overhang_mm2": 31.2
   },
   "knob-press-plate": {
    "size_mm": [
-    91.0,
-    91.0,
-    12.4
+    90.9,
+    90.9,
+    11.4
    ],
-   "steep_overhang_mm2": 545.4
+   "steep_overhang_mm2": 649.2
   },
   "knob-ring": {
    "size_mm": [
-    94.0,
-    94.0,
-    16.0
+    90.5,
+    90.5,
+    12.0
    ],
-   "steep_overhang_mm2": 1778.0
+   "steep_overhang_mm2": 55.9
+  },
+  "knob-ring-cap": {
+   "size_mm": [
+    90.5,
+    90.5,
+    4.0
+   ],
+   "steep_overhang_mm2": 9.4
   },
   "knob-bezel": {
    "size_mm": [
-    54.0,
-    54.0,
-    7.2
+    53.4,
+    53.4,
+    8.6
    ],
    "steep_overhang_mm2": 0.0
   },
   "dock": {
    "size_mm": [
-    60.0,
-    60.1,
+    60.4,
+    60.4,
     41.8
    ],
-   "steep_overhang_mm2": 430.0
+   "steep_overhang_mm2": 434.9
   },
   "dock-lid": {
    "size_mm": [
-    52.6,
-    37.1,
+    52.9,
+    37.3,
     3.0
    ],
-   "steep_overhang_mm2": 42.0
+   "steep_overhang_mm2": 42.5
+  },
+  "knob-spring-shims": {
+   "size_mm": [
+    34.2,
+    34.2,
+    0.6
+   ],
+   "steep_overhang_mm2": 0.0
   }
  },
  "bbox_dock": {
@@ -272,54 +264,54 @@
  },
  "anchor": {
   "qwiic_1": [
-   18.639302696728375,
-   9.943252772435963,
-   17.0
+   16.3024992339936,
+   -24.195619626188876,
+   18.3288499438262
   ],
   "qwiic_2": [
-   7.526309329788406,
-   -22.453943331117756,
-   17.6
+   16.901135316490375,
+   16.0,
+   18.6
   ],
   "int_wire": [
-   17.885655703205252,
-   2.194137781475151,
-   18.252626962876892
+   18.41715448992452,
+   -19.775041837950017,
+   18.456034349842525
   ],
   "lra_wires": [
-   -33.724823537124244,
-   -20.233411761278113,
-   16.80835294031953
+   -10.905848919025297,
+   13.540413438796385,
+   17.677299893031567
   ],
   "sw_com": [
-   45.0,
-   -29.069736412883117,
-   10.3
+   0.5,
+   -9.2143187967846,
+   13.0
   ],
   "sw_no": [
-   44.0,
-   -29.668816993567688,
-   9.6
+   2.8,
+   -8.973759162057693,
+   13.0
   ],
   "pogo_plus": [
-   2.5407120127228726,
-   -42.57470167066444,
-   4.636205250599666
+   1.4135795119047325,
+   -44.70988683333375,
+   4.7111137571429635
   ],
   "pogo_vbus": [
    4.0,
-   -23.30453158757101,
-   16.567901009865125
+   -39.700902220347466,
+   16.87637439807904
   ],
   "pogo_gnd": [
    -4.0,
-   -20.447113390542434,
-   16.700598449355613
+   -38.48487755659136,
+   16.945729416924447
   ],
   "bat_lead": [
-   -17.925925433451926,
-   0.0,
-   11.0
+   -6.0,
+   -44.11739363008682,
+   8.498922927869009
   ]
  }
 }

@@ -6,11 +6,11 @@ kloss med en 45°-ficka. Dockan är också **hubben**: XIAO-kortet från Prospec
 sitter i den, med sin USB-C mot datorn. Tangentbordet, ratten och ljuslisten
 pratar alla med dockan, och datorn ser bara ett vanligt USB-tangentbord.
 
-**Läget (2026-11-28):** elektroniken är bestämd, dockan är omritad som hubb, och
-**utskriftsfilerna finns** (kapitel 13). Modellen är kontrollerad: inga delar krockar
-och pogo-stiften når honan. Inget är utskrivet eller provat än, och **skärmkortets mått
-är fortfarande antagna**: mät ditt kort innan du skriver ut ramen och pressplattan.
-Monteringen steg för steg finns i kapitel 15.
+**Läget (2026-12-03): version 2.** Allt du hittade i första provutskriften är åtgärdat
+(kapitel 13), tryckmekaniken är ny (kapitel 7), och skärmkortets mått kommer nu från
+Waveshares ritning. Modellen är kontrollerad: inga delar krockar. Köp fjädrar, en
+stoppskruv M3 × 5 och 5-minutersepoxi innan du monterar (kapitel 2). Monteringen steg
+för steg finns i kapitel 15.
 
 ![Ratten i dockan](img/hero-dock.png)
 
@@ -25,7 +25,7 @@ Monteringen steg för steg finns i kapitel 15.
 4. [Kontrollera skärmkortet](#4-kontrollera-skärmkortet)
 5. [Bänktest: sensorn och en magnet](#5-bänktest-sensorn-och-en-magnet)
 6. [Haptiken: DRV2605L och LRA](#6-haptiken-drv2605l-och-lra)
-7. [Tryckbrytarna](#7-tryckbrytarna)
+7. [Tryckbrytaren](#7-tryckbrytaren)
 8. [Laddningen: pogo och diod](#8-laddningen-pogo-och-diod)
 9. [Batteriet](#9-batteriet)
 10. [Den 8-poliga kontakten](#10-den-8-poliga-kontakten)
@@ -52,7 +52,8 @@ den ihåliga stolpen till basen.
 ![Ratten isärtagen, med namn på delarna](img/exploded-sv.png)
 
 **Genomskärning:** skärmen överst, ringen på lagret, magneterna i ringens undersida
-precis över sensorn, pressplattan på de tre brytarna, och batteriet i botten.
+precis över sensorn, pressplattan på fyra fjädrar med brytaren i mitten, och batteriet
+i botten.
 
 ![Ratten i genomskärning](img/cutaway.png)
 
@@ -91,7 +92,8 @@ säkringen (gul) ligger i botten av dockan.
   ringens undersida: så vet ratten hur mycket du vrider. Inga delar nöts.
 - **DRV2605L + LRA** ger klickkänslan: en liten linjär vibrator som "knäpper"
   för varje steg.
-- **Tre mikrobrytare** under ringen: tryck ner hela ratten för att klicka.
+- **En mikrobrytare** i mitten, under pressplattan: tryck ner ratten var som helst
+  för att klicka. Fyra fjädrar bär vikten (kapitel 7).
 - **Magnetiska pogo-kontakter** i botten laddar ratten när den står i dockan.
   En **diod** ser till att USB-kabelns 5 V aldrig hamnar på de öppna
   kontakterna.
@@ -106,9 +108,9 @@ adress (0x5A).
 | Stift | Namn | Används till |
 |---|---|---|
 | 1 | VBUS | Laddning in från dockan (via dioden) |
-| 2 | GND | Jord: Qwiic, brytarna, pogo − |
+| 2 | GND | Jord: Qwiic, brytaren, pogo − |
 | 3 | 3V3 | Matar sensorn och haptikkortet |
-| 4 | GPIO44 | Tryckbrytarna |
+| 4 | GPIO44 | Tryckbrytaren |
 | 5 | GPIO43 | Används inte |
 | 6 | GPIO17 | SDA (Qwiic blå) |
 | 7 | GPIO18 | SCL (Qwiic gul) |
@@ -134,8 +136,12 @@ adress (0x5A).
 | Magnet-pogo 2-pol **hona** | 1 | Electrokit | 41035992 | 17 | I rattens botten |
 | Diod 1N5819 (Schottky 1 A) | 1 (köp 3) | Electrokit | 41013389 | 0,75 | |
 | Stiftlist 2,54 mm 1 × 40 | 1 | Electrokit | 41016411 | 7 | Blir den 8-poliga kontakten |
-| Stålkulor 3 mm | 220 | | | | **Beställda** |
-| Mikrobrytare Omron D2FC-F-7N | 3 | | | 0 | **Har du** |
+| Stålkulor 3 mm | 220 | | | | **Beställda**. Ligger nu i en låda i basen (tyngd), inte i ringen |
+| Mikrobrytare Omron D2FC-F-7N | **1** | | | 0 | **Har du** (v1 hade 3) |
+| Tryckfjädrar ca 7 × 12,5 mm (tråd 0,5) | 4 | Electrokit eller Biltema | 41024579 (79 kr) / 2000064323 "Fjädrar 200 st" | 79–100 | Båda sortimenten har 7 × 12,5. Se kapitel 7 |
+| Stoppskruv M3 × 5 (insex, plan ände) | 1 | Biltema / järnhandel | | 10 | Ställer in klicket |
+| 2-komponents epoxi, 5 minuter | 1 | Biltema / Clas Ohlson | | 40 | Lagret i ringen och på stolpen, ramen |
+| Filament 1,75, en bit | 15 mm | | | 0 | **Har du**: 3 styrpinnar à 5 mm i ringens topp |
 | Silikonfötter Ø12 mm | 4 | Clas Ohlson/Biltema | | 20 | |
 | Gänginsatser M3 (för värme), ca Ø4,6 × 5,7 | 4 + 2 | | | 0 | **Har du**: 4 i toppringens klackar, 2 i dockan |
 | Skruv M3 × 16, kullrigt huvud | 4 | | | 0 | **Har du**: underifrån, fötterna täcker dem |
@@ -224,15 +230,36 @@ LRA:n har två små **kontaktytor**, inga trådar. De är känsliga för värme.
 
 ---
 
-## 7. Tryckbrytarna
+## 7. Tryckbrytaren
 
-Tre Omron D2FC under pressplattan, **parallellt**: ett tryck var som helst på
-ratten sluter minst en av dem. Använd bara **COM** och **NO** på varje brytare
-(NC lämnas).
+**Varför bara en nu (v2):** i v1 vilade hela den rörliga delen (ring, lager, skärm, platta,
+cirka 140 g) på tre brytare som bara tål 0,4–0,7 N. De var nästan nedtryckta redan i vila,
+och när ringen gungade klickade de om varandra: 4–5 klick per tryck. Nu bärs vikten av **4
+fjädrar** som trycker pressplattans fläns **upp mot toppringen**. Plattan ligger alltså stilla
+mot ett stopp tills du trycker. **En** Omron D2FC sitter i mitten på en sockel, och en
+**stoppskruv** i plattan trycker på dess knapp.
 
-1. [ ] Löd en svart tråd från COM till COM till COM (alla tre ihop).
-2. [ ] Löd en grå tråd från NO till NO till NO.
-3. [ ] Svart → **stift 2** (GND), grå → **stift 4** (GPIO44). Firmware slår på
+Trycker du vid kanten tippar plattan kring flänsens bortre kant, så mitten går ner ändå: ett
+tryck var som helst ger **ett** klick. Två stopp bredvid brytaren gör att knappen aldrig
+trycks längre än den tål.
+
+**Kraften ställs med brickor.** Fjädrarna står i 3 mm djupa koppar i pelarna, och under varje
+fjäder lägger du 0–4 utskrivna brickor (0,6 mm, filen `knob-spring-shims.stl`). Fler brickor =
+tyngre tryck. Från modellen (fjädrarna antagna 0,4 N/mm, mät gärna en):
+
+| Brickor per fjäder | Mitt på skärmen | Fingergropen | Ringens kant |
+|---|---|---|---|
+| 0 | 2,4 N | 1,3 N | 1,2 N |
+| 1 | 3,3 N | 1,9 N | 1,7 N |
+| **2 (börja här)** | **4,3 N** | **2,4 N** | **2,1 N** |
+| 3 | 5,2 N | 2,9 N | 2,6 N |
+| 4 | 6,2 N | 3,5 N | 3,1 N |
+
+En musknapp är cirka 0,7 N: med 2 brickor är det ett bestämt tryck som inte går av av misstag.
+Lägg lika många brickor under alla fyra fjädrarna.
+
+1. [ ] Löd en **svart** tråd på brytarens **COM** och en **grå** på **NO** (NC lämnas).
+2. [ ] Svart → **stift 2** (GND), grå → **stift 4** (GPIO44). Firmware slår på
    den interna pull-up-resistorn, så inga fler delar behövs.
 
 Varför GPIO44 och inte 43? GPIO43 skickar startmeddelanden när kortet bootar.
@@ -295,9 +322,9 @@ går att dra ut om kortet behöver bytas.
    | Stift | Trådar |
    |---|---|
    | 1 VBUS | från dioden (randänden) |
-   | 2 GND | Qwiic svart + brytarnas COM + pogo − (tvinna ihop alla tre) |
+   | 2 GND | Qwiic svart + brytarens COM + pogo − (tvinna ihop alla tre) |
    | 3 3V3 | Qwiic röd |
-   | 4 GPIO44 | brytarnas NO |
+   | 4 GPIO44 | brytarens NO |
    | 5 GPIO43 | tomt |
    | 6 GPIO17 | Qwiic blå |
    | 7 GPIO18 | Qwiic gul |
@@ -348,10 +375,12 @@ firmware-steget.
 
 - [x] Dockan omritad som hubb (XIAO, pogo-hane, magneter 10 × 1,6).
 - [x] Utskriftsfiler för ratten och dockan (kapitel 13) och montering steg för steg (kapitel 15).
-- [ ] **Mät skärmkortet** (glasets och kortets diameter, höjden på delarna baktill) och
-      rätta `GLASS_D`, `PCB_D`, `PARTS_H` i `knob.py` innan ramen och plattan skrivs ut.
-- [ ] Var 8-poliga hylslisten sitter på kortet: modellen gissar (kontakten hänger ner i stolpen).
-- [ ] Provutskrifter: ringen på lagret, pressplattan i toppringen (klick + fjädring).
+- [x] Skärmkortets mått från Waveshares ritning (2026-12-03): glas Ø48,96, kort Ø46, hylslisten
+      18,68 under mitten, USB-C på baksidan.
+- [ ] Mät när kortet kommer: hur höga delarna på baksidan är (`PARTS_H`, antaget 2 mm) och
+      USB-C-uttagets höjd (`USB_H`, antaget 3,2).
+- [ ] Provutskrift 2: magneter och lager i ringen, plattans glapp, klicket (kraft och ett klick
+      per tryck), att ringen går att lyfta i.
 - [ ] Firmware: testprogram för sensorn (steg 5), sedan rattens riktiga program
       och dongeln utan skärm.
 
@@ -362,47 +391,67 @@ firmware-steget.
 ## 13. Skriv ut
 
 Filerna ligger i `3dprints/knob/print/` (de finns på GitHub). Alla skrivs ut **utan stöd**, i det läge
-filen redan har. Det enda som "hänger i luften" är taken över fickorna (magneter, TMAG-kortet,
-skruvskallarna, stålkulornas kanal): korta broar.
+filen redan har.
+
+**Version 2 (2026-12-03).** Allt från den första provutskriften är åtgärdat: tjockare golv, ny
+tryckmekanik (kapitel 7), djupa fickor med stift för korten, styrribbor för pressplattan, större hål
+för magneterna och lagret, stålkulorna i basen och en ring som limmas ihop till en enhet.
+
+**Krympningen är redan inräknad** i filerna. Din skrivare gör allt cirka 0,6 % för litet i sidled
+och hål ytterligare 0,15 mm för små (det mätte du: 5,2 blev för trångt för 5,03-magneterna, 65,1
+blev 64,5, och plattans glapp blev större än ritat). Filerna är därför uppskalade 0,6 % i sidled,
+och hålen är 0,15 mm större. Skala alltså **inte** filerna, och slå inte på slicerns egen
+krymp- eller hålkompensering ("shrinkage compensation", "hole horizontal expansion").
 
 | Fil | Del | Tips |
 |---|---|---|
-| `knob-tray.stl` | Basen (tråget) | Golv nedåt |
+| `knob-tray.stl` | Basen (tråget) | Golv nedåt. 3 mm golv nu |
 | `knob-top-ring.stl` | Toppringen, **inga hål ovanpå** | Ovansidan mot plattan, klackarna uppåt |
-| `knob-mid-frame.stl` | Mellanramen | Platt |
-| `knob-press-plate.stl` | Pressplattan + stolpen | Flänsen nedåt |
-| `knob-ring.stl` | Ringen | Undersidan nedåt; vit |
-| `knob-bezel.stl` | Ramen runt skärmen | Svart |
+| `knob-mid-frame.stl` | Mellanramen | Platt. 3,5 mm tjock nu: den bär stoppen och får inte svikta |
+| `knob-press-plate.stl` | Pressplattan + stolpen | Flänsen nedåt. **Samma färg som basen** (den syns i springan under ringen) |
+| `knob-ring.stl` | Ringens kropp | **Upp och ner** (filen ligger så): skarvytan mot plattan, lagersätet uppåt. Vit |
+| `knob-ring-cap.stl` | Ringens topp med fingergropen | **Gropen uppåt**. Variabel lagerhöjd (0,08 mm) för de översta 2,4 mm, annars syns gropen som trappsteg, och **strykning (ironing)** av toppen. Vit |
+| `knob-spring-shims.stl` | 16 brickor till fjädrarna | Platt. Ställer in tryckkraften (kapitel 7) |
+| `knob-bezel.stl` | Ramen runt skärmen | Undersidan nedåt. Svart |
 | `dock.stl` | Dockan | **Upp och ner** (filen ligger så): den sneda fickan blir 45°, som skrivs ut utan stöd |
 | `dock-lid.stl` | Dockans lock | Platt |
 
-**Mät skärmkortet innan du skriver ut ramen och plattan:** kortets mått är fortfarande antagna
-(glas Ø48, kort Ø46). Passar inte ditt kort, ändra `GLASS_D`/`PCB_D` överst i `knob.py` och kör
-`./build.sh`.
+**Elefantfot:** ringens kropp och topp limmas mot varandra med ytorna som låg mot plattan. Har din
+skrivare elefantfot (första lagret bredare), slå på "elephant foot compensation" (0,2) för de två,
+annars syns skarven. Borra ur styrpinnarnas hål på de ytorna med ett 1,8 mm borr (för hand).
 
 ### Så sitter allt fast
 
-Inga skruvar syns: ratten skruvas ihop underifrån och fötterna sitter över skruvskallarna.
+Inga skruvar syns: ratten skruvas ihop underifrån och fötterna sitter över skruvskallarna. Allt
+ovanför basen limmas till **en enhet**: du ska kunna lyfta hela ratten i ringen.
 
 | Del | Hur den sitter |
 |---|---|
 | Toppringen | 4 skruvar M3 × 16 **underifrån**, genom basens hörn och mellanramen, in i gänginsatser i toppringens klackar. Fötterna sätts över skallarna |
-| Mellanramen | Klämd i hörnen mellan basens och toppringens klackar (skruvarna går igenom den) |
-| Pressplattan | Hålls fast av toppringen: dess fläns ligger under ringen. Brytarna trycker den uppåt |
-| Batteriet | Dubbelhäftande tejp mot golvet; mellanramen ligger 0,9 mm ovanför, så det kan inte röra sig |
-| Mikrobrytarna | I sina ramar på mellanramen, stiften genom slitsarna och lödda. En droppe CA-lim om de glappar |
-| DRV2605L | Dubbelhäftande skumtejp i sin grunda ficka på mellanramen |
-| TMAG5273 | Dubbelhäftande skumtejp, **baksidan** mot pressplattans undersida i sin grunda ficka (komponenterna nedåt). Fickan håller den i rätt läge under magnetbanan |
-| LRA:n | En droppe CA-lim (eller dess egen tejp) i sin runda ficka under pressplattan |
+| Mellanramen | Klämd i hörnen mellan basens och toppringens klackar, 3,5 mm tjock så den inte sviktar under stoppen. Den är också lock över stålkulornas låda |
+| Pressplattan | 4 fjädrar trycker dess fläns **upp mot toppringens undersida**. 6 ribbor i toppringen styr den (0,25 mm spel), så den varken glappar i sidled eller gungar |
+| Fjädrarna | Står i 3 mm djupa koppar på 4 pelare från golvet (med brickorna i botten) och i koppar under plattan: de kan inte hoppa ur |
+| Mikrobrytaren | I sin kant på mellanramen, stiften ner genom slitsen och lödda under. **Limmad** (en droppe CA-lim under): inget annat håller den |
+| Stoppskruven M3 × 5 | Gängar sig själv i plattans brygga, rakt ovanför brytarens knapp. Gänga upp hålet i steg 5, ställ in i steg 13 |
+| DRV2605L | Komponenterna uppåt, helt nedsänkt i mellanramen, på 4 utskrivna stift genom kortets hål. Stiften sticker upp 1,5 mm: smält dem platta med lödpennan (som en nit) |
+| TMAG5273 | Helt nedsänkt i en 2 mm djup ficka under pressplattan, på 4 stift. Stiften sticker bara ut 0,4 mm, för lite att smälta: **en droppe CA-lim** på varje stift |
+| LRA:n | I sin kopp i stolpens botten (4,5 mm djup), fliken i slitsen. Dess egen tejp, eller en droppe CA-lim i kanten (inte på flikens lödytor) |
+| Batteriet | Dubbelhäftande tejp (eller skumtejp) mot golvet, mellan två låga ribbor som hindrar det från att glida i sidled; mellanramen ligger strax ovanför |
+| Stålkulorna | I lådan baktill i basen. **Häll epoxi över dem** så den rinner ner mellan kulorna: 220 kulor fyller bara 70 % av lådan, och lösa kulor skramlar när ratten lutar i dockan |
 | Pogo-honan + 2 magneter | Pressas in i sina fickor i bottnen, en droppe CA-lim |
 | Dioden | Sitter på trådarna, under krympslang; en bit tejp mot golvet |
-| Skärmkortet | Vilar på ramens kant inuti; några punkter varmlim (eller silikon) i kanten så det går att ta loss |
-| Ramen runt skärmen | CA-lim mot stolpens topp |
-| Ringen | Lagret pressas in i ringen och på stolpen (pressfit); magneter och stålkulor limmas |
+| Lagret i ringen | Pressas in i ringens säte (8 krossribbor) upp mot kanten, **epoxi** runt ytterringen. Kanten ligger bara mot ytterringens metall |
+| Lagret på stolpen | Innerringen **glider** på stolpen (8 ribbor, 0,1 mm spel) ner mot stolpens ansats, **epoxi** på stolpens övre del. Tryck aldrig: kraften skulle gå genom kulorna |
+| Ringens topp | 3 styrpinnar (filament 1,75, 5 mm) + lim mot kroppen |
+| Ramen runt skärmen | **Epoxi bara mot stolpens topp** (dess 3 klackar). Den vilar på lagrets innerring, *ovanpå* lagret, inte i det, och håller lagret och ringen kvar på stolpen |
+| Skärmkortet | Vilar på 3 klackar i ramen, glaset i ramens kant; några punkter varmlim (eller silikon) i kanten så det går att ta loss |
 | **Dockan:** XIAO:n | Ligger i sin ficka **på locket**: locket håller den, fickans väggar tar emot när du sätter i och drar ur kabeln. Inget lim |
 | Dockan: säkringen | I spåret, under locket |
 | Dockan: lock | 2 skruvar M3 × 6 i gänginsatser, under de bakre fötterna |
 | Dockan: pogo-hanen + 2 magneter | Pressas in i den sneda ytan, en droppe CA-lim |
+
+**Aldrig CA-lim nära lagret.** Tunt CA kryper in under skärmarna och låser kulorna. Använd epoxi, och
+bara på ytter- och innerringens cylindrar, aldrig på skärmarna (den platta ringen mellan dem).
 
 ## 14. Elektroniken på plats
 
@@ -416,42 +465,75 @@ mellanramen, och de kopplas i kedja: kontakten → Qwiic-kabel 1 → TMAG → Qw
 
 ## 15. Montera ratten, steg för steg
 
-Delarna som svävar i bilden är de du sätter i just då, och de kommer från det hållet.
+Delarna som svävar i bilden är de du sätter i just då, och de kommer från det hållet. Ha
+5-minutersepoxi, lödpenna (för insatser och stift) och en 1,5 mm insexnyckel framme.
 
 1. [ ] **Basen underifrån:** tryck in de två magneterna (10 × 1,6, rätt pol: de ska dra till sig
    dockans) och pogo-honan, en droppe CA-lim.
    ![Steg 1](img/steg-01.png)
-2. [ ] **I basen:** dioden och laddtrådarna på pogo-honan (kapitel 8), batteriet på golvet med
-   långsidan i sidled (dubbelhäftande), USB-C-förlängningen om du vill ha den.
+2. [ ] **I basen:** dioden och laddtrådarna på pogo-honan (kapitel 8), batteriet på golvet mellan
+   de två låga ribborna, långsidan i sidled (dubbelhäftande). **Stålkulorna** i lådan baktill: skaka
+   dem plana och häll 5-minutersepoxi över så den rinner ner mellan dem. Låt härda med basen plan. **Valfritt:** ett USB-C-breakoutkort i hålet i bakväggen för att ladda utan dockan
+   (5 V → en egen diod 1N5819, randen mot kortet → stift 1, GND → stift 2, precis som pogo-honan).
    ![Steg 2](img/steg-02.png)
-3. [ ] **Mellanramen:** brytarna i sina ramar, **stiften ner genom slitsarna**. DRV2605L i fickan
-   (tejp). Löd COM- och NO-trådarna under ramen, där stiften sticker ut bredvid batteriet.
+3. [ ] **Mellanramen:** brytaren i sin kant, **stiften ner genom slitsen**, en droppe CA-lim under;
+   löd COM (svart) och NO (grå) underifrån, trådarna i spåret under. DRV2605L på sina 4 stift,
+   komponenterna uppåt: tryck ner kortet och smält stiftens toppar platta med lödpennan (låg värme,
+   2 sekunder per stift).
    ![Steg 3](img/steg-03.png)
-4. [ ] **Mellanramen ner i basen** på hörnklackarna. Trådarna upp genom hålet i mitten.
+4. [ ] **Mellanramen ner i basen**, hålen över de 4 fjäderpelarna, på hörnklackarna. Den blir
+   lock över stålkulorna. Trådarna upp genom öppningen i mitten.
    ![Steg 4](img/steg-04.png)
-5. [ ] **Pressplattans undersida:** TMAG-kortet i den grunda fickan (baksidan mot plattan, tejp),
-   LRA:n i den runda fickan.
+5. [ ] **Pressplattans undersida:** TMAG-kortet på sina 4 stift (chip och Qwiic-uttag **nedåt**),
+   en droppe CA-lim på varje stift. **Gänga upp stoppskruvens hål** nu, på bänken: skruva in
+   stoppskruven genom bryggan med insexnyckeln, hela vägen, och ut igen.
    ![Steg 5](img/steg-05.png)
-6. [ ] **Pressplattan** på brytarna. Koppla Qwiic-kablarna (kontakten → TMAG → DRV), INT-tråden,
-   LRA-trådarna. Alla trådar till kortet går upp genom stolpen.
+6. [ ] **2 brickor** i botten av varje pelares kopp, **fjädrarna** i kopparna, **pressplattan** ovanpå
+   (fjädrarna i dess koppar). LRA:n i koppen i stolpens botten, fliken i slitsen, trådarna ner genom
+   hålet bredvid. Skruva in **stoppskruven** några varv i bryggan ovanför brytaren. Koppla
+   Qwiic-kablarna (kontakten → TMAG → DRV), INT-tråden och LRA-trådarna. Alla trådar till kortet
+   går upp genom stolpen.
    ![Steg 6](img/steg-06.png)
 7. [ ] **Toppringen, underifrån:** smält in de 4 gänginsatserna i klackarnas ändar med lödpennan
    (rakt, långsamt, tills de ligger jäms).
    ![Steg 7](img/steg-07.png)
-8. [ ] **Toppringen på:** över plattan, klackarna ner på mellanramens hörn.
+8. [ ] **Toppringen på:** över plattan, klackarna ner på mellanramens hörn. Tryck ner den mot
+   fjädrarna och håll den.
    ![Steg 8](img/steg-08.png)
-9. [ ] **Skruvarna underifrån:** vänd ratten, 4 skruvar M3 × 16 genom hörnen. Dra lagom: plast.
-   Tryck på plattan: den ska klicka och fjädra tillbaka. **Fötterna** över skruvskallarna.
+9. [ ] **Skruvarna underifrån:** tejpa fast toppringen mot basen med två bitar maskeringstejp (fjädrarna
+   trycker upp den), vänd ratten, 4 skruvar M3 × 16 genom hörnen, korsvis. Ta bort tejpen. Dra lagom: plast. Plattan ska nu sitta stilla mot toppringen, utan glapp i sidled.
+   **Fötterna** över skruvskallarna.
    ![Steg 9](img/steg-09.png)
-10. [ ] **Ringen, underifrån:** tryck in lagret (6810-ZZ) till kanten, de 24 magneterna **växelvis
-    N och S** (testa varje mot grannen: de ska dra till sig varandra sidledes), häll i stålkulorna i
-    kanalen och fäst med epoxi.
+10. [ ] **Ringens kropp, underifrån:** de 24 magneterna **växelvis N och S** (testa varje mot grannen:
+    de ska dra till sig varandra sidledes), en droppe CA-lim var. Sedan **lagret** (6810-ZZ): epoxi
+    runt sätets vägg, tryck in lagret rakt upp mot kanten, med en platt bit trä över **ytterringen**
+    (aldrig på skärmen eller innerringen). Torka bort epoxi som kommit på skärmen.
     ![Steg 10](img/steg-10.png)
-11. [ ] **Ringen på stolpen:** lagrets innerring trycks på stolpen. Snurra: den ska gå lätt.
+11. [ ] **Ringens topp:** 3 styrpinnar (filament 1,75, kapat 5 mm) i kroppens hål, lim på skarvytan,
+    toppen på. Kläm med några klädnypor tills limmet härdat.
     ![Steg 11](img/steg-11.png)
-12. [ ] **Skärmen:** 8-poliga kontakten i kortets hylslist (kapitel 10), batteriet i kortets
-    batterikontakt, kortet i ramen, ramen på stolpen (lim).
+12. [ ] **Ringen på stolpen:** prova först torrt: lagret ska **glida** ner på stolpen till ansatsen
+    (0,1 mm spel). Tryck aldrig hårt: kraften går genom lagrets kulor ner i mellanramen och batteriet.
+    Går det trögt, slipa ribborna på stolpen lätt. Sedan lite epoxi på **stolpens övre halva**
+    (aldrig nere vid ansatsen: den ligger 0,6 mm från lagrets nedre skärm), ringen ner. Snurra: den
+    ska gå lätt och jämnt.
     ![Steg 12](img/steg-12.png)
+13. [ ] **Ställ in klicket** innan ramen och skärmen kommer på: tryck ner ringen jämnt med ena handen
+    tills plattan ligger på stoppen (det tar emot hårt), och skruva **in** stoppskruven genom stolpen med
+    insexnyckeln tills brytaren klickar. Sedan **¼ varv till**. Släpp: inget klick. Tryck: klicket kommer
+    strax innan stoppen. Testa mitt på stolpen, vid ringens kant runt hela varvet, och snurra ringen: ett
+    klick per tryck, inget klick när du snurrar. Klickar den inte överallt vid kanten: ⅛ varv till, men
+    **aldrig mer än ⅜ varv** efter första klicket: brytaren tål bara 0,2 mm efter klicket.
+    **Ramen** på stolpen: epoxi **bara på stolpens topp** under ramens 3 klackar, aldrig på lagret.
+    Centrera ramen i ringens öppning med 3 remsor kartong (ca 0,5 mm, t.ex. ett visitkort) i springan
+    runt den, tills epoxin härdat. Ta bort remsorna.
+    ![Steg 13](img/steg-13.png)
+14. [ ] **Skärmen:** 8-poliga kontakten i kortets hylslist (kapitel 10), batteriet i kortets
+    batterikontakt, kortet ner i ramen. Kortets USB-C (på baksidan) ska ner i **urtaget i stolpens topp**:
+    vrid kortet tills det ligger plant på ramens 3 klackar. Några punkter varmlim i kanten.
+    Kortets USB-C går inte att nå när ratten är ihop: ratten laddas i dockan (eller via
+    breakoutkortet i basens baksida), och för att flasha om kortet lyfter du ur skärmen.
+    ![Steg 14](img/steg-14.png)
 
 ### Dockan
 

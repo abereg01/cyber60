@@ -53,7 +53,7 @@ done
 GUIDE=$HERE/../../guides/knob/img
 mkdir -p "$GUIDE"
 G="hero hero-dock dock-empty dock-back bottom cutaway docked-cutaway exploded-sv dock-exploded-sv electronics-sv electronics-top-sv"
-G="$G steg-01 steg-02 steg-03 steg-04 steg-05 steg-06 steg-07 steg-08 steg-09 steg-10 steg-11 steg-12"
+G="$G steg-01 steg-02 steg-03 steg-04 steg-05 steg-06 steg-07 steg-08 steg-09 steg-10 steg-11 steg-12 steg-13 steg-14"
 G="$G dock-steg-01 dock-steg-02 dock-steg-03"
 for f in $G; do cp "$HERE/renders/$f.png" "$GUIDE/"; done
 docker run --rm --user "$(id -u):$(id -g)" -v "$TOOLS":/t:ro -v "$GUIDE":/r cadtools:local python3 /t/crop.py /r $G

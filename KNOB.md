@@ -8,8 +8,35 @@ sit next to the Prospector, by the trackpad or on your knees. A small dock
 with a 45° slot holds it like a mixing-desk control, the way headphones sit
 in a charging stand.
 
-**Status (2026-11-28): print files in `3dprints/knob/print/`** (not printed yet; the screen board's sizes are still assumed). Renders to look at and tweak, plus
-the shopping list. Some parts are ordered (see "Order list by store").
+**Status (2026-12-03): v2 print files in `3dprints/knob/print/`.** The first test print (v1, 12-02)
+found: floor too thin for the magnets, a press that clicked 4–5 times, shallow board pockets, plate
+play, tight magnet and bearing holes, steel balls falling out, and nothing holding the ring on. v2
+fixes all of these (list below). The screen sizes now come from Waveshare's drawing. Some parts are
+still to buy (springs, grub screw, epoxy). Swedish build guide: [`guides/knob/`](guides/knob/README.md).
+
+> **v2 (2026-12-03), what changed:**
+> - **Fit:** the printer shrinks everything about 0.6 % in x/y and holes another 0.15 (v1: 5.2 → too
+>   small for 5.03 magnets, 65.1 → 64.5 bearing seat, the plate's 0.8 play → 0.9). The print files are
+>   scaled up 0.6 % in x/y and `hole()` adds 0.15. The ring's bearing seat has crush ribs; the post is a
+>   slide fit (pressing the bearing on would push through its balls), both epoxied.
+> - **Press:** 4 springs (7 × 12.5) carry the floating part and hold the plate's flange up against the
+>   top ring, so it can't rock. **One** D2FC in the centre; an M3 × 5 grub screw in the plate presses it;
+>   2 stops 0.5 down on a 3.5 mm mid frame (2 mm sagged). Click setting: press the ring onto the stops,
+>   grub in until it clicks, then ¼ turn (the switch's overtravel is only 0.2). Force is tuned with printed
+>   0.6 mm shims under the springs: with 2 each about 4.3 N at the screen centre, 2.4 N at the dimple,
+>   2.1 N at the ring edge (model estimate, spring rate assumed 0.4 N/mm). The springs sit at ±71.25° so
+>   the ring magnets' pull on them cancels (no notchy turning).
+> - **Boards:** TMAG and DRV sunk their full 1.6 mm on 4 printed pins each (DRV's melted over, TMAG's
+>   glued: only 0.4 sticks out). The LRA sits in a 4.5 deep cup inside the post with a slot for its flex tab.
+> - **Plate:** 6 guide ribs in the top ring, 0.25 play (was 0.9 measured).
+> - **Steel balls:** in a closed box at the back of the tray (the mid frame is its lid), epoxy poured over
+>   them. The ring shrank from Ø94 to Ø90.
+> - **One unit:** the bearing's outer race is pressed + epoxied into the ring under a ledge, and its inner
+>   race slides onto the post and is epoxied. The bezel rests on the inner race and is glued to the post
+>   top only (it sits *on* the bearing, not in it). The ring can't be lifted off.
+> - **Ring printing:** the body prints upside down; the top 4 mm (with the dimple) is a separate cap,
+>   printed dimple up and ironed, glued on with 3 filament dowels.
+> - **Floor:** 3 mm (was 2), so the bottom magnets leave a skin.
 
 > **2026-11-28:** the dock becomes the **hub**: the Prospector's XIAO nRF52840 moves into it
 > (USB-C to the computer, the keyboard's dongle), and the knob and the light bar join it as extra
@@ -70,11 +97,11 @@ to `3dprints/knob/renders/` (not in git), including `front`, `top`, `cutaway`,
 
 | Part | What it does |
 |------|-------------|
-| **Ring** (printed, Ø94 × 16 mm) | The knob. The finger dimple (Ø17, 2.5 deep) sits near the edge, the side is knurled, and a steel weight in the underside makes it coast when you flick it. It turns on a thin 6810-ZZ bearing round a fixed centre post. |
+| **Ring** (printed, Ø90 × 16 mm, body + glued top cap) | The knob. The finger dimple (Ø15, 2.2 deep) sits near the edge and the side is knurled. It turns on a thin 6810-ZZ bearing round a fixed centre post. The steel weight moved into the base in v2 (the balls fell out of the ring). |
 | **Screen** (fixed in the middle) | The Waveshare board *is* the computer: an ESP32-S3 with Bluetooth, the touch AMOLED, battery charging with a level readout (AXP2101), and a motion sensor (QMI8658) that can wake it when you pick it up. On an AMOLED, black pixels are off, so a black UI saves battery. |
 | **Sensing** | 24 small magnets, alternating N/S, sit in the ring's underside. A TMAG5273 3D Hall sensor below them reads the field's angle, which does one full turn per magnet pair, so you get fine resolution. Nothing touches, so nothing wears and it's silent. The sensor's wake-up mode (~1 µA) wakes the ESP32 when the ring moves. |
 | **Clicks** | A DRV2605L haptic driver with an LRA (the Taptic Engine kind of motor) taps once per step: fine ticks for volume, one per line for terminal history, none for free scrolling, a bump at 0 and 100 %. *Option:* real clicks with no power at all, from a small magnet on a slider in the base pulling on the ring's magnets. Slide it away and the ring spins smooth. |
-| **Press** (optional) | The ring, screen and press plate float about 0.6 mm on 3 mouse switches wired in parallel, so pressing anywhere clicks. The firmware ignores clicks while the ring is turning. If the board's power-button pin can be reached, the same press could also be on/off (long press). |
+| **Press** | The ring, screen and press plate float on 4 springs that hold the plate's flange up against the top ring. One mouse switch in the centre; an M3 grub screw in the plate presses it (press the ring onto the stops, turn in until it clicks, then ¼ turn). Pressing off-centre tips the plate about the far flange edge, so pressing anywhere gives one click. Two stops limit the travel. The firmware ignores clicks while the ring is turning. |
 | **Battery** | A flat LiPo on the floor of the base. Charging goes through a USB-C extension to the back of the base, or through the dock (below). |
 | **45° dock** (printed, 60 × 60 × 42 mm) | A small block with a V-shaped slot. It is narrower than the knob, so it hides behind it, and the knob's feet hang past its sides. The knob's front edge drops into the slot and its bottom rests on the slot's back face. Two magnets under that face pull on two steel discs flush in the knob's bottom (magnets on both sides is on the to-do list), so it snaps in and a tap on the ring can't tip it backwards. The screen centre ends up 71 mm above the desk. |
 | **Charging in the dock** | A magnetic charging connector, with one part that stays in the knob for good (a magnetic USB-C tip or a magnetic pogo pair; you're picking one). That part sits flush in the knob's bottom near the front edge, hidden when it lies on the desk. The other part goes in the dock's back face, and a USB-C socket in the back of the dock. The model shows a 12 × 5 mm stand-in. Docking it charges it, like a headphone stand. A diode on each charge input keeps the dock and the USB-C cable apart if both are plugged in. |
@@ -107,14 +134,17 @@ the row here, not how many (so it's 1 sensor, 1 LRA and 1 haptic driver).
 | 5 | **DRV2605L haptic driver board** | 1 | **Changed 2026-11-21: ordered the Adafruit 2305 from DigiKey (`1528-1346-ND`), which has Qwiic ports** (earlier plan: AliExpress module with solder pins). **Decided 2026-11-16: connect by cutting the 2nd Qwiic cable** (Dupont end off, wires soldered to the board; Qwiic end plugs into the sensor's 2nd port), so the board adds no height. Order **2 of the 150 mm male cables** in total; if it doesn't respond, tie EN to 3.3 V | Adafruit's is about 85 kr at RS Sweden; AliExpress clones about 40 kr | 40–85 |
 | 6 | **LRA click motor: Vybronics VG1040003D**, 10 mm coin (10 × 4 mm, 170 Hz, 2.5 Vrms) | 1 | `VG1040003D` (DigiKey, Mouser) | About 65 kr at DigiKey. It has contact pads, not wires: solder on two thin wires. **Same size with wires already on:** Precision Microdrives `C10-100` (10 × 3.7 mm, 175 Hz). **Cheap AliExpress option:** `0832 LRA linear vibration motor` (8 × 3.2 mm, 235 Hz, with wires; fits the same spot). It must say **LRA** or "linear": a plain "coin vibration motor" is an ERM and only buzzes. The firmware runs the DRV2605L at the LRA's own frequency (Vybronics advises open-loop at 170 Hz for this one). **Checked 2026-11-06:** no Swedish shop stocks an LRA (Electrokit, Kjell, Botland). Cheapest real one: DigiKey `VG0832012` (8 mm, 235 Hz, wires on), about 40 kr incl. moms, but DigiKey charges 170 kr shipping below 615 kr, so only order it as part of a bigger DigiKey order. Until then, start with the ERM coin motors from the AliExpress order: the DRV2605L's ERM click effects (overdrive + braking) give a short tap, softer than an LRA. An LRA salvaged from an old phone also works, since the DRV2605L finds its frequency by itself | 30–70 |
 | 7 | **Flat LiPo, ~3000 mAh**, with a protection circuit, **no bigger than 8.5 × 60 × 86 mm** | 1 | `805080 lipo 3000mAh` | The size code reads thickness-width-length: 805080 = 8 × 50 × 80 mm. The board takes a **2-pin MX1.25** plug. **Check the polarity with a multimeter before plugging in**: sellers wire it both ways | 100–150 |
-| 8 | Mouse micro switches | 3 | — | **You have these (checked 2026-11-16):** 3 × Omron D2FC-F-7N(10M), same footprint as the modelled D2F; use COM + NO only. The small square yellow-button 2-pin switches (unmarked, probably tactile) are a fallback only | 0 |
-| 9 | **USB-C panel-mount extension**, male to female with screw ears, 15–20 cm, angled male end if possible | 1 | `USB C panel mount extension cable` | Brings charging/flashing to the back of the base | 40–80 |
+| 8 | Mouse micro switch | **1** (v2) | — | **You have these (checked 2026-11-16):** Omron D2FC-F-7N(10M); use COM + NO only. Datasheet: OP 6.9 ± 0.2, FP 7.35, PT 0.3 ± 0.2, OT ≥ 0.2, 0.44–0.74 N | 0 |
+| 9 | ~~USB-C panel-mount extension~~ → **optional: USB-C breakout (5 V in) + a 2nd 1N5819** | 1 | Electrokit `41036209` (same as #15) | **Changed 2026-12-03:** Waveshare's drawing puts the board's USB-C on its back, pointing out under the bearing, so no extension plug fits. Charging without the dock = a breakout in the base's back hole, 5 V → diode → header pin 1, GND → pin 2. Flashing = lift the screen out (or OTA over Wi-Fi once the firmware has it) | 15–20 |
 | 10 | Silicone bumper feet | 8 | `silikonfötter` / `gummifötter` (Clas Ohlson, Biltema) | 4 × Ø12 mm for the knob, 4 × Ø10 mm for the dock | 20–40 |
-| 11 | Steel weight: **3 mm steel balls, 220 pcs, about 24–30 g (ordered)** | 1 pack | `stålkulor 3 mm` | Poured into the ring's underside channel (3.4 mm wide, 9.6 mm high, 3 layers, room for about 250) and fixed with epoxy or hot glue so they can't rattle or fall out; makes the ring coast when flicked. 4.5 mm BBs would not have fitted | 30–60 |
+| 11 | Steel weight: **3 mm steel balls, 220 pcs, about 24–30 g (ordered)** | 1 pack | `stålkulor 3 mm` | **v2: in a closed box at the back of the tray** (the mid frame is its lid), epoxy poured over them so they don't rattle (220 fill about 70 % of it). They make the knob heavier and steadier; the ring no longer carries them (they fell out of its open channel) | 30–60 |
 | 12 | Wire (28–30 AWG silicone), M3 screws + heat-set inserts, filament | | — | You have these. Includes the **INT wire**: sensor INT pad → Waveshare header pin 8 (GPIO16); any thin leftover wire, soldered at the sensor end, male pin or solder into the socket at the board end | 0 |
 | 13 | Magnets for the dock: 2 in the dock + 2 in the knob | 4 | — | **Your own strong magnets**; measure them first. The model has Ø10 × 3 mm in the dock and steel discs in the knob | 0 |
 | 14 | Magnetic charging connector, one part stays in the knob | 1 | `magnetic pogo connector 2 pin` or `magnetic USB C adapter` | You're picking one; its measurements set the pockets | 20–60 |
 | 15 | USB-C breakout board (5 V in) | 1 | `USB-C breakout board 5V` | For the back of the dock | 10–20 |
+| 16 | Compression springs ~7 × 12.5 mm, wire 0.5 | 4 | Electrokit 41024579 (79 kr) or Biltema 2000064323 "Fjädrar 200 st" | Both assortments include 7 × 12.5. They carry the floating part (about 140 g) and preload the plate | 79–100 |
+| 17 | Grub screw M3 × 5, flat end | 1 | hardware store | Self-taps into the plate's bridge; sets the click point | 10 |
+| 18 | 5-minute epoxy | 1 | Biltema / Clas Ohlson | Bearing into the ring and onto the post, bezel on the post. Not CA near the bearing (it wicks into the balls) | 40 |
 
 ### Light bar (700 mm, steered by the knob), order together with the above
 
@@ -225,11 +255,12 @@ Order total 415 kr + VAT/customs (placed 2026-11-21). The Adafruit board has Qwi
   use GPIO43 or 44. **Pin 1 (VBUS) is the USB 5 V rail**, so the dock's
   charging contacts can feed it and the board's own AXP2101 charges the
   battery: no extra charger board.
-- [ ] **Board size:** get the board's real outline and glass size from
-  Waveshare's drawing. The model *assumes* Ø48 glass, a Ø46 board and 6 mm of
-  parts behind it (`GLASS_D`, `PCB_D`, `PARTS_H` in `knob.py`).
-- [ ] **Switches:** which mouse switches you have (model number or a caliper
-  measurement).
+- [x] **Board size** (Waveshare's drawing, read 2026-12-03): glass Ø48.96, active Ø44.16, board
+  Ø46, 6.90 from the glass front to the board's back, 10.40 to the standoff ends; 3 × M2 standoffs
+  (H3.5) at (0, 20.5) and (±13.75, −14.7); 8-pin header row 18.68 below the centre; USB-C reaches
+  23.8 from the centre on one side, the BAT and SPK sockets sit on the opposite edge from the header.
+  Still to measure when the board arrives: how tall the parts on the back are (`PARTS_H`, modelled 2).
+- [x] **Switches:** Omron D2FC-F-7N(10M), datasheet sizes in the model.
 
 ## Open questions
 
