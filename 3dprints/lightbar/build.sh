@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Monitor light bar, 700 mm: STLs + 3MF + renders. Reads Jade's original files from original/ or the repo root (not in git).
+# Monitor light bar, 700 mm: STLs + 3MF + renders. Reads Jade's original files and the Brio stand (3DView) from original/ or the repo root (not in git).
 #   ./build.sh          print files, report.json, renders (renders/ is gitignored; the guide's copies go to guides/lightbar/img/)
 #   ./build.sh model    print files + report.json only
 set -euo pipefail
@@ -15,9 +15,13 @@ IN=$HERE/original
 rm -rf "$WORK" && mkdir -p "$WORK"
 docker run --rm -e MPLCONFIGDIR=/tmp --user "$(id -u):$(id -g)" -v "$HERE":/src:ro -v "$IN":/in:ro -v "$WORK":/out cadtools:local \
     python3 /src/lightbar.py /in /out >"$HERE/report.json"
-cp "$WORK"/lightbar-pod.stl "$WORK"/lightbar-cap.stl "$WORK"/lightbar-radar-window.stl "$HERE/"
-cp "$WORK"/lightbar-tube-175.stl "$WORK"/lightbar-diffuser-233.stl "$WORK"/Monitor+Light+Bar+-+Diffuser-700.stl "$WORK"/Monitor_Light_Bar-700.3mf "$HERE/"
+cp "$WORK"/lightbar-pod.stl "$WORK"/lightbar-cap.stl "$WORK"/lightbar-radar-window.stl "$WORK"/lightbar-clamp-cam.stl "$HERE/"
+cp "$WORK"/lightbar-tube-175.stl "$WORK"/lightbar-tube-middle.stl "$WORK"/lightbar-diffuser-233.stl "$WORK"/Monitor+Light+Bar+-+Diffuser-700.stl "$WORK"/Monitor_Light_Bar-700.3mf "$HERE/"
 cat "$HERE/report.json"
+# the pod's wires (wiring.py borrows the knob's wire geometry), checked against every part
+docker run --rm -e MPLCONFIGDIR=/tmp --user "$(id -u):$(id -g)" -v "$HERE":/src:ro -v "$HERE/../knob":/knob:ro -v "$WORK":/out \
+    cadtools:local python3 /src/wiring.py /out | tail -3
+cp "$WORK"/wiring/report.json "$HERE/wiring-report.json"
 [ "${1:-all}" = model ] && exit 0
 
 echo "==> renders"
@@ -28,8 +32,8 @@ for spec in "$WORK"/spec-*.json; do
         node /t/render.js "/out/$(basename "$spec")" | grep -E '^wrote|rror' || true
 done
 docker run --rm --user "$(id -u):$(id -g)" -v "$TOOLS":/t:ro -v "$HERE/renders":/r cadtools:local \
-    python3 /t/crop.py /r pod-window pod-cutaway pod-exploded pod-section bar-whole bar-monitor bar-pod-end
+    python3 /t/crop.py /r pod-window pod-cutaway pod-exploded pod-section bar-whole bar-monitor bar-pod-end cam-mount cam-section cam-exploded usb-middle usb-wiring pod-wiring pod-wiring-under
 # the build guide (Swedish) shows these copies, which are in git
 mkdir -p "$ROOT/guides/lightbar/img"
-for f in pod-window pod-cutaway pod-exploded pod-section bar-whole bar-monitor bar-pod-end; do cp "$HERE/renders/$f.png" "$ROOT/guides/lightbar/img/"; done
+for f in pod-window pod-cutaway pod-exploded pod-section bar-whole bar-monitor bar-pod-end cam-mount cam-section cam-exploded usb-middle usb-wiring pod-wiring pod-wiring-under; do cp "$HERE/renders/$f.png" "$ROOT/guides/lightbar/img/"; done
 ls "$HERE/renders"

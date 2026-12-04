@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = "Helvetica, Arial, sans-serif"
 COL = {"5v": "#d62828", "gnd": "#1b1b1b", "3v3": "#f08c00", "data": "#e9c400", "sda": "#1f6fd1",
        "scl": "#e9c400", "rtx": "#2b9348", "rrx": "#9aa5b1", "rout": "#7b2cbf", "vbus": "#ff6b35",
-       "free": "#c9ced6", "board": "#26408b", "pcb": "#2f5d3a", "bg": "#ffffff"}
+       "free": "#c9ced6", "board": "#26408b", "pcb": "#2f5d3a", "bg": "#ffffff", "usbdp": "#1f6fd1", "usbdn": "#ffffff"}
 
 
 class SVG:
@@ -88,10 +88,12 @@ def pin(s, x, y, name, side, color="#333", used=True):
 
 # =====================================================================  LIGHT BAR
 def lightbar_overview():
-    s = SVG(1240, 760, "Ljuslisten: hela kopplingen")
-    s.text(20, 58, "Alla delar sitter i podden. Röd = +5 V, svart = GND (jord), gul = LED-data, grön/grå/lila = radarn.", 14, color="#444")
-    # USB-C breakout (in the cap)
-    board(s, 30, 300, 170, 170, "USB-C-kort", "sitter i locket")
+    s = SVG(1240, 800, "Ljuslisten: hela kopplingen")
+    s.text(20, 58, "Allt sitter i podden utom USB-C-kortet, som sitter mitt på listen. Röd = +5 V, svart = GND (jord), gul = LED-data, grön/grå/lila = radarn, blå/vit = USB-data.", 14, color="#444")
+    s.add('<g transform="translate(0,40)">')   # room above for the USB data pair
+    # USB-C breakout (in the middle of the bar since 2026-12-04; its four wires run 0.4 m along the tube's channel)
+    board(s, 30, 300, 170, 170, "USB-C-kort", "mitt på listen")
+    u_n = pin(s, 200, 320, "D−", "r"); u_p = pin(s, 200, 345, "D+", "r")
     u_v = pin(s, 200, 370, "VBUS", "r"); u_g = pin(s, 200, 410, "GND", "r")
     s.text(42, 445, "CC1, CC2: 5,1 kΩ till GND", 12, color="#444")
     s.text(42, 461, "(finns oftast på kortet, kolla)", 12, color="#444")
@@ -104,8 +106,9 @@ def lightbar_overview():
     s.text(365, 470, "polyswitch 2,5 A", 12, "middle", color="#444")
     s.text(365, 486, "470 µF + 100 nF", 12, "middle", color="#444")
     # C3-Zero
-    board(s, 640, 90, 200, 270, "ESP32-C3-Zero", "vänster kant, platta 1–9")
+    board(s, 640, 90, 200, 270, "ESP32-C3-Zero", "5V–GP5 + GP19/18 (USB)")
     c = {n: pin(s, 640, 150 + i * 24, n, "l") for i, n in enumerate(["5V", "GND", "3V3", "GP0", "GP1", "GP2", "GP3", "GP4", "GP5"])}
+    c19 = pin(s, 840, 150 + 2 * 24, "GP19 (D+)", "r"); c18 = pin(s, 840, 150 + 3 * 24, "GP18 (D−)", "r")
     for n in ("3V3", "GP1", "GP2"):
         s.rect(640 - 7, c[n][1] - 7, 14, 14, fill="#e6e6e6", stroke="#aaa", sw=1.5, r=3)
     # level-shifter board
@@ -145,7 +148,12 @@ def lightbar_overview():
     s.label(760, 386, "radar TX → GP3", COL["rtx"], 11); s.label(760, 401, "GP4 → radar RX", "#666", 11)
     s.label(760, 416, "radar OUT → GP5", COL["rout"], 11)
     s.text(20, 720, "Stiften GP2, GP8 och GP9 styr hur C3:an startar: använd dem inte. GP10 är kortets egen lysdiod.", 13, color="#444")
-    s.text(20, 742, "Koppla aldrig in C3:ans egen USB-C medan listen får ström genom locket (två 5 V-källor möts).", 13, color="#b00")
+    # USB data: flash and read the log through the middle USB-C, pod closed
+    s.wire([u_n, (240, u_n[1]), (240, 30), (870, 30), (870, c18[1]), c18], COL["usbdn"], 4)
+    s.wire([u_p, (255, u_p[1]), (255, 42), (855, 42), (855, c19[1]), c19], COL["usbdp"], 4)
+    s.label(400, 62, "USB-data, tvinnat par (0,4 m i röret): flasha genom USB-C:n mitt på listen", COL["usbdp"], 11)
+    s.text(20, 742, "Flasha genom USB-C:n mitt på listen. C3:ans egen USB-C bara på bordet, aldrig samtidigt som listen har ström (två 5 V-källor).", 13, color="#b00")
+    s.add("</g>")
     s.save(f"{HERE}/lightbar/img/koppling-oversikt.svg")
 
 
@@ -327,7 +335,8 @@ def c3_pads():
     s.text(20, 58, "Vänster: framsidan (komponenterna, USB-C uppåt). Höger: baksidan, där siffrorna är tryckta. Samma kort, spegelvänt.", 14, color="#444")
     used = {"5V": ("+5 V från strömblocket", COL["5v"]), "GND": ("GND från strömblocket", COL["gnd"]),
             "0": ("→ nivåkortet DATA IN (B9)", COL["data"]), "3": ("← radarns TX", COL["rtx"]),
-            "4": ("→ radarns RX", COL["rrx"]), "5": ("← radarns OUT", COL["rout"])}
+            "4": ("→ radarns RX", COL["rrx"]), "5": ("← radarns OUT", COL["rout"]),
+            "19": ("USB D+", COL["usbdp"]), "18": ("USB D−", COL["usbdn"])}
     edge_a = ["5V", "GND", "3V3", "0", "1", "2", "3", "4", "5"]          # front: left edge, top down
     edge_b = ["21", "20", "19", "18", "10", "9", "8", "7", "6"]          # front: right edge, top down
 
@@ -358,7 +367,8 @@ def c3_pads():
 
     draw(300, 110, True)
     draw(700, 110, False)
-    s.text(20, 520, "Används: 5V, GND, GP0, GP3, GP4, GP5. Rör inte GP2, GP8 och GP9 (startstift) eller GP10 (kortets lysdiod).", 13, color="#444")
+    s.text(20, 498, "Används: 5V, GND, GP0, GP3, GP4, GP5, och på andra kanten 19 = USB D+ (blå) och 18 = USB D− (vit) från USB-C-kortet mitt på listen.", 13, color="#444")
+    s.text(20, 520, "Rör inte GP2, GP8 och GP9 (startstift) eller GP10 (kortets lysdiod).", 13, color="#444")
     s.text(20, 542, "Källa: Waveshares pinout-bild och siffrorna på ditt eget kort (baksidan).", 13, color="#444")
     s.save(f"{HERE}/lightbar/img/c3-zero.svg")
 

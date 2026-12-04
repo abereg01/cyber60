@@ -6,6 +6,13 @@
   "z": -0.5,
   "angle": 105
  },
+ "usb_wire_hole": {
+  "w": 7,
+  "h": 3.6,
+  "y": 9.25,
+  "z": 0.75,
+  "angle": 105
+ },
  "radar_bay": {
   "aim_deg (180 forward, 225 the light, 270 down)": 190.0,
   "turned_towards_you_from_the_light_deg": 35.0,
@@ -28,6 +35,56 @@
    19.6,
    9.9,
    14.8
+  ]
+ },
+ "usb_c_middle": {
+  "yb": 2.9,
+  "zb": 4.6,
+  "mouth_y": 16.3,
+  "jack_zc": 7.83,
+  "proud_of_tube": 3.51,
+  "board_corner_r": 16.14,
+  "mouth_past_clamp": 0.38,
+  "slot_mm": [
+   20.4,
+   5.3
+  ],
+  "wall_removed_mm3": 189.6
+ },
+ "mount": {
+  "clamp_turned_deg (her arm level on the monitor top)": 11.03,
+  "bar_axis_above_monitor_top_mm": 21.5,
+  "bar_axis_in_front_of_monitor_mm (middle)": 22.0,
+  "monitor_top_depth_mm (ASSUMED: arm flat on top, plate on the back)": 43.6,
+  "hinge_yz": [
+   69.4,
+   -18.0
+  ],
+  "plate_off_vertical_deg (rests on the arm's end, + = bottom towards the monitor)": 0.0,
+  "ring_gap_deg (light comes out here, 180-270)": [
+   175.8,
+   321.2
+  ],
+  "monitor ASSUMED": "1000R, 1200 x 365",
+  "light_lands_on_monitor_top_beyond_x_mm": 292.0,
+  "monitor_front_ahead_of_bar_at_ends_mm": 42.0,
+  "bar_bottom_above_monitor_top_mm": 6.5,
+  "overlaps_mm3": {},
+  "grip_mm3": {
+   "tube_P1-clamp_cam": 97.6,
+   "friction-turntable": 198.4
+  }
+ },
+ "camera": {
+  "cup_floor_z": 18.54,
+  "lens_above_bar_axis_mm (ASSUMED camera on the claw)": 74.8,
+  "lens_above_monitor_top_mm": 96.3,
+  "clamp_cam_watertight": true,
+  "clamp_cam_volume_cm3": 26.02,
+  "clamp_cam_mm": [
+   32.2,
+   90.89,
+   52.98
   ]
  },
  "parts_mm": {
@@ -59,7 +116,7 @@
  },
  "pod_watertight": true,
  "cap_watertight": true,
- "pod_volume_cm3": 19.61,
+ "pod_volume_cm3": 19.5,
  "bore_fit": {
   "18.0 mm wide board": "14.0 mm tall max",
   "20.0 mm wide board": "12.5 mm tall max"
@@ -78,10 +135,6 @@
    13.0
   ]
  },
- "usb_c_hole_mm": [
-  9.4,
-  3.6
- ],
  "bar_tube_run_mm": 704.0,
  "bar_with_pod_mm": 798.0,
  "diffuser_mm": 700.0,
@@ -106,6 +159,54 @@
   -446.0,
   352.0
  ],
+ "plate2_overlaps": [],
+ "plate2_on_bed": {
+  "J-a": 0.0,
+  "J-b": 0.0,
+  "CLAMP": -0.003,
+  "her-12": -0.0,
+  "her-13": -0.0,
+  "her-15": -0.0
+ },
+ "plate2_inside_256": true,
+ "plate2_footprints": {
+  "J-a": [
+   21.2,
+   21.2,
+   38.8,
+   38.8
+  ],
+  "J-b": [
+   46.2,
+   21.2,
+   63.8,
+   38.8
+  ],
+  "CLAMP": [
+   136.0,
+   74.7,
+   192.1,
+   164.9
+  ],
+  "her-12": [
+   61.2,
+   92.9,
+   84.4,
+   100.1
+  ],
+  "her-13": [
+   61.9,
+   106.6,
+   85.2,
+   113.7
+  ],
+  "her-15": [
+   94.9,
+   110.0,
+   122.9,
+   161.5
+  ]
+ },
  "plate3_overlaps": [],
  "plate3_on_bed": {
   "POD": 0.0,
@@ -116,10 +217,48 @@
   "WIN": 0.0
  },
  "plate3_inside_256": true,
+ "plate3_footprints": {
+  "POD": [
+   25.0,
+   160.0,
+   55.0,
+   190.0
+  ],
+  "CAP": [
+   70.0,
+   160.0,
+   100.0,
+   190.0
+  ],
+  "D1": [
+   11.3,
+   18.8,
+   244.7,
+   41.2
+  ],
+  "D2": [
+   11.3,
+   50.8,
+   244.7,
+   73.2
+  ],
+  "D3": [
+   11.3,
+   82.8,
+   244.7,
+   105.2
+  ],
+  "WIN": [
+   135.1,
+   165.8,
+   145.0,
+   180.6
+  ]
+ },
  "3mf_reload_geometries": 11,
  "3mf_plates": {
   "1": 2,
-  "2": 2,
+  "2": 3,
   "3": 6
  }
 }

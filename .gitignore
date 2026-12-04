@@ -21,6 +21,8 @@ draw/shoko/
 /Monitor_Light_Bar.3mf
 /Monitor+Light+Bar+-+Diffuser.stl
 3dprints/lightbar/original/
+# Brio 100 camera stand by 3DView (not ours, no licence in the file): the original stays out; lightbar.py cuts its cup into lightbar-clamp-cam.stl
+/3DView+Stand+Brio+100.3mf
 
 # Prospector case originals and the modified STLs (not my files)
 /3dprints/old/monitor/original/

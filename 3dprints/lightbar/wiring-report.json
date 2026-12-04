@@ -1,0 +1,92 @@
+{
+ "collisions": [],
+ "tight (gap < 0.15 mm, not where it is soldered)": [],
+ "cut": {
+  "usb_dp": {
+   "route_mm": 420,
+   "cut_mm": 490,
+   "slack_mm": 60
+  },
+  "usb_dn": {
+   "route_mm": 413,
+   "cut_mm": 480,
+   "slack_mm": 60
+  },
+  "usb_vbus": {
+   "route_mm": 421,
+   "cut_mm": 490,
+   "slack_mm": 60
+  },
+  "usb_gnd": {
+   "route_mm": 427,
+   "cut_mm": 495,
+   "slack_mm": 60
+  },
+  "c3_5v": {
+   "route_mm": 12,
+   "cut_mm": 35,
+   "slack_mm": 15
+  },
+  "c3_gnd": {
+   "route_mm": 20,
+   "cut_mm": 45,
+   "slack_mm": 15
+  },
+  "sh_5v": {
+   "route_mm": 14,
+   "cut_mm": 40,
+   "slack_mm": 15
+  },
+  "sh_gnd": {
+   "route_mm": 54,
+   "cut_mm": 75,
+   "slack_mm": 15
+  },
+  "data_in": {
+   "route_mm": 23,
+   "cut_mm": 45,
+   "slack_mm": 15
+  },
+  "radar_out": {
+   "route_mm": 19,
+   "cut_mm": 45,
+   "slack_mm": 15
+  },
+  "radar_rx": {
+   "route_mm": 20,
+   "cut_mm": 45,
+   "slack_mm": 15
+  },
+  "radar_tx": {
+   "route_mm": 23,
+   "cut_mm": 45,
+   "slack_mm": 15
+  },
+  "radar_gnd": {
+   "route_mm": 55,
+   "cut_mm": 80,
+   "slack_mm": 15
+  },
+  "radar_vcc": {
+   "route_mm": 47,
+   "cut_mm": 70,
+   "slack_mm": 15
+  },
+  "strip_5v": {
+   "route_mm": 79,
+   "cut_mm": 115,
+   "slack_mm": 25
+  },
+  "strip_din": {
+   "route_mm": 55,
+   "cut_mm": 90,
+   "slack_mm": 25
+  },
+  "strip_gnd": {
+   "route_mm": 91,
+   "cut_mm": 125,
+   "slack_mm": 25
+  }
+ },
+ "strip_web_from_axis_mm": -3.0
+}
