@@ -432,10 +432,29 @@ clamp_cam = boolean(boolean(boolean(wide, clamp_her, "union"), neck, "union"), c
 plug_win = extrude_x(box2(8.0, UZC - PLUG[1] / 2 - 0.5, usb_mid["mouth_y"] + 12.0,
                           UZC + PLUG[1] / 2 + 0.5), -PLUG[0] / 2 - 0.5, PLUG[0] / 2 + 0.5)
 clamp_cam = boolean(clamp_cam, plug_win, "difference")
-board_pk = extrude_x(box2(12.0, UZB - 2.2, UYB + bd + USB_CLEAR, UZB + bt + USB_CLEAR),
-                     -bw / 2 - USB_CLEAR, bw / 2 + USB_CLEAR)        # the board's front, in the ring; open
-# 2 mm downwards: the ring snaps on from the front and below, so the board's ends come up into their pockets
-clamp_cam = boolean(clamp_cam, board_pk, "difference")
+# The ring snaps on from behind and above: the tube enters through its gap (front and bottom). In the ring's frame the
+# board and the jack therefore come in from the gap's side, so the pockets are their whole path, not only where they
+# end (a pocket open 2 mm straight down left the jack's lower corner 0.5 mm in the ring halfway on). 7 mm of travel:
+# by then both are inside the bore. A box swept along a line is the convex hull of its two ends.
+_gap = np.radians(((164.8 + TH) + (310.2 + TH)) / 2)
+SNAP = (7.0 * np.cos(_gap), 7.0 * np.sin(_gap))
+
+
+def snap_path(y0, z0, y1, z1, c=USB_CLEAR):
+    b = box2(y0 - c, z0 - c, y1 + c, z1 + c)
+    return unary_union([b, A.translate(b, *SNAP)]).convex_hull
+
+
+board_pk = extrude_x(snap_path(12.0, UZB, UYB + bd, UZB + bt), -bw / 2 - USB_CLEAR, bw / 2 + USB_CLEAR)
+jack_pk = extrude_x(snap_path(12.0, UZB + bt, usb_mid["mouth_y"], UZB + bt + JACK[1]),
+                    -JACK[0] / 2 - USB_CLEAR, JACK[0] / 2 + USB_CLEAR)
+clamp_cam = boolean(boolean(clamp_cam, board_pk, "difference"), jack_pk, "difference")
+# check: along that path neither the board nor the jack touches the ring
+for _k in np.linspace(0.0, 1.0, 15):
+    _m = np.eye(4); _m[1:3, 3] = [_k * SNAP[0], _k * SNAP[1]]
+    for _n, _p in (("board", usb_board_m), ("jack", usb_jack_m)):
+        _v = boolean(clamp_cam, _p.copy().apply_transform(_m), "intersection")
+        assert _v.is_empty or _v.volume < 0.01, f"the {_n} hits the ring {_k * 7:.1f} mm before it is on"
 # her plate hangs from the hinge, recess towards the monitor. Straight down it meets the arm's end, so it rests at
 # the nearest angle that clears (the hinge's stop); the monitor's back is taken to lie against it there.
 def plate_at(deg):

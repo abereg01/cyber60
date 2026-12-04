@@ -71,7 +71,7 @@
   "bar_bottom_above_monitor_top_mm": 6.5,
   "overlaps_mm3": {},
   "grip_mm3": {
-   "tube_P1-clamp_cam": 97.6,
+   "tube_P1-clamp_cam": 97.8,
    "friction-turntable": 198.4
   }
  },
@@ -80,7 +80,7 @@
   "lens_above_bar_axis_mm (ASSUMED camera on the claw)": 74.8,
   "lens_above_monitor_top_mm": 96.3,
   "clamp_cam_watertight": true,
-  "clamp_cam_volume_cm3": 26.02,
+  "clamp_cam_volume_cm3": 26.03,
   "clamp_cam_mm": [
    32.2,
    90.89,

@@ -101,7 +101,7 @@ round bore of about 23 mm inside (wall 2.4 mm):
   (20.4 wide for the board, 5.3 tall in the middle for the jack) until its back edge stops on the web;
   a search puts it as low as it goes while the clamp's ring keeps 1.4 mm outside the board's ends.
   The channel is only ~10 mm deep there, so the board's front sticks ~1 mm out of the tube: the ring
-  takes its ends in two pockets (open 2 mm downwards, as the ring snaps on from below) and has a
+  takes its ends in two pockets, cut (with the jack's) along the whole snap path: the ring goes on from behind and above, the tube entering its front-bottom gap, so relative to the ring the board comes in from below and in front (`lightbar.py` checks the path), and has a
   13.4 × 7.5 window for the plug's overmould (ASSUMED 12.4 × 6.5); the jack ends 0.4 mm past the
   clamp's outside (`report.json` → `usb_c_middle`). VBUS/GND go to the power block, **D+/D− to the
   C3's GPIO19/18** (its native USB), 0.4 m along the channel: twisted, fine for full speed; the

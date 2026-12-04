@@ -574,8 +574,9 @@ kameran går att vrida och vinkla som där.
 
 1. [ ] Skriv ut `lightbar-clamp-cam.stl` i stället för Jades klämma, och
    friktionsringen, vridskivan och klon ur 3DViews fil (kapitel 4).
-2. [ ] Klämman på röret mitt på listen: **knäpp på den** framifrån-nedifrån, som
-   Jades, med fönstret i ringen över USB-C-kontakten. USB-C-kortets ändar hamnar i
+2. [ ] Klämman på röret mitt på listen: **tryck ner den bakifrån-uppifrån**, som
+   Jades, så att röret går in genom ringens öppning (framtill och nedtill). Fönstret
+   i ringen hamnar över USB-C-kontakten. USB-C-kortets ändar hamnar i
    ringens två fickor; då kan kortet inte komma ut. (Att skjuta på den längs röret
    går inte längre: kortet sticker ut ur röret.)
 3. [ ] Friktionsringen i koppen, vridskivan i ringen (den sitter trångt med flit:
