@@ -216,15 +216,20 @@ vinkel.
 
 ## 6. Haptiken: DRV2605L och LRA
 
+> Kapitel 6–11 som film (var varje tråd går, hur den löds, och att allt får plats):
+> `video/knob-kablar/` — A *Tråd för tråd*, B *Följ strömmen*, C *Röntgen*. Längderna nedan är
+> klipplängder från modellen (`wiring.py`): vägen i ratten plus 10–25 mm slack.
+
 LRA:n har två små **kontaktytor**, inga trådar. De är känsliga för värme.
 
-1. [ ] Klipp två tunna trådar (28–30 AWG), 6–8 cm. Förtenna ändarna.
+1. [ ] Klipp två tunna trådar (28–30 AWG), **65 mm** (vägen är 49 mm). Tvinna dem. Förtenna ändarna.
 2. [ ] Förtenna LRA:ns två ytor snabbt (1 sekund, lite tenn).
 3. [ ] Lägg tråden mot ytan och värm 1 sekund. Låt svalna innan nästa.
-4. [ ] Den andra änden till DRV2605L-kortets **motorplattor** (märkta `-` och
+4. [ ] Den andra änden ner genom hålet (Ø 3,2 mm) i plattan till DRV2605L-kortets **motorplattor** (märkta `-` och
    `+`). Polariteten spelar ingen roll för en LRA.
 5. [ ] Qwiic-kabeln (100 mm) från TMAG-kortets andra kontakt till DRV2605L-kortet.
-   Nu sitter de i kedja: hylslisten → sensorn → haptikkortet.
+   Nu sitter de i kedja: hylslisten → sensorn → haptikkortet. Vägen är 80 mm, i en loop bakom
+   brytaren: fäst loopen med en droppe varmlim så att den inte ligger mot fjädrarna. 50 mm-kabeln är för kort.
 6. [ ] Svarar inte DRV2605L senare i testet: löd en tråd från kortets `EN` till
    3,3 V.
 
@@ -258,7 +263,8 @@ tyngre tryck. Från modellen (fjädrarna antagna 0,4 N/mm, mät gärna en):
 En musknapp är cirka 0,7 N: med 2 brickor är det ett bestämt tryck som inte går av av misstag.
 Lägg lika många brickor under alla fyra fjädrarna.
 
-1. [ ] Löd en **svart** tråd på brytarens **COM** och en **grå** på **NO** (NC lämnas).
+1. [ ] Löd en **svart** tråd på brytarens **COM** och en **grå** på **NO** (NC lämnas). **30 AWG**: de går i
+   spåret under ramen (1 mm) och upp genom hålet framför brytaren. Klipp COM **65 mm**, NO **60 mm**.
 2. [ ] Svart → **stift 2** (GND), grå → **stift 4** (GPIO44). Firmware slår på
    den interna pull-up-resistorn, så inga fler delar behövs.
 
@@ -282,6 +288,8 @@ dockan** sitter **hanen** (fjädrande stift).
    stift 1** (VBUS).
 3. [ ] Pogo-honans **−** → **stift 2** (GND).
 4. [ ] Krympslang över dioden och skarvarna.
+5. [ ] Längder: pogo + → dioden **35 mm**, dioden → stift 1 **80 mm**, pogo − → stift 2 **80 mm**. Trådarna
+   går förbi den främre vänstra fjädern, utanför kragen runt den.
 
 Så fungerar det: dockan ger 5 V, dioden släpper igenom (cirka 4,7 V kommer
 fram), och kortets AXP2101 laddar batteriet. Sitter USB-kabeln i ratten
@@ -303,6 +311,9 @@ innan du limmar: anslut, mät att + i dockan når + i ratten.
    en nål och dra ut stiftet), **ett i taget**, eller köp ett annat batteri.
    Löd aldrig om ett batteri som inte har skyddskrets.
 3. [ ] Koppla in. Kortet ska starta på batteri utan USB.
+4. [ ] **Ledningen behöver vara minst 115 mm** (vägen är 86 mm + 25 mm slack): ut i batteriets vänstra
+   ände (antaget: kolla var ditt batteris ledning kommer ut), upp i spalten mellan ramens kant och skalets vägg (0,45 mm kvar till väggen), under plattan och
+   upp till kortet. Är den kortare: en MX1.25-förlängning.
 
 ---
 
@@ -315,7 +326,9 @@ går att dra ut om kortet behöver bytas.
 ![Den 8-poliga kontakten](img/kontakt-8-pol.svg)
 
 1. [ ] Bryt av **8 stift** från stiftlisten (bryt vid stift 9 med en tång).
-2. [ ] Klipp Dupont-ändarna av Qwiic-kabeln och avisolera 3 mm.
+2. [ ] Klipp Qwiic-kabeln till **80 mm** från TMAG-kontakten (Dupont-ändarna bort) och avisolera 3 mm.
+   INT-tråden från TMAG-kortet: **50 mm**. Trådarna till kortet har 20 mm slack: kortet sticks i
+   kontakten 15 mm ovanför stolpen och sänks sedan ner.
 3. [ ] Löd varje tråd på den **korta** änden av stiften (den långa änden sticks
    i hylslisten), krympslang över varje lödning:
 
@@ -351,7 +364,8 @@ Dockan blir hubben: XIAO:n från Prospectorn kör tangentbordets dongel-firmware
 3. [ ] Löd en röd tråd från **5V** till ena benet på **polyswitchen 0,75 A**,
    och en röd från andra benet till pogo-hanens **+**.
 4. [ ] Svart tråd från **GND** till pogo-hanens **−**.
-5. [ ] Krympslang över säkringen och skarvarna.
+5. [ ] Krympslang över säkringen och skarvarna. Längder: 5V → säkringen **45 mm**, säkringen → pogo + **35 mm**,
+   GND → pogo − **55 mm**.
 6. [ ] Mät med USB-C i: pogo + till − ska ge 5 V. Kortslut **inte** för att
    testa säkringen.
 7. [ ] **I dockan:** pogo-hanen trycks in i fickan i den sneda ytan, stiften utåt

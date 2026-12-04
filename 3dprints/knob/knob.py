@@ -397,6 +397,8 @@ def mid_frame():
     m -= box(-10, 10, -16, -9, Z_MID0 - 1, Z_MID1 + 1)  # wires up to the board (under the plate's window)
     for x, y in SPRINGS:
         m -= cyl(SPRING_OD + 3.4, Z_MID0 - 1, Z_MID1 + 1, x, y, seg=48)
+        # a low collar: a loose wire on the frame can't slide into the hole and catch in the spring (wiring.py)
+        m += annulus((SPRING_OD + 3.4) / 2, (SPRING_OD + 3.4) / 2 + 1.2, Z_MID1 - 0.01, Z_MID1 + 1.5).translate((x, y, 0))
     bx0, bx1 = sw_body_x()
     ped = box(bx0 - 1.5, bx1 + 1.5, -SW_W / 2 - 1.5, SW_W / 2 + 1.5, Z_MID1 - 0.01, Z_SW0 + 1.0)
     ped -= box(bx0 - 0.3, bx1 + 0.3, -SW_W / 2 - 0.3, SW_W / 2 + 0.3, Z_SW0, Z_SW0 + 2)  # locating rim; glue it
@@ -444,6 +446,8 @@ def plate():
     x, y, a = tmag_at()
     m -= ada_board(x, y, a, Z_PLATE0 - 1, 0.2, Z_PLATE0 + TMAG_POCKET)
     m += ada_pins(x, y, a, Z_PLATE0, Z_PLATE0 + TMAG_POCKET + 0.01)
+    for turn in (0, 180):  # the Qwiic plugs stand past the board's ends, 0.4 proud of its face (wiring.py found it)
+        m -= box(12.0, 17.8, -3.6, 3.6, Z_PLATE0 - 1, Z_PLATE0 + 1.0).rotate((0, 0, a + turn)).translate((x, y, 0))
     return m
 
 
@@ -711,10 +715,8 @@ def dowels():
 
 
 def header_plug():
-    """Waveshare's 8-pin female header (about 8 mm tall) and our 8-pin plug with its wires,
-    hanging down through the post and the plate's window."""
-    return (box(-10.2, 10.2, HEADER_Y - 1.25, HEADER_Y + 1.25, Z_PCB0 - 8.5, Z_PCB0)
-            + box(-10.0, 10.0, HEADER_Y - 1.05, HEADER_Y + 1.05, Z_PCB0 - 17.0, Z_PCB0 - 8.5))
+    """Waveshare's 8-pin female header (about 8 mm tall). Our plug, its sleeves and wires: wiring.py."""
+    return box(-10.2, 10.2, HEADER_Y - 1.25, HEADER_Y + 1.25, Z_PCB0 - 8.5, Z_PCB0)
 
 
 def adafruit(cx, cy, angle, zb, up, socket_x=9.65):
@@ -778,50 +780,9 @@ def diode():
 
 
 def cables():
-    """The wires, as tubes along a plausible route (for the pictures; real lengths: see the guide)."""
-    x, y, a = tmag_at()
-    c = np.array([x, y])
-    d = np.array([math.cos(math.radians(a)), math.sin(math.radians(a))])  # the TMAG board's long side
-    tz = Z_PLATE0 + TMAG_POCKET - ADA_T - 1.5
-    tA, tB = c - 13.5 * d, c + 13.5 * d
-    hy, pz = HEADER_Y, Z_PCB0 - 16.5
-    dx, dy = DRV_AT
-    lx, ly = LRA_AT
-    pc = sum(sw_body_x()) / 2
-    zf = FLOOR + 1.4
-    routes = {
-        "qwiic_1": ([(5.0, hy, pz), (20, -26, 18.6), (tA[0], tA[1], tz)], 1.2),
-        "qwiic_2": ([(tB[0], tB[1], tz), (30, 16, 18.6), (0, 16, 18.6), (dx + 13.5, dy, 16.6)], 1.2),
-        "int_wire": ([(c[0], c[1], tz + 0.5), (18, -20, 18.4), (2.0, hy, pz)], 0.5),
-        "lra_wires": ([(lx + LRA_D / 2 + 3.0, ly, Z_TOP - 0.8), (lx + LRA_D / 2 + 4.5, ly + 1.5, Z_TOP - 0.5),
-                       (lx + LRA_D / 2 + 4.5, ly + 1.5, 18.5), (dx, dy + 7.0, 16.2)], 0.5),
-        "sw_com": ([(pc - 5.08, 0, Z_SW0 - 3.0), (0.5, -1.5, Z_MID0 + 0.5), (0.5, -11, Z_MID0 + 0.5),
-                    (0.5, -12.5, 16.0), (-1.0, hy, pz)], 0.5),
-        "sw_no": ([(pc + 5.08, 0, Z_SW0 - 3.0), (2.8, -1.5, Z_MID0 + 0.5), (2.8, -11, Z_MID0 + 0.5),
-                   (2.8, -12.5, 16.0), (1.0, hy, pz)], 0.5),
-        "pogo_plus": ([(1.25, -47, POGO_H + 1.3), (1.5, -43.5, zf), (2.0, -42.5, zf)], 0.5),
-        "pogo_vbus": ([(7.6, -42.5, zf), (4, -46.3, 8), (4, -46.3, 16.5), (4, -20, 18.0), (3.0, hy, pz)], 0.5),
-        "pogo_gnd": ([(-1.25, -47, POGO_H + 1.3), (-4, -46.3, 8), (-4, -46.3, 16.5), (-4, -20, 18.0),
-                      (-3.0, hy, pz)], 0.5),
-        "bat_lead": ([(-BAT_L / 2, -24, FLOOR + 5), (-40, -33, FLOOR + 5), (-20, -43, FLOOR + 5), (-6, -44, 8),
-                      (-6, -46, 16.5), (-7, -20, 18.0), (-8, hy, Z_PCB0 - 4.0)], 0.7),
-    }
-    out = {}
-    for name, (pts, r) in routes.items():
-        pts = [np.array(p, float) for p in pts]
-        parts = [trimesh.creation.cylinder(radius=r, segment=[p0, p1], sections=16) for p0, p1 in zip(pts, pts[1:])]
-        parts += [trimesh.creation.icosphere(subdivisions=1, radius=r).apply_translation(p) for p in pts]
-        mesh = trimesh.util.concatenate(parts)
-        # where a label should point: halfway along the wire
-        seg = [np.linalg.norm(p1 - p0) for p0, p1 in zip(pts, pts[1:])]
-        half, acc = sum(seg) / 2, 0.0
-        for (p0, p1), L in zip(zip(pts, pts[1:]), seg):
-            if acc + L >= half:
-                mesh.metadata["anchor"] = (p0 + (p1 - p0) * (half - acc) / L).tolist()
-                break
-            acc += L
-        out[name] = mesh
-    return out
+    """One mesh per cable, with a label anchor. Every strand's route, thickness and the check: wiring.py."""
+    import wiring
+    return wiring.merged(wiring.build()[0])
 
 
 def feet():
@@ -984,6 +945,12 @@ def main():
     checks["pogo pins reach the pads (must be > 0)"] = round(
         (dock_parts["pogo_pins"] ^ pads_docked.translate((0, 0.2 * math.sin(math.radians(DOCK_ANGLE)),
                                                            -0.2 * math.cos(math.radians(DOCK_ANGLE))))).volume(), 3)
+
+    import wiring  # every strand, plug and joint against every part, at rest and pressed: wiring/report.json
+    strands, conns = wiring.build()
+    bad, tight = wiring.check(strands, conns, parts, dock_parts)
+    wiring.write(out, strands, conns, bad, tight)
+    checks["wires: collisions + tight spots (wiring/report.json)"] = len(bad) + len(tight)
 
     bb_st = st.bounding_box()
     a = math.radians(DOCK_ANGLE)
