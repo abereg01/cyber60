@@ -1,9 +1,11 @@
+# The keyboard's ZMK module (board, dongle shields, screen code, buzzer) lives in keyboard/.
+# It stays at the repo root: ZMK's GitHub build loads the repo as a module only from here.
 name: cyber60
 build:
-  cmake: .
-  kconfig: Kconfig
+  cmake: keyboard
+  kconfig: keyboard/Kconfig
   settings:
-    board_root: .
-    dts_root: .
+    board_root: keyboard
+    dts_root: keyboard
   depends:
     - lvgl

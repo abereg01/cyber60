@@ -3,3 +3,7 @@ on: [push, pull_request, workflow_dispatch]
 jobs:
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
+    with:
+      # config_path stays "config": the root config/ is a link to keyboard/config (ZMK's workflow
+      # copies it with a plain mkdir, so it must be one level deep)
+      build_matrix_path: keyboard/build.yaml

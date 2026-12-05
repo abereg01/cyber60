@@ -1,0 +1,7 @@
+/*
+ * The Prospector dongle's keymap. The dongle is the split central again
+ * (2026-11-05): the keyboard only reports key positions, the dongle turns
+ * them into keycodes. The keymap itself lives in cyber60.keymap. Edit it there.
+ */
+
+#include "cyber60.keymap"
