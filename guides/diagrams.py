@@ -513,7 +513,61 @@ def dock():
     s.text(20, 462, "Polerna: magneterna i pogo-paret passar bara åt ett håll, så + kan inte hamna mot −.", 13, color="#444")
     s.save(f"{HERE}/knob/img/dockan.svg")
 
+# =====================================================================  HEADPHONE HANGER
+def headphones_overview():
+    s = SVG(1240, 750, "Hörlurshängaren: hela kopplingen")
+    s.text(20, 58, "Allt sitter i basen under bordet. Röd = +5 V, svart = GND, blå/grön/gul/lila = motorns fyra styrsignaler.", 14, color="#444")
+    # ULN2003A board
+    board(s, 60, 90, 240, 250, "ULN2003A-kortet", "följer med motorn", fill="#eefaf2", stroke="#2b9348")
+    u5 = pin(s, 300, 145, "+ (5–12 V)", "r"); ug = pin(s, 300, 170, "−", "r")
+    uin = {n: pin(s, 300, 200 + i * 30, n, "r") for i, n in enumerate(["IN1", "IN2", "IN3", "IN4"])}
+    s.text(80, 320, "bygeln bredvid + − ska sitta i", 12, color="#444")
+    # motor + its cable (fixed plug)
+    s.circle(160, 470, 58, fill="#cfd4da", stroke="#555", sw=2.5)
+    s.text(160, 466, "28BYJ-48", 14, "middle", "bold"); s.text(160, 484, "5 V", 12, "middle", color="#444")
+    for i, c in enumerate(["#1f6fd1", "#f48fb1", "#e9c400", "#f08c00", "#d62828"]):
+        s.line([(132 + i * 14, 414), (132 + i * 14, 340)], c, 4)
+    s.text(212, 380, "motorns kontakt: passar bara åt ett håll", 12, color="#444")
+    # XIAO
+    board(s, 520, 110, 200, 300, "XIAO ESP32C3", "USB-C uppåt, sett ovanifrån")
+    left = ["D0", "D1", "D2", "D3", "D4", "D5", "D6"]; right = ["5V", "GND", "3V3", "D10", "D9", "D8", "D7"]
+    xl = {n: pin(s, 520, 170 + i * 30, n, "l", used=n in ("D1", "D2", "D3", "D4", "D5")) for i, n in enumerate(left)}
+    xr = {n: pin(s, 720, 170 + i * 30, n, "r", used=n in ("5V", "GND", "D10")) for i, n in enumerate(right)}
+    s.rect(590, 96, 60, 22, fill="#c9ced6", stroke="#555", sw=1.5, r=4); s.text(620, 112, "USB-C", 11, "middle")
+    s.text(620, 395, "U.FL: antennen MÅSTE sitta i", 12, "middle", color="#b00", italic=True)
+    # bare A3144 Hall switch (SIP-3), face down in the floor
+    board(s, 280, 470, 190, 160, "A3144 (Hall)", "41035744, textsidan nedåt", fill="#fff4f0", stroke="#b5452b")
+    hd = pin(s, 470, 530, "3 OUT", "r"); hp = pin(s, 470, 560, "1 VCC", "r"); hg = pin(s, 470, 590, "2 GND", "r")
+    s.text(375, 650, "benen räknas från vänster, textsidan mot dig", 12, "middle", color="#b00", italic=True)
+    # mouse switch
+    board(s, 940, 470, 240, 150, "Mikrobrytaren", "i navet, under knappen", fill="#f3f0fb", stroke="#7b2cbf")
+    sc = pin(s, 940, 530, "COM", "l"); pin(s, 940, 560, "NC", "l", used=False); sn = pin(s, 940, 590, "NO", "l")
+    # power to the ULN board, over the top
+    s.wire([xr["5V"], (760, 170), (760, 88), (340, 88), (340, u5[1]), u5], COL["5v"])
+    s.wire([xr["GND"], (775, 200), (775, 74), (325, 74), (325, ug[1]), ug], COL["gnd"])
+    s.label(550, 82, "ULN-ström 13 cm", COL["5v"], 11)
+    # step signals: straight across
+    for n, d, c in (("IN1", "D1", COL["sda"]), ("IN2", "D2", COL["rtx"]), ("IN3", "D3", COL["data"]), ("IN4", "D4", COL["rout"])):
+        s.wire([uin[n], xl[d]], c)
+    s.label(400, 324, "4 trådar, 13 cm", COL["sda"], 11)
+    # Hall: signal from the left, power from the right side under the board
+    s.wire([xl["D5"], (495, 320), (495, hd[1]), hd], COL["rrx"])
+    s.wire([xr["5V"], (800, 170), (800, hp[1]), hp], COL["5v"])
+    s.add(f'<circle cx="760" cy="170" r="5" fill="{COL["5v"]}"/>')
+    s.wire([xr["GND"], (820, 200), (820, hg[1]), hg], COL["gnd"])
+    s.add(f'<circle cx="775" cy="200" r="5" fill="{COL["gnd"]}"/>')
+    s.label(640, 553, "Hall 10 cm, på 5 V (A3144 vill ha 4,5–24 V)", COL["5v"], 11)
+    # switch
+    s.wire([xr["D10"], (860, 260), (860, sn[1]), sn], "#0f9d9a")
+    s.wire([(820, 200), (880, 200), (880, sc[1]), sc], COL["gnd"])
+    s.add(f'<circle cx="820" cy="200" r="5" fill="{COL["gnd"]}"/>')
+    s.label(1000, 450, "brytaren 12 cm", "#0f9d9a", 11)
+    s.text(20, 700, "Ström: en USB-laddare (5 V, minst 1 A) i XIAO:ns egen USB-C genom hålet i basen. 5V-stiftet matar motorkortet och A3144:an. OUT drar bara ner till GND (D5:s pull-up håller 3,3 V).", 13, color="#444")
+    s.text(20, 722, "D0, D8 och D9 styr hur C3:an startar: lämna dem fria. Mikrobrytaren: COM till GND, NO till D10 (XIAO:ns inbyggda pull-up).", 13, color="#444")
+    s.save(f"{HERE}/headphones/img/koppling-hangare.svg")
+
 
 if __name__ == "__main__":
     lightbar_overview(); level_board(); power_block(); c3_pads()
     knob_overview(); knob_plug(); dock()
+    headphones_overview()

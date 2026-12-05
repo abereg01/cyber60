@@ -71,6 +71,8 @@ to `3dprints/knob/renders/` (not in git), including `front`, `top`, `cutaway`,
   bottom, USB-C through the back wall (0.3 inside an overmould recess, so a plug seats), 5 V
   through a 0.75 A polyfuse in a groove to the pogo pins.
 - [ ] Print files for the knob and the dock (today the model is for renders and checks).
+- [ ] **Desk view** in the knob's UI: the light bar's controls and a headphones in/out tile on one screen.
+  The hanger's protocol is `3dprints/headphones/BLE-SPEC.md` (subscribe to State, tap = write `3`).
 - [ ] The "Before ordering" checks further down.
 
 ## What it has to do
@@ -181,6 +183,24 @@ bar works from its own USB-C socket as soon as the pod is wired, and the knob
 only adds the Bluetooth link.
 
 The bar's own files, fit check and printing notes are in `3dprints/lightbar/README.md`.
+
+### Headphone hanger (under the desk), order with the above
+
+Full list with what each part does: `guides/headphones/README.md`, chapter 2. Electrokit, checked 2026-12-05 (v2, the puck):
+
+| Part | Qty | Electrokit | kr |
+|---|---|---|---|
+| Stepper 28BYJ-48 5 V with ULN2003A driver board | 1 | `41014801` | 59 |
+| Hall switch A3144 (bare, SIP-3, runs on 5 V; buy 2, one spare) | 1 | `41035744` | 11 |
+| Seeed XIAO ESP32C3 (U.FL antenna in the bag) | 1 | `41024000` | 109 |
+| Micro switch D2F-01F, no lever (only if the knob's spare D2FC is gone) | 1 | `41018198` | 13.50 |
+| Screw PH M3×10 (2 motor, 3 hold the underside) | 5 | `41010773` | 0.75 each |
+| Nut M3 | 2 | `41010787` | 0.50 each |
+| Jumper wires 10 × female/female 15 cm | 1 | `41035553` | 22 |
+
+About **220 kr**. Hardware store: an **M3×6 grub screw** (set screw) + 1.5 mm hex key, **3 × 4×40 countersunk wood
+screws**, ~1 mm self-adhesive **felt**, 5-minute **epoxy**. Already have: the spare 6810-ZZ, a Ø5 × 2 magnet, thin
+wire, a USB charger (5 V 1 A) and a long USB-C cable.
 
 ### Order list by store
 

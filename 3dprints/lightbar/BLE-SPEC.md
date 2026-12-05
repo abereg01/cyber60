@@ -67,13 +67,13 @@ ASCII, for example `lightbar 0.2.0 sk6812-rgbw n=42`. Version, strip type, LED c
 
 ### Info, `…0005`, now also carries the Bluetooth address
 
-`lightbar 0.3.0 sk6812-rgbw n=42 radar=ld2410c mac=aa:bb:cc:dd:ee:ff`. The Shelly script needs the `mac`.
+`lightbar 0.3.1 sk6812-rgbw n=42 radar=ld2410c mac=aa:bb:cc:dd:ee:ff`. The Shelly script needs the `mac`.
 
 ## Presence (firmware 0.3.0)
 
 The C3 reads the LD2410C radar (UART1, GPIO3 RX / GPIO4 TX, 256000 baud, engineering mode) and
-decides PRESENT → WARNING → AWAY (rules in `fw/src/presence.h`). **All actions are off by
-default**: the first week only logs what it would have done.
+decides PRESENT → WARNING → AWAY (rules in `fw/src/presence.h`). **Only the broadcast (flag 2) is on by
+default** (since 0.3.1, for the headphone hanger); light, dim and lock only log what they would have done.
 
 ### Presence status, `…0006`: read, notify (16 bytes, twice a second)
 
@@ -122,6 +122,9 @@ With flag bit 1 on, the advertisement carries BTHome v2 service data (UUID 0xFCD
 `40 00 <packet id> 25 <presence 0/1>`. The packet id changes on every change. The Shelly script in
 `fw/shelly/lightbar-presence.js` switches the plug on it. The device name moved to the scan
 response to make room; the 128-bit service UUID stays in the advertisement.
+
+The **headphone hanger** (`3dprints/headphones/`) listens to the same broadcast: it swings the headphones
+out on presence 1 and stows them on 0. So flag bit 1 is needed for the hanger too, with or without a Shelly plug.
 
 ## Hardware behind it
 

@@ -12,7 +12,7 @@
 
 #define STR2(x) #x
 #define STR(x) STR2(x)
-#define FW_VERSION "0.3.0"
+#define FW_VERSION "0.3.1"
 #define UUID(n) "6c7b" n "-8a3e-4f5e-9d2b-4c1ee1b0a001"
 static const char* SVC_UUID = UUID("0001");
 static const char* STATE_UUID = UUID("0002");
@@ -56,9 +56,10 @@ static uint32_t lastChangeMs = 0, lastNotifyMs = 0;
 static bool savePending = false;
 
 // ---------------------------------------------------------------- presence
-// Flags in the presence config. All off by default: the first week only logs what it would do.
+// Flags in the presence config. Only the broadcast (2) is on by default: the Shelly plug and the headphone
+// hanger listen to it. The light/dim/lock actions only log until pconfig turns them on.
 enum : uint8_t { PF_LIGHT = 1, PF_SHELLY = 2, PF_DIM = 4, PF_LOCK = 8 };
-struct PConfig { uint16_t away_s = 300; uint8_t warn_s = 30; uint16_t zone_cm = 150; uint8_t flags = 0; };
+struct PConfig { uint16_t away_s = 300; uint8_t warn_s = 30; uint16_t zone_cm = 150; uint8_t flags = PF_SHELLY; };
 static PConfig pcfg;
 static pr::Presence presence;
 static ld::Parser parser;
@@ -262,7 +263,7 @@ static void save() {
     prefs.end();
 }
 
-// ---- what the presence events do. With flags 0 (the default) they only write the log.
+// ---- what the presence events do. With only flag 2 (the default) they broadcast and write the log.
 static void onPresence(pr::Event e, uint32_t now) {
     const char* would = (pcfg.flags & (PF_LIGHT | PF_SHELLY | PF_DIM)) ? "" : " (log only)";
     switch (e) {

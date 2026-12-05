@@ -11,6 +11,7 @@ klämma och arm (Jades original) är inte med i bilden.*
 | Guide | Vad | Läge |
 |---|---|---|
 | [Ljuslisten](lightbar/README.md) | 700 mm ljuslist över skärmen, med närvaroradar i podden | Allt ritat; firmware v0.3 (ljus + radar) klar men inte provad på riktiga kort |
+| [Hörlurshängaren](headphones/README.md) | En puck under bordet med en arm som svänger ut hörlurarna när du sätter dig (ljuslistens radar); hela undersidan är knappen | Version 2 (pucken) ritad; firmware 0.1.0 klar men inte provad på riktiga delar |
 | [Ratten och dockan](knob/README.md) | Trådlös ratt med pekskärm, och dockan som är hubben | Elektroniken klar, dockan omritad som hubb; skalen ännu inte utskriftsfiler |
 
 **Samma regler i alla guider:**
@@ -26,5 +27,5 @@ klämma och arm (Jades original) är inte med i bilden.*
 - Hela skrivbordet: `guides/scene/build.sh` (efter ljuslistens och rattens bygge).
 - Kopplingsbilderna: `python3 guides/diagrams.py` (inga beroenden) skriver
   `guides/*/img/*.svg`.
-- Renderingarna: `3dprints/lightbar/build.sh` och `3dprints/knob/build.sh` kopierar sina
-  till `guides/lightbar/img/` och `guides/knob/img/`.
+- Renderingarna: `3dprints/lightbar/build.sh`, `3dprints/knob/build.sh` och
+  `3dprints/headphones/build.sh` kopierar sina till `guides/*/img/`.

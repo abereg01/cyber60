@@ -26,7 +26,7 @@ top. Here it is **700 mm** instead of 350, runs on **USB-C**, and is meant to be
 steered by the KNOB over Bluetooth (brightness, white temperature, colour).
 
 **Status (2026-12-04): print files, parts list, build guide, wiring model, camera mount.** Nothing is
-printed. Firmware **0.3.0** drives the light and reads the radar (compiles, host-tested, never run on hardware); it starts in log-only mode.
+printed. Firmware **0.3.1** drives the light and reads the radar (compiles, host-tested, never run on hardware); it starts with only the presence broadcast on.
 
 ## Her files and ours
 
@@ -170,13 +170,14 @@ bridges about 25 mm, which is fine at 2 mm thick. Glue the joiners and the pod's
 plug with CA glue only after a dry fit, and **dry-fit the diffuser through all
 the tubes** before gluing.
 
-## Firmware and BLE (v0.3.0, 2026-11-28; host-tested and compiles, **never run on the board**)
+## Firmware and BLE (v0.3.1, 2026-12-05; host-tested and compiles, **never run on the board**)
 
 - **0.3.0 adds the radar:** `src/ld2410.h` (LD2410C frames + commands), `src/presence.h` (present →
   warning → away; fails towards present: a silent radar counts as you being there), tests in
   `test/test_radar.cpp`. New characteristics 0006–000a (status, config, commands, log, gates), a
   BTHome presence broadcast for the Shelly plug, and `fw/shelly/lightbar-presence.js` for the plug.
-  **Every action is off by default** (log only); `lightbar-ble.py pconfig` turns them on. The PC lock
+  **Only the presence broadcast is on by default** (flag 2, since 0.3.1: the Shelly plug and the headphone
+  hanger listen to it); light, dim and lock only log until `lightbar-ble.py pconfig` turns them on. The PC lock
   waits for the dock. The Swedish guide's chapter 11 walks through it.
 
 - Protocol: [`BLE-SPEC.md`](BLE-SPEC.md). Firmware: `fw/` (PlatformIO, Arduino core +

@@ -16,8 +16,9 @@ parked for later.
 | **Keyboard** (`config/`, `boards/4pplet/`) | ZMK config for the Cyber60 rev E (nRF52840). The base layer copies the Rama M60-A, so muscle memory carries over | in use, as the dongle's peripheral |
 | **Prospector dongle** (`boards/shields/prospector_*`) | XIAO BLE + 1.69" screen: holds the keymap, draws the Shoko screen, runs ZMK Studio | in use |
 | **Desk screen** (`pi/`) | Raspberry Pi 4 + official 7" Touch Display: the Shoko screen, a 3D corgi, Spotify, Shelly lights, a password vault, updates over USB | runs on the Pi; parked 2026-11-05, keyboard link half built |
-| **3D prints** (`3dprints/`) | `knob/` (the knob and its dock, the hub), `lightbar/` (700 mm light bar with a presence radar in its end pod), `trackpad/` (Magic Trackpad tray with a wrist rest), `tools/` (the CAD + render tools every model uses). No longer needed, kept in `old/`: `prospector-case/` (the Shoko keycap case), `monitor/` (Prospector under the monitor), `pi-case/` (the Raspberry Pi desk screen's case), `stand/` | designed; test prints next |
-| **Build guides** ([`guides/`](guides/README.md), Swedish) | Step by step with wiring pictures: the light bar (with the radar), the knob and its dock | light bar complete; knob: electronics, assembly after the dock rework |
+| **3D prints** (`3dprints/`) | `knob/` (the knob and its dock, the hub), `lightbar/` (700 mm light bar with a presence radar in its end pod), `headphones/` (motorised headphone hanger under the desk), `trackpad/` (Magic Trackpad tray with a wrist rest), `tools/` (the CAD + render tools every model uses). No longer needed, kept in `old/`: `prospector-case/` (the Shoko keycap case), `monitor/` (Prospector under the monitor), `pi-case/` (the Raspberry Pi desk screen's case), `stand/` | designed; test prints next |
+| **Build guides** ([`guides/`](guides/README.md), Swedish) | Step by step with wiring pictures: the light bar (with the radar), the knob and its dock, the headphone hanger | light bar and hanger complete; knob: electronics, assembly after the dock rework |
+| **Headphone hanger** (`3dprints/headphones/`, [guide](guides/headphones/README.md)) | A closed 99 × 99 × 35 mm puck under the desk: a 28BYJ-48 swings the Momentum 4 out on the spare 6810-ZZ when the light bar's radar sees you sit down, and stows it when you leave; the whole underside is the button | v2 (the puck) model, print files and firmware 0.1.0 done; nothing bought or printed |
 | **Desk knob** ([KNOB.md](KNOB.md), `3dprints/knob/`) | Battery Bluetooth knob: a big printed ring with a finger dimple turning round a round touch screen, a square battery base, and a small 45° slot dock | concept renders + shopping list; nothing bought |
 
 ## How it fits together
@@ -162,6 +163,7 @@ img/                    the pictures in this README
 pi/                     the desk screen: app/ (LVGL), image/ (SD card), tools/
 3dprints/knob/          the desk knob + dock (concept model, renders)
 3dprints/lightbar/      the 700 mm light bar: generator, print files (STL/3MF), firmware (fw/), BLE spec
+3dprints/headphones/    the headphone hanger under the desk: model (hanger.py), print files (print/), firmware (fw/), BLE spec
 3dprints/trackpad/      Magic Trackpad tray with wrist rest
 3dprints/tools/         the shared CAD + render tools (Dockerfile, render.js, crop.py)
 3dprints/old/           no longer needed: prospector-case/, monitor/, pi-case/ (the Pi desk screen's case), stand/

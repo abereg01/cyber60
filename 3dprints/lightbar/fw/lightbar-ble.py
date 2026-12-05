@@ -9,7 +9,7 @@ Presence:  presence                   (state, radar, distance, energy, quiet tim
            log                        (the last events)
            pconfig                    (show)  |  pconfig <away_s> <warn_s> <zone_cm> <flags>
                flags: 1 light off/on, 2 Shelly broadcast, 4 dim as a warning, 8 lock (needs the dock)
-               e.g. pconfig 300 30 150 0  = log only (the default)  |  pconfig 300 30 150 7 = all on
+               e.g. pconfig 300 30 150 2  = broadcast + log (the default)  |  pconfig 300 30 150 7 = all on
            stay <minutes> | stay 0 | leave | activity
 Radar:     radar bt-off | bt-on | res-0.2 | res-0.75 | restart
 """

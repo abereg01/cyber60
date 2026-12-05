@@ -466,7 +466,7 @@ svarar, öppna podden och flasha med BOOT på bordet igen.
 
 På OMV bygger `./fw-build.sh`
 samma firmware och kör testerna, men flashningen görs från datorn där kortet
-sitter. Firmware är **v0.3.0** (ljus + radar). Kolla med
+sitter. Firmware är **v0.3.1** (ljus + radar). Kolla med
 `python3 lightbar-ble.py info`.
 
 ### 8.3 Testa ljuset
@@ -641,13 +641,17 @@ python3 lightbar-ble.py radar res-0.2   # radarn startar om, några sekunder
 När loggen har stämt en vecka:
 
 ```sh
-python3 lightbar-ble.py pconfig                 # visa: away 300 s, warn 30 s, zone 150 cm, flags 0
+python3 lightbar-ble.py pconfig                 # visa: away 300 s, warn 30 s, zone 150 cm, flags 2
 python3 lightbar-ble.py pconfig 300 30 150 7    # slå på: 1 listen + 2 Shelly + 4 dimma = 7
 ```
 
 Talen är: sekunder tyst innan varning, sekunder varning, zonen i cm, och flaggor
 som summeras: **1** = släck/tänd listen, **2** = skicka till Shelly-pluggen,
 **4** = dimma som varning, **8** = lås datorn (kräver dockan, gör inget än).
+
+Flagga **2** är på från början (sedan 0.3.1): [hörlurshängaren](../headphones/README.md)
+lyssnar på samma annons och svänger ut hörlurarna när du sätter dig. Ta inte bort 2
+när du ställer in flaggorna, då står hängaren still.
 
 Knappar för vardagen (kommer på ratten senare, finns redan i verktyget):
 
