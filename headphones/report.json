@@ -81,7 +81,7 @@
    ],
    "fits_bed_250": true,
    "steep_overhang_mm2 (bridges)": 33.4,
-   "volume_cm3": 18.9
+   "volume_cm3": 19.2
   },
   "hanger-pan": {
    "size_mm": [
@@ -100,8 +100,8 @@
     14.4
    ],
    "fits_bed_250": true,
-   "steep_overhang_mm2 (bridges)": 349.4,
-   "volume_cm3": 48.8
+   "steep_overhang_mm2 (bridges)": 292.5,
+   "volume_cm3": 49.2
   },
   "hanger-pinion": {
    "size_mm": [

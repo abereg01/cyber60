@@ -315,7 +315,7 @@ def hub():
     """Post from the floor down through the bearing (crush ribs), a flange under the inner race (metal only).
     Printed flange down. The switch drops into its middle from the top; under its web, a pocket for the pan's
     boss; the 3 wood screws go up through it, countersunk in the flange."""
-    m = cyl(BRG_ID - 0.5, Z_BRG0, Z_FLOOR0)
+    m = cyl(BRG_ID - 0.05, Z_BRG0, Z_FLOOR0)  # the post: 49.95 for the 6810's 49.97 bore (owner 12-08: 49.56 was loose)
     rib = cyl(CRUSH_D, Z_BRG0, Z_BRG1 - 0.8, seg=16)  # lead-in at the top: the bearing slides on from above
     m += union([polar(rib, BRG_ID / 2 - 0.05 - CRUSH_D / 2, 22.5 + i * 360 / CRUSH_N) for i in range(CRUSH_N)])
     m += cyl(BRG_IN_EDGE - 0.3, Z_FL0, Z_BRG0 + 0.01)  # flange: the inner race sits on it
@@ -364,7 +364,7 @@ def rotor_local():
     """Ring gear + bearing seat + arm + saddle, arm along +x. Printed as it hangs (bottom on the bed). The
     ledge on top sits ON the outer race (the bearing goes in from below). Teeth only where the pinion can meet
     the ring; a smooth drum where you can see it through the opening."""
-    rs = hole(BRG_OD, 0.3) / 2
+    rs = hole(BRG_OD, -0.25) / 2  # the seat: 64.9 for the 6810's 64.97 (owner 12-08: 65.40 spun free)
     teeth = pie(*TEETH)
     ring2d = (gear(Z_RING) ^ teeth) + (CrossSection.circle(TIP_R, 2 * SEG) - teeth)
     ring = prism(ring2d, Z_BOT, Z_TOP)
