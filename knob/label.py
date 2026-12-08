@@ -22,7 +22,7 @@ KNOB = [  # (BUY.md row or None, English, Swedish, parts)
     (None, "8-pin plug + wires (ours)", "8-polig kontakt + trådar (egen)", ["header_plug"]),
     (None, "Bezel (printed)", "Ram runt skärmen (utskriven)", ["bezel"]),
     (None, "Ring top with finger dimple (printed, glued on)", "Ringens topp med fingergrop (utskriven, limmad)", ["ring_cap"]),
-    (None, "3 dowels: 1.75 filament, 5 mm", "3 styrpinnar: filament 1,75, 5 mm", ["dowels"]),
+    (None, "3 poles on the ring body (printed, 2.6 mm, 3 mm up)", "3 styrpinnar på ringen (utskrivna, 2,6 mm, 3 mm upp)", ["dowels"]),
     (None, "Ring body (printed)", "Ringens kropp (utskriven)", ["ring"]),
     (3, "24 ring magnets, alternating N / S", "24 magneter 5 × 2, växelvis N/S", ["magnets_n", "magnets_s"]),
     (4, "Bearing 6810-ZZ", "Kullager 6810-ZZ", ["bearing"]),

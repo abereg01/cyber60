@@ -325,15 +325,15 @@ def build():
 
     # ── the battery lead: from the pack's -x end straight up in the gap between the mid frame's edge and the tray
     #    wall, over the frame, up the plate's window and the post to the board's BAT ──
-    bx0 = -K.BAT_L / 2
+    bx0 = K.BAT_AT[0] - K.BAT_L / 2  # the pack's -x end (the pocket's notch is on this side)
     bz = K.FLOOR + 0.1 + K.BAT_T - 1.2  # the tabs, near the top of the pack (ASSUMED: lead at its -x end, front)
     bat = (-6.5, 16.0)  # the board's BAT socket (ASSUMED: side entry, opening towards the centre)
     mz = K.Z_PCB0 - 3.0
     conn("mx_bat", K.box(bat[0] - 2.3, bat[0] + 2.3, bat[1] - 5.5, bat[1] + 0.6, mz - 1.6, mz + 1.6), "jst", True,
          seats={"pcb_parts", "pcb"})
     cb = path((bx0 + 0.5, -24.0, bz), (bx0 - 2.0, -24.0, bz), (-47.3, -24.0, bz + 1.5), (-47.3, -24.0, 17.6),
-              (-43.5, -24.0, RUN + 0.1), (-11.5, -18.6, RUN + 0.1), (-9.6, -15.2, RUN + 0.1), (-9.6, -14.6, 23.0),
-              (-9.6, -12.0, 29.4), (-9.6, 4.0, 29.4), (bat[0], bat[1] - 9.0, mz - 0.6), (bat[0], bat[1] - 5.5, mz),
+              (-43.5, -24.0, RUN + 0.1), (-11.5, -18.6, RUN + 0.1), (-9.6, -15.2, RUN + 0.1), (-9.6, -14.6, 23.0 + K.DECK_RAISE),
+              (-9.6, -12.0, 29.4 + K.DECK_RAISE), (-9.6, 4.0, 29.4 + K.DECK_RAISE), (bat[0], bat[1] - 9.0, mz - 0.6), (bat[0], bat[1] - 5.5, mz),
               r=3.0)
     for s, colour in zip(ribbon(cb, 2, ODBAT + 0.05), ["red", "black"]):
         strand(f"bat_{colour}", s, ODBAT, colour, "bat_lead", ("batteriet", "kortets BAT"),
