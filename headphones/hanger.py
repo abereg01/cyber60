@@ -51,9 +51,9 @@ SEG = 160
 # Where it goes. The owner's desk: 1600 x 800, sits in the middle. The hub 430 mm right of the middle (past
 # the right knee) and 150 mm in from the front edge. Move it: change PIVOT, rerun, check the desk renders.
 DESK_W, DESK_D, DESK_T = 1600.0, 800.0, 25.0
-PIVOT = (430.0, -250.0)
+PIVOT = (430.0, -318.0)  # moved 68 towards the desk's middle with the shorter arm (the saddle stays 55 past the edge)
 ARM_OUT, ARM_PARK = -90.0, 20.0  # out = straight towards you; parked = 110° round, towards the right side
-ARM_R = 205.0  # hub axis to the middle of the saddle: out, the headphones hang ~55 in front of the edge
+ARM_R = 137.0  # hub axis to the middle of the saddle (was 205: 2/3 of the arm, owner 12-08); out, ~55 in front of the edge
 STOP_EXTRA = 4.0  # the pan's opening lets the arm go this far past out and parked; further, it meets the pan
 
 # Heights. The motor's can (19) stands up through the floor to 1 under the desk and its shaft (10) points
@@ -104,7 +104,7 @@ HUB_BOSS_D, WOOD_D, WOOD_HEAD, WOOD_L = 9.0, 4.5, 8.6, 40.0
 
 # Saddle: the band (Momentum 4 stand-in: ~30 wide, inner radius ~79) lies across the arm's end
 SAD_R = 80.0  # convex top, follows the band
-SAD_W, SAD_L = 56.0, 48.0  # across the arm / between the lips
+SAD_W, SAD_L = 28.0, 48.0  # across the arm / between the lips (was 56: placeholder, the owner measures the headband tomorrow)
 LIP_IN, LIP_OUT, LIP_T = 5.0, 4.0, 3.5  # lip heights above the apex; thickness
 FELT_T = 1.0
 ARM_W0, ARM_W1 = 32.0, 24.0  # arm width at the ring / at the saddle

@@ -123,6 +123,7 @@ BEZEL_RIM = 1.9  # its bottom ends 0.8 inside the bearing's shield
 # Bearing 6810-ZZ (metal shields, not 2RS rubber seals: those drag). On its side faces only Ø50.6–54.7 (inner
 # race) and Ø61.6–64.4 (outer race) are metal; the shields lie between and must not be touched (FAG/SKF data).
 BRG_ID, BRG_OD, BRG_W = 50.0, 65.0, 7.0
+CRUSH_N, CRUSH_D = 8, 1.6  # crush ribs on the bearing seat (the headphone hanger's hub uses them too)
 BRG_IN_EDGE, BRG_OUT_EDGE = 54.7, 61.6
 POST_ID = 46.0
 
