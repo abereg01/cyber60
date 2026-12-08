@@ -84,7 +84,8 @@ SCREW_D = 3.4
 HEAD_D, HEAD_SINK = 6.2, 2.4   # counterbore for an M3 pan head (5.5 x 2), 0.4 inside the bottom (dock lid)
 TRAY_HEAD_SINK = 4.9           # the tray's: deeper, so an M3 x 16 still reaches 4.9 mm into the insert
 # The dock's LID closes the XIAO pocket and the wire groove from below; 2 x M3 x 8 into inserts, under the back feet
-LID_T = 3.0
+LID_T = 4.0  # 4 (was 3): the lid is the dock's whole bottom; the screw counterbores need the room (owner 12-08)
+LID_RIM = 1.5  # the dock's wall round the lid
 FOOT_D, FOOT_H, FOOT_AT = 12.0, 1.5, 40.0  # silicone feet at (±FOOT_AT, ±FOOT_AT): right over the screw heads
 # The 3 mm steel balls (~220) fill a closed box at the back of the tray; the mid frame is its lid. They sat in
 # an open channel in the ring until 12-03 and fell out. A few drops of thin CA stop them rattling.
@@ -185,7 +186,7 @@ POCKET_T, POCKET_Z1, POCKET_GAP = 1.6, 12.0, 0.4  # wall, top (0.5 under the mid
 # past its sides.
 DOCK_ANGLE = 45.0
 DOCK_W = 60.0
-DOCK_H0 = 5.0  # material under the bottom of the slot
+DOCK_H0 = 8.0  # material under the bottom of the slot (was 5: the base is thicker, room for cables)
 DOCK_BACK = 52.0  # the slot's back face: supports the knob's bottom this far
 DOCK_FRONT = 16.0  # the slot's front face: supports the knob's front this far
 DOCK_TOP = 6.0  # flat top either side of the slot
@@ -197,8 +198,8 @@ COM_H = 15.0  # rough height of the knob's centre of mass (battery low, ring hig
 # 14.5 x 4.0, 4.0 tall, pins 2.5 apart; the spring half's pins stand 1.0 proud and
 # travel 1.1). The flat half sits flush in the knob's bottom near the front edge
 # (hidden on the desk), the spring half in the dock's back face.
-POGO_W, POGO_D, POGO_H, POGO_AT = 14.5, 4.0, 4.0, 5.0
-POGO_FIT = 0.15  # per side
+POGO_W, POGO_D, POGO_H, POGO_AT = 14.46, 4.0, 4.0, 5.0  # the pogo is 14.46 wide (owner)
+POGO_FIT = 0.1  # per side (was 0.15)
 
 # 2 magnets in the dock (MAG_SKIN under the back face) + 2 flush in the knob's bottom,
 # opposite poles facing: it snaps into the slot. The owner's 10 x 1.6 mm discs
@@ -210,10 +211,10 @@ DOCK_MAG_X, DOCK_MAG_AT = 16.0, 22.0  # ±x; this far in from the knob's front e
 
 # The hub: XIAO nRF52840 (21 x 17.8, 1.0 board; USB-C receptacle 8.94 x 7.35 x 3.26 on
 # top, 1.3 past the board's end), in a pocket open at the bottom, USB-C out the back.
-XIAO_W, XIAO_L, XIAO_PCB = 17.8, 21.0, 1.0
-XIAO_Z0 = 3.0       # board bottom = the lid's top: the lid holds it in
+XIAO_W, XIAO_L, XIAO_PCB = 18.63, 21.0, 1.0  # width measured by the owner (12-08)
+XIAO_Z0 = LID_T     # board bottom = the lid's top: the lid holds it in
 USB_OVER = 1.3
-PTC_W, PTC_T, PTC_H = 7.5, 3.6, 9.0   # 0.75 A polyfuse body (Electrokit 41012197), lying in the groove
+PTC_W, PTC_T, PTC_H = 11.2, 3.6, 9.0   # 0.75 A polyfuse body (Electrokit 41012197), lying in the groove
 
 # ── Derived heights ─────────────────────────────────────────────────────────
 
@@ -545,28 +546,28 @@ def dock():
     M = dock_matrix()
     m -= base_outer().transform(M)  # exact seat for the knob
     m -= pogo_box(POGO_FIT, -POGO_H - DOCK_CLEAR - 0.05, 0.5).transform(M)  # the spring pogo half, face flush
-    m -= pogo_box(-0.6, -POGO_H - DOCK_CLEAR - 3.0, -POGO_H).transform(M)  # its pins + solder + wires
+    m -= pogo_box(-0.6, -POGO_H - DOCK_CLEAR - 4.5, -POGO_H).transform(M)  # its pins + solder + wires (1.5 deeper: the legs)
     m -= union([cyl(DOCK_MAG_D + 0.3, -DOCK_CLEAR - DOCK_MAG_T - 0.1, 0.5, sx * DOCK_MAG_X,
                     -BASE_W / 2 + DOCK_MAG_AT, seg=48) for sx in (-1, 1)]).transform(M)  # magnets, flush with the face
     m -= lid_shape(0.0, -0.01, LID_T)  # recess for the lid
-    for sx in (-1, 1):
-        m -= cyl(INSERT_D, LID_T - 0.01, LID_T + INSERT_L, sx * LID_SCREW[0], LID_SCREW[1], seg=32)
+    for x, y in LID_SCREWS:
+        m -= cyl(INSERT_D, LID_T - 0.01, LID_T + INSERT_L, x, y, seg=32)
     x0, x1, y0, y1, z0, z1 = xiao_pocket()
     m -= box(x0, x1, y0, y1, -0.01, z1)  # XIAO pocket: goes in from below, the lid closes it
     zc = XIAO_Z0 + XIAO_PCB + 3.26 / 2
     m -= box(-4.7, 4.7, y1 - 0.01, dock_back_face() + 0.5, zc - 1.8, zc + 1.8)  # USB-C hole (9.4 x 3.6)
-    m -= box(-6.4, 6.4, dock_back_face() - 0.8, dock_back_face() + 0.5, zc - 3.6, zc + 3.6)  # plug overmould recess
     # wire groove (open at the bottom) from the XIAO to under the pogo pocket, room for the polyfuse
     py0, py1, pz = pogo_bottom()
     m -= box(-PTC_W / 2 - 0.6, PTC_W / 2 + 0.6, py0 - 1.0, y0 + 0.5, -0.01, LID_T + PTC_T + 1.0)
-    m -= box(-3.0, 3.0, py0 - 1.0, py1 + 1.0, -0.01, pz + 0.5)  # up to the pins
+    m -= box(-3.0, 3.0, py0 - 1.0, py1 + 2.0, -0.01, pz + 3.0)  # up to the pins (the legs' tops are above pz)
     return m
 
 
 def lid_outline():
     """The lid's footprint in dock coordinates: x, y ranges."""
     py0, _, _ = pogo_bottom()
-    return -DOCK_W / 2 + 3.5, DOCK_W / 2 - 3.5, py0 - 3.0, dock_back_face() - 1.0
+    y0 = dock_outline()[0][0]
+    return -DOCK_W / 2 + LID_RIM, DOCK_W / 2 - LID_RIM, y0 + LID_RIM, dock_back_face() - LID_RIM
 
 
 def lid_shape(grow, z0, z1):
@@ -574,25 +575,26 @@ def lid_shape(grow, z0, z1):
     return rr_prism(x1 - x0 + 2 * grow, y1 - y0 + 2 * grow, 3.0, z0, z1, y=(y0 + y1) / 2)
 
 
-LID_SCREW = (DOCK_W / 2 - 8, None)  # x; y = the back feet (set below)
 
 
 def dock_lid():
-    m = lid_shape(-0.2, 0.0, LID_T - 0.02)
-    for sx in (-1, 1):
-        m -= cyl(SCREW_D, -0.01, LID_T + 0.1, sx * LID_SCREW[0], LID_SCREW[1], seg=32)
-        m -= cyl(HEAD_D, -0.01, HEAD_SINK, sx * LID_SCREW[0], LID_SCREW[1], seg=32)
+    m = lid_shape(-0.4, 0.0, LID_T - 0.02)  # 0.4 clearance a side (was 0.2: it popped out where there are no screws)
+    for x, y in LID_SCREWS:
+        m -= cyl(SCREW_D, -0.01, LID_T + 0.1, x, y, seg=32)
+        m -= cyl(HEAD_D, -0.01, HEAD_SINK, x, y, seg=32)
+    py0, py1, _ = pogo_bottom()  # the pogo's wires come down through the lid
+    m -= box(-3.5, 3.5, py0 - 1.0, py1 + 1.0, -1.0, LID_T + 1.0)
     return m
 
 
 def dock_screws():
     """2 x M3 x 6 pan head through the lid into inserts in the dock; the back feet cover them."""
     one = cyl(5.5, HEAD_SINK - 2.0, HEAD_SINK - 0.02, seg=32) + cyl(2.9, HEAD_SINK - 0.03, HEAD_SINK + 6.0, seg=24)
-    return union([one.translate((sx * LID_SCREW[0], LID_SCREW[1], 0)) for sx in (-1, 1)])
+    return union([one.translate((x, y, 0)) for x, y in LID_SCREWS])
 
 
 def dock_inserts():
-    return union([cyl(4.6, LID_T + 0.02, LID_T + INSERT_L, sx * LID_SCREW[0], LID_SCREW[1], seg=32) for sx in (-1, 1)])
+    return union([cyl(4.6, LID_T + 0.02, LID_T + INSERT_L, x, y, seg=32) for x, y in LID_SCREWS])
 
 
 def xiao_pocket():
@@ -661,7 +663,8 @@ def dock_magnets():
                   for sx in (-1, 1)]).transform(dock_matrix())
 
 
-LID_SCREW = (DOCK_W / 2 - 8, dock_back_face() - 8)  # = the back feet
+# 4 screws, under the 4 silicon feet (front and back): the lid is the whole bottom
+LID_SCREWS = [(sx * (DOCK_W / 2 - 8), y) for sx in (-1, 1) for y in (dock_outline()[0][0] + 8, dock_back_face() - 8)]
 
 
 # ── Stand-ins for the bought parts ──────────────────────────────────────────
@@ -914,7 +917,7 @@ def main():
         "knob-ring": parts["ring"] + parts["dowels"],       # upright: the 3 poles stand up from the joint face
         "knob-ring-cap": parts["ring_cap"],                   # dimple up: iron the top
         "knob-bezel": parts["bezel"],
-        "dock": st.rotate((180, 0, 0)),            # upside down: the 45-degree slot prints without support
+        "dock": st,                                # standing, as it lives: the 45-degree slot is open at the top
         "dock-lid": dock_parts["dock_lid"],
         "knob-spring-shims": union([cyl(SPRING_OD, 0, SHIM_T, 9.0 * (i % 4), 9.0 * (i // 4), seg=48)
                                     for i in range(16)]),  # 4 per spring; SHIMS of them to start with
