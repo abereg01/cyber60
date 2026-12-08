@@ -542,6 +542,7 @@ def dock():
     top = max(z for _, z in poly)
     cs = CrossSection([ccw(poly)]).offset(-DOCK_ROUND, JoinType.Round).offset(DOCK_ROUND, JoinType.Round)
     m = sweep_x(cs, -DOCK_W / 2, DOCK_W / 2)
+    m += box(-DOCK_W / 2, DOCK_W / 2, y0, y0 + DOCK_ROUND + 0.5, 0.0, DOCK_ROUND + 0.5)  # the bottom runs flat to the front (no rounded notch)
     m ^= rr_prism(DOCK_W, y1 - y0, 8.0, -1, top + 1, y=(y0 + y1) / 2)  # soft corners seen from above
     M = dock_matrix()
     m -= base_outer().transform(M)  # exact seat for the knob
