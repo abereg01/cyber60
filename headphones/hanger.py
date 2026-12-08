@@ -322,6 +322,15 @@ def base():
         obox(ax, ay, ANT_DEG, ai[0], ai[1], Z_FLOOR1 - 0.01, Z_FLOOR1 + 3.0)
     m += bay
     # the pan's key groove, in the base's outer wall at the back
+    # motor bay: a ring round the can (0.8 clearance), 8 high. The motor drops in and is held sideways; the ears and
+    # their nuts stay clear (cut out of the ring). Checked: no overlap with the nuts, the pan or the motor's own holes.
+    bay = cyl(CAN_D + 4.0, Z_FLOOR1 - 0.01, Z_FLOOR1 + 8.0, *CAN_XY, seg=64) - cyl(CAN_D + 0.8, Z_FLOOR0 - 1, Z_FLOOR1 + 9, *CAN_XY, seg=64)
+    for e in EARS:
+        bay -= cyl(9.0, Z_FLOOR1 - 1, Z_FLOOR1 + 9, *e, seg=40)
+    m += bay ^ prism(out, Z_FLOOR0, Z_FLOOR1 + 9)
+    m -= motor_hole(Z_FLOOR0 - 1, Z_FLOOR1 + 9)
+    for e in EARS:
+        m -= stadium(3.4, MOTOR_SLOT, MOTOR_AT, Z_FLOOR0 - 1, Z_FLOOR1 + 9, *e)
     usb_z = Z_XIAO + XIAO_T + 1.6
     m -= box(xx - 6.75, xx + 6.75, xy + xl - 1, xy + 80, Z_PANW + 0.3, usb_z + 5.0)  # 13.5 wide for the plug
     return m
