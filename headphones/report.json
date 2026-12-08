@@ -57,8 +57,8 @@
  },
  "wires_mm": {
   "switch COM/NO -> D10/GND": 90,
-  "A3144 VCC / GND / OUT -> 5V / GND / D5": 70,
-  "ULN IN1\u2013IN4 -> D1\u2013D4 (ribbon)": 100,
+  "A3144 VCC / GND / OUT -> 5V / GND / D5": 80,
+  "ULN IN1\u2013IN4 -> D1\u2013D4 (ribbon)": 110,
   "ULN + / \u2212 -> 5V / GND": 100
  },
  "wood_screw_into_the_desk_mm": 9.8,
@@ -71,7 +71,7 @@
    ],
    "fits_bed_250": true,
    "steep_overhang_mm2 (bridges)": 27.4,
-   "volume_cm3": 31.8
+   "volume_cm3": 31.9
   },
   "hanger-hub": {
    "size_mm": [

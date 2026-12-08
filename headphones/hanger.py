@@ -114,7 +114,7 @@ MAG_D, MAG_T, MAG_R = 5.0, 2.0, 37.0
 HALL_HEAD = (4.1, 3.0, 1.55)  # A3144 (SIP-3 "UA"): face 4.1 x 3.0, 1.55 thick; printed face down
 
 # Boards (taped or in a cradle on the floor)
-XIAO_XY, XIAO_PED = (14.0, 26.5), 2.0  # USB-C points back (+y) through the wall
+XIAO_XY, XIAO_PED = (6.0, 34.75), 2.0  # USB-C points back (+y): the connector end 0.5 short of the back wall (inside face y 46.75); x 6 clears the 66° support boss (19.3, 43.4)
 XIAO_W, XIAO_L, XIAO_T = 17.8, 21.0, 1.2
 ULN_AT, ULN_SIZE = (16.0, -24.0), (29.0, 21.0)  # Electrokit 41014801's board: 29 x 21 (their page); JST on the left
 ANT_AT, ANT_DEG, ANT_SIZE = (-22.0, -22.0), 135.0, (32.0, 10.0)
