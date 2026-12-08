@@ -12,7 +12,7 @@ const { chromium } = require('/app/node_modules/playwright');
 const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 
 const html = `<!doctype html><html><head><style>html,body{margin:0;background:#eef1f4}</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head><body><script type="module">
 import * as THREE from 'three';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';

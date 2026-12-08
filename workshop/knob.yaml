@@ -1,0 +1,296 @@
+# Knob (ratten + dockan): the structured circuit the workshop site is generated from.
+# Every wire here is copied from knob/guide/README.md (sections 1, 6-10) and knob/wiring.py.
+# Each part has a `verified` list: what was checked against a datasheet, and what is still open.
+# Run: python3 workshop/build.py knob
+
+project: knob
+title: "Ratten och dockan"
+guide: knob/guide/README.md
+img_dirs: ["knob/guide/img", "knob/img"]   # served at /knob/guide/img and /knob/img
+
+parts:
+  board:
+    name: "Waveshare ESP32-S3-Touch-AMOLED-1.75 (utan GPS, utan skal)"
+    mcu: "ESP32-S3"
+    logic_v: 3.3
+    buy: "Amazon.se B0F7XTJ1ZL / Electrokit 41036508"
+    datasheet: "https://files.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.75/ESP32-S3-Touch-AMOLED-1.75.pdf"
+    verified:
+      - "Header: 8-pin, 2.54 mm, GPIO pins as in guide section 1 (guide says checked against Waveshare docs)"
+    open:
+      - "Header pin-to-GPIO map is NOT machine-verified here: schematic PDF unreadable by search. Check with multimeter in step 4."
+      - "Battery connector polarity marking: check at step 9."
+    pins:
+      "H1": "VBUS (header pin 1)"
+      "H2": "GND (header pin 2)"
+      "H3": "3V3 (header pin 3)"
+      "H4": "GPIO44 (header pin 4) - button"
+      "H5": "GPIO43 (header pin 5) - unused"
+      "H6": "GPIO17 (header pin 6) - SDA"
+      "H7": "GPIO18 (header pin 7) - SCL"
+      "H8": "GPIO16 (header pin 8) - sensor INT"
+      "BAT+": "battery + (board battery connector)"
+      "BAT-": "battery - (board battery connector)"
+
+  tmag:
+    name: "TMAG5273 A2, Adafruit, Qwiic (3D Hall sensor)"
+    pins: {"VCC": "3V3", "GND": "GND", "SDA": "I2C data", "SCL": "I2C clock", "INT": "interrupt", "QWIIC_OUT": "second Qwiic port"}
+    supply_v: [1.7, 3.6]
+    buy: "Electrokit 41036412"
+    datasheet: "https://www.ti.com/lit/ds/symlink/tmag5273.pdf"
+    i2c_address: "see open"
+    verified:
+      - "VCC 1.7-3.6 V (TI datasheet, via search)"
+    open:
+      - "I2C address for the A2 variant: datasheet gives 0x35 for A1 and 0x78 for C; A2 not confirmed. Check with I2C scan in step 5."
+      - "Current draw not checked."
+
+  drv:
+    name: "DRV2605L, Adafruit 2305 (Qwiic, haptic driver)"
+    supply_v: [2.0, 5.2]
+    abs_max_v: 5.5
+    i2c_address: "0x5A"
+    pins:
+      "QWIIC": "Qwiic input from TMAG"
+      "MOTOR+": "motor pad +"
+      "MOTOR-": "motor pad -"
+    buy: "DigiKey 1528-1346-ND"
+    datasheet: "https://www.ti.com/lit/ds/symlink/drv2605l.pdf"
+    verified:
+      - "VDD recommended 2-5.2 V, absolute max 5.5 V (TI datasheet)"
+      - "I2C address 0x5A (TI datasheet)"
+    open:
+      - "Board's own Qwiic input level: check it is 3.3 V logic (Adafruit board, not in datasheet)."
+
+  lra:
+    name: "Vybronics VG1040003D LRA (linear resonant actuator)"
+    pins: {"pad_a": "pad a", "pad_b": "pad b"}
+    buy: "DigiKey 1670-VG1040003D-ND"
+    datasheet: "open"
+    verified: []
+    open:
+      - "Datasheet not fetched. Rated voltage and resonant frequency to be checked against the DRV2605L settings."
+
+  switch:
+    name: "Omron D2FC-F-7N microswitch"
+    pins: {"COM": "common", "NO": "normally open"}
+    buy: "already owned"
+    datasheet: "open"
+    verified: []
+    open:
+      - "Contact rating and wiring (NO/COM) to be checked on the body in step 7."
+
+  diode:
+    name: "1N5819 Schottky diode, 1 A"
+    datasheet_note: "Vf about 0.45-0.60 V at 1 A (Fairchild table: 450/550/600 mV for 1N5817/18/19), 25 C pulse test"
+    pins: {"anode": "anode (plain end)", "cathode": "cathode (end with the band)"}
+    buy: "Electrokit 41013389"
+    datasheet: "open"
+    verified: []
+    open:
+      - "Band (cathode) orientation to be checked with the multimeter in step 8."
+
+  pogo_f:
+    name: "Magnet pogo, 2-pin female (in the ring)"
+    pins: {"plus": "+", "minus": "-"}
+    buy: "Electrokit 41035992"
+    verified: []
+    open: ["Pin order and polarity marking to be checked in step 8."]
+
+  pogo_m:
+    name: "Magnet pogo, 2-pin male (in the dock)"
+    pins: {"plus": "+", "minus": "-"}
+    buy: "Electrokit 41035991"
+    verified: []
+    open: ["Pin order to be checked in step 8."]
+
+  lipo:
+    name: "LiPo ~3000 mAh, MX1.25 connector, with protection circuit"
+    pins: {"plus": "+ (red)", "minus": "- (black)"}
+    buy: "AliExpress 805080 lipo 3000mAh"
+    verified: []
+    open:
+      - "Cell voltage range (typ. 3.0-4.2 V) to be checked against the seller's datasheet. Protection circuit present."
+      - "Polarity: measure before connecting (step 9)."
+
+# Wires: from -> to, colour, length in mm (guide's cut length incl. slack where given), step (guide section)
+wires:
+  - {from: "board.H1", to: "diode.cathode", color: red, len: 30, step: 8, note: "via the diode band"}
+  - {from: "board.H2", to: "tmag.GND", color: black, len: 150, step: 6, note: "Qwiic black"}
+  - {from: "board.H2", to: "switch.COM", color: black, step: 7}
+  - {from: "board.H2", to: "pogo_f.minus", color: black, step: 8, note: "twist the three GND wires together"}
+  - {from: "board.H3", to: "tmag.VCC", color: red, len: 150, step: 6, note: "Qwiic red, pin 3 (not pin 1, that is 5 V)"}
+  - {from: "board.H6", to: "tmag.SDA", color: blue, len: 150, step: 6, note: "Qwiic blue"}
+  - {from: "board.H7", to: "tmag.SCL", color: yellow, len: 150, step: 6, note: "Qwiic yellow"}
+  - {from: "tmag.INT", to: "board.H8", color: white, len: 50, step: 10}
+  - {from: "board.H4", to: "switch.NO", color: white, step: 7}
+  - {from: "tmag.QWIIC_OUT", to: "drv.QWIIC", color: multi, len: 80, step: 6, note: "100 mm cable, 80 mm route; loop behind the switch"}
+  - {from: "drv.MOTOR+", to: "lra.pad_a", color: twisted, len: 65, step: 6, note: "twisted pair with the LRA's other pad"}
+  - {from: "drv.MOTOR-", to: "lra.pad_b", color: twisted, len: 65, step: 6}
+  - {from: "pogo_f.plus", to: "diode.anode", color: red, step: 8}
+  - {from: "lipo.plus", to: "board.BAT+", color: red, len: 115, step: 9, note: "check the marking first"}
+  - {from: "lipo.minus", to: "board.BAT-", color: black, len: 115, step: 9}
+
+# Connector (step 10): the 8 pins of the 8-pin header, soldered as one plug. Must match board.H1..H8.
+header_plug:
+  step: 10
+  pins:
+    1: {net: VBUS, source: "diode cathode (band end)"}
+    2: {net: GND, source: "Qwiic black + switch COM + pogo minus (twisted together)"}
+    3: {net: 3V3, source: "Qwiic red"}
+    4: {net: GPIO44, source: "switch NO"}
+    5: {net: GPIO43, source: "empty"}
+    6: {net: GPIO17, source: "Qwiic blue (SDA)"}
+    7: {net: GPIO18, source: "Qwiic yellow (SCL)"}
+    8: {net: GPIO16, source: "TMAG INT"}
+
+# Voltage domains (the validator uses these)
+nets:
+  VBUS: {v: 5.0, note: "USB 5 V from the board; must never reach pogo contacts directly"}
+  3V3: {v: 3.3, note: "to TMAG VCC, DRV2605L Qwiic"}
+  GND: {v: 0.0}
+  GPIO17: {v: 3.3, bus: "I2C-sensor"}
+  GPIO18: {v: 3.3, bus: "I2C-sensor"}
+  GPIO16: {v: 3.3, note: "sensor INT"}
+  GPIO44: {v: 3.3, note: "button"}
+
+# Measurements (multimeter). Every value is a source-tagged expectation, never a measured value.
+# power: off = nothing connected to USB or dock; usb = USB-C in the ring board only; dock = dock powered, USB not in the ring.
+# black / red: H1..H8 = the board's header pins (numbering from the guide; check the board's marking first),
+# or a named point: diode_anode, diode_cathode, bat_plus_wire, bat_minus_wire, pogo_ring_plus.
+measurements:
+  - id: v3v3
+    step: 4
+    title: "3,3 V från kortet"
+    power: usb
+    mode: dc_volt
+    black: H2
+    red: H3
+    expect: {min: 3.2, max: 3.4}
+    expect_text: "ungefär 3,3 V"
+    source: "Guide steg 4. Kortets 3,3 V regleras av kortet. Waveshare-databladet är inte kontrollerat (se AUDIT.md)."
+    if_wrong:
+      - "0 V: USB-kabeln sitter inte i, eller fel stift. Kontrollera att skärmen tänds."
+      - "Ett värde under 3 V eller ett som hoppar: dra ur USB, kontrollera spetsarna, sluta mäta."
+      - "Minustecken: röd och svart är bytta. Inget går sönder, byt bara."
+  - id: vbus
+    step: 4
+    title: "5 V från USB (stift 1)"
+    power: usb
+    mode: dc_volt
+    black: H2
+    red: H1
+    expect: {min: 4.75, max: 5.25}
+    expect_text: "ungefär 5 V (USB-standarden tillåter 4,75–5,25 V)"
+    source: "USB 2.0-specifikationen: VBUS 4,75–5,25 V vid enheten. Guide steg 4."
+    if_wrong:
+      - "Under 4,5 V: dålig USB-kabel eller laddare. Byt kabel innan du går vidare."
+      - "0 V: stift 1 är inte VBUS, eller kabeln sitter inte i. Kontrollera märkningen först."
+  - id: diode
+    step: 8
+    title: "Dioden: framriktning och spärrriktning"
+    power: "off"
+    mode: diode
+    red: diode_anode
+    black: diode_cathode
+    expect: {min: 0.2, max: 0.6}
+    expect_text: "framåt: ungefär 0,2–0,6 V. Vänd den: ska visa OL (öppen)."
+    source: "1N5819, Fairchilds datablad: 450/550/600 mV vid 1 A. Vid meterns lilla mätström blir det lägre (ej kontrollerat)."
+    if_wrong:
+      - "OL åt båda håll: dioden är bruten eller spetsarna sitter fel."
+      - "0 V åt båda håll: kortslutning. Sluta, lös bort den och kontrollera."
+  - id: dock_pogo
+    step: 8
+    title: "Dockan: 5 V över pogo-kontakten"
+    power: dock
+    mode: dc_volt
+    black: H2
+    red: pogo_ring_plus
+    expect: {min: 4.3, max: 4.9}
+    expect_text: "ungefär 4,4–4,8 V (dockans 5 V minus diodens spänningsfall)"
+    source: "Beräknat: dockans 5 V (från XIAO:ns USB) minus diodens 0,2–0,6 V. Dockans verkliga spänning är inte uppmätt."
+    if_wrong:
+      - "0 V: dockan har ingen ström, eller pogo-kontakterna inte möts. Kontrollera dockans USB-kabel."
+      - "Över 5,3 V eller tydligt högre: stoppa. Dockans spänning är inte den vi räknat med."
+      - "Två olika värden beroende på vilket håll: dioden är vänd fel. Byt inte något förrän du mätt igen."
+  - id: battery
+    step: 9
+    title: "Batteriets polaritet (innan det kopplas in)"
+    power: "off"
+    mode: dc_volt
+    red: bat_plus_wire
+    black: bat_minus_wire
+    expect: {min: 3.0, max: 4.2}
+    expect_text: "ett plusvärde mellan 3,0 och 4,2 V (laddat LiPo-batteri)"
+    source: "Typiskt område för Li-ion/LiPo-cell: 3,0–4,2 V. Säljarens cell-datablad är inte kontrollerat (se AUDIT.md)."
+    if_wrong:
+      - "Minusvärde: batteriet är vänt. Byt stiften i kontakten innan du kopplar in något."
+      - "Under 3,0 V: cellen är urladdad eller skyddskretsen har kopplat bort. Ladda försiktigt eller byt batteri."
+      - "Över 4,2 V: stoppa. Sätt inte in det i kortet."
+  - id: xiao_5v
+    step: 11
+    title: "Dockan: 5 V från XIAO:ns USB"
+    power: xiao
+    mode: dc_volt
+    black: xiao_gnd
+    red: xiao_5v
+    expect: {min: 4.75, max: 5.25}
+    expect_text: "ungefär 5 V"
+    source: "USB 2.0-specifikationen: VBUS 4,75–5,25 V. Guide steg 11."
+    if_wrong:
+      - "0 V: XIAO:n får ingen ström. Kontrollera USB-kabeln och att rätt sida av XIAO:n är 5V och GND."
+      - "Lågt värde: dålig kabel eller laddare. Byt innan du går vidare."
+  - id: dock_pogo_in_dock
+    step: 11
+    title: "Dockan: 5 V över pogo-hanen (efter säkringen)"
+    power: xiao
+    mode: dc_volt
+    black: dock_pogo_minus
+    red: dock_pogo_plus
+    expect: {min: 4.7, max: 5.25}
+    expect_text: "ungefär 5 V (säkringen 0,75 A tar bara några tiondels volt)"
+    source: "Beräknat: 5 V minus PTC-spänningsfall. Guide steg 11 (mät med USB-C i, kortslut aldrig för att testa säkringen)."
+    if_wrong:
+      - "0 V: säkringen kan vara utlöst, eller en tråd är av. Dra ur USB, kontrollera trådarna, mät igen."
+      - "Kortslut aldrig pogo + mot − för att testa säkringen."
+  - id: plug_vbus
+    step: 10
+    title: "5 V på den färdiga kontakten"
+    power: usb
+    mode: dc_volt
+    black: H2
+    red: H1
+    expect: {min: 4.75, max: 5.25}
+    expect_text: "ungefär 5 V, samma som i steg 4"
+    source: "Samma som steg 4. Kontrollerar att kontakten är inkopplad på rätt stift."
+    if_wrong:
+      - "Värdet skiljer sig från steg 4: en tråd sitter på fel stift. Stoppa och kontrollera steg 10 först."
+
+# Steps: which parts and wires belong to which guide section (the site highlights these)
+# Per-step 3D pictures (workshop/step_renders.py). Paths relative to the model cache's case folder.
+render:
+  always: ["assembly/flat/base.stl", "assembly/flat/panel.stl"]
+
+# Guide lines the measurement panels replace (the site hides them; the guide file itself is unchanged).
+hide_guide_lines:
+  "4": ["Mät med multimetern i hylslisten"]
+  "10": ["Innan du sticker in den"]
+  "11": ["Sätt USB-C i XIAO:n och", "Mät med USB-C i: pogo + till"]
+
+steps:
+  "0": {title: "Så ser den ut", parts: [board, tmag, drv, lra, switch, pogo_f, lipo], wires: [], images: [{src: "knob/renders/hero.png", caption: "Den färdiga ratten (3D-modell)"}, {src: "knob/renders/hero-dock.png", caption: "Ratten i dockan"}]}
+  "1": {title: "Så hänger det ihop", parts: [board], wires: [], images: [{src: "knob/renders/electronics-top-sv.png", caption: "Elektroniken uppifrån, med namn på varje del. Det finns EN brytare (inte tre)."}]}
+  "2": {title: "Delar", parts: [], wires: [], images: [{src: "knob/renders/exploded-labelled.png", caption: "Alla delar utsprängt. Numren är samma som i listan i steg 2."}]}
+  "3": {title: "Verktyg och säkerhet", parts: [], wires: []}
+  "4": {title: "Kontrollera skärmkortet", parts: [board], wires: [], focus: ["assembly/flat/pcb.stl", "assembly/flat/pcb_parts.stl"]}
+  "5": {title: "Bänktest: sensorn och en magnet", parts: [board, tmag], wires: ["board.H2>tmag.GND", "board.H3>tmag.VCC", "board.H6>tmag.SDA", "board.H7>tmag.SCL"], focus: ["assembly/flat/tmag.stl", "wiring/q1_*.stl"]}
+  "6": {title: "Haptiken: DRV2605L och LRA", parts: [drv, lra, tmag], wires: ["drv.MOTOR+>lra.pad_a", "drv.MOTOR->lra.pad_b", "tmag.QWIIC_OUT>drv.QWIIC"], focus: ["assembly/flat/drv2605.stl", "assembly/flat/lra.stl", "wiring/q2_*.stl", "wiring/lra_*.stl"]}
+  "7": {title: "Tryckbrytaren", parts: [switch], wires: ["board.H4>switch.NO", "board.H2>switch.COM"], focus: ["assembly/flat/switch.stl", "wiring/sw_*.stl"]}
+  "8": {title: "Laddningen: pogo och diod", parts: [pogo_f, diode, pogo_m], wires: ["pogo_f.plus>diode.anode", "board.H1>diode.cathode"], focus: ["assembly/flat/diode.stl", "assembly/flat/pogo_pads.stl", "wiring/pogo_*.stl", "wiring/diode_leads.stl"]}
+  "9": {title: "Batteriet", parts: [lipo], wires: ["lipo.plus>board.BAT+", "lipo.minus>board.BAT-"], focus: ["assembly/flat/battery.stl", "wiring/bat_*.stl"]}
+  "10": {title: "Den 8-poliga kontakten", parts: [board], wires: [], focus: ["assembly/flat/header_plug.stl", "wiring/int.stl", "wiring/plug8*.stl", "wiring/sleeve_*.stl"]}
+  "11": {title: "Dockan", parts: [pogo_m], wires: [], images: [{src: "knob/renders/wiring-dock.png", caption: "Dockans kablar (3D)"}]}
+  "12": {title: "Det som återstår", parts: [], wires: []}
+  "13": {title: "Skriv ut", parts: [], wires: []}
+  "14": {title: "Elektroniken på plats", parts: [board, tmag, drv, lipo], wires: [], images: [{src: "knob/renders/wiring-inside.png", caption: "Så ska det se ut när allt är på plats: kablarna inne i ringen (genomskinlig modell)"}, {src: "knob/renders/electronics-top-sv.png", caption: "Elektroniken uppifrån, med namn på varje del"}]}
+  "15": {title: "Montera ratten, steg för steg", parts: [], wires: []}

@@ -422,20 +422,14 @@ def knob_overview():
     s.label(560, 120, "Qwiic-kabel: svart GND, röd 3,3 V, blå SDA, gul SCL", COL["sda"], 12)
     s.wire([hp[8], (hp[8][0], 500), (835, 500), (835, 230)], "#ffffff", 4)
     s.text(845, 300, "INT → stift 8 (GPIO16): en extra tråd", 12, "start", "bold", color="#555")
-    # switches
-    for i in range(3):
-        x = 470 + i * 120
-        s.rect(x, 660, 90, 50, fill="#f0f0f0", stroke="#333", sw=2, r=4)
-        s.text(x + 45, 690, f"D2FC #{i + 1}", 12, "middle", "bold")
-        s.text(x + 12, 730, "COM", 11, "middle"); s.text(x + 78, 730, "NO", 11, "middle")
-    s.wire([hp[4], (hp[4][0], 590), (440, 590), (440, 625), (788, 625), (788, 660)], "#8d99ae", 4)
-    for i in range(2):
-        s.wire([(548 + i * 120, 625), (548 + i * 120, 660)], "#8d99ae", 4)
-    s.text(450, 618, "GPIO44 ← alla tre NO (parallellt)", 12, "start", "bold", color="#555")
+    # one switch (v2): COM to GND, NO to GPIO44
+    s.rect(470, 660, 90, 50, fill="#f0f0f0", stroke="#333", sw=2, r=4)
+    s.text(515, 690, "D2FC", 12, "middle", "bold")
+    s.text(482, 730, "COM", 11, "middle"); s.text(548, 730, "NO", 11, "middle")
+    s.wire([hp[4], (hp[4][0], 590), (548, 590), (548, 660)], "#8d99ae", 4)
+    s.text(450, 618, "GPIO44 ← NO", 12, "start", "bold", color="#555")
     s.wire([hp[2], (hp[2][0], 760), (482, 760), (482, 710)], COL["gnd"], 4)
-    for i in range(1, 3):
-        s.wire([(482, 760), (482 + i * 120, 760), (482 + i * 120, 710)], COL["gnd"], 4)
-    s.text(500, 780, "GND → alla tre COM", 12, "start", "bold", color="#555")
+    s.text(500, 780, "GND → COM", 12, "start", "bold", color="#555")
     # pogo + diode
     board(s, 900, 680, 340, 110, "Magnet-pogo, hona", "sitter i rattens botten", fill="#f3f3f3", stroke="#555")
     s.text(960, 670, "+", 20, "middle", "bold", color=COL["5v"]); s.text(1180, 670, "−", 20, "middle", "bold")
