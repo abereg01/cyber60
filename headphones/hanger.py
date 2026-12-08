@@ -117,7 +117,8 @@ HALL_HEAD = (4.1, 3.0, 1.55)  # A3144 (SIP-3 "UA"): face 4.1 x 3.0, 1.55 thick; 
 XIAO_XY, XIAO_PED = (14.0, 26.5), 2.0  # USB-C points back (+y) through the wall
 XIAO_W, XIAO_L, XIAO_T = 17.8, 21.0, 1.2
 ULN_AT, ULN_SIZE = (16.0, -24.0), (29.0, 21.0)  # Electrokit 41014801's board: 29 x 21 (their page); JST on the left
-ANT_AT, ANT_DEG, ANT_SIZE = (-22.0, -22.0), 135.0, (32.0, 10.0)  # the XIAO's flat antenna, taped on the floor
+ANT_AT, ANT_DEG, ANT_SIZE = (-22.0, -22.0), 135.0, (32.0, 10.0)
+ # the XIAO's flat antenna, taped on the floor
 
 COLOURS = {
     "base": "#d9dad6", "hub": "#cfd0cc", "pan": "#f4f5f3", "rotor": "#f4f5f3",
@@ -306,6 +307,21 @@ def base():
         m += box(*sorted((xx + s * (xw + 0.3), xx + s * (xw + 1.8))), xy - xl, xy + xl - 3, Z_FLOOR1 - 0.01,
                  Z_XIAO + XIAO_T + 1.0)
     m += box(xx - 6, xx + 6, xy - xl - 2.0, xy - xl - 0.3, Z_FLOOR1 - 0.01, Z_XIAO + XIAO_T + 1.5)
+    # the driver board: 2 rails along its long sides (it drops in between) and a stop at its +x end
+    ux, uy = ULN_AT
+    zu = Z_FLOOR1 + XIAO_PED
+    for s_ in (-1, 1):
+        m += box(ux - ULN_SIZE[0] / 2, ux + ULN_SIZE[0] / 2, *sorted((uy + s_ * (ULN_SIZE[1] / 2 + 0.3), uy + s_ * (ULN_SIZE[1] / 2 + 1.8))),
+                 Z_FLOOR1 - 0.01, zu + 3.0)
+    m += box(ux + ULN_SIZE[0] / 2 + 0.3, ux + ULN_SIZE[0] / 2 + 1.8, uy - ULN_SIZE[1] / 2 - 0.3, uy + ULN_SIZE[1] / 2 + 0.3,
+             Z_FLOOR1 - 0.01, zu + 3.0)
+    # the antenna: a walled bay on the floor (no tape)
+    ao, ai = (ANT_SIZE[0] / 2 + 1.0, ANT_SIZE[1] / 2 + 1.0), (ANT_SIZE[0] / 2 + 0.2, ANT_SIZE[1] / 2 + 0.2)
+    ax, ay = ANT_AT
+    bay = obox(ax, ay, ANT_DEG, ao[0], ao[1], Z_FLOOR1 - 0.01, Z_FLOOR1 + 2.5) - \
+        obox(ax, ay, ANT_DEG, ai[0], ai[1], Z_FLOOR1 - 0.01, Z_FLOOR1 + 3.0)
+    m += bay
+    # the pan's key groove, in the base's outer wall at the back
     usb_z = Z_XIAO + XIAO_T + 1.6
     m -= box(xx - 6.75, xx + 6.75, xy + xl - 1, xy + 80, Z_PANW + 0.3, usb_z + 5.0)  # 13.5 wide for the plug
     return m
