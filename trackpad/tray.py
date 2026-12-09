@@ -42,7 +42,7 @@ RELIEF = 1.0  # the trackpad is 114.9 long, the old pocket 114.4: it overhangs t
 LIP_TOP = 8.6 + RAISE  # the old tray's front wall top (it is 2.3 thick, 3.6 above its floor), raised
 PAD = 24.0  # pad under each foot (square, rounded), clipped to the rim
 PAD_R = 4.0
-TAPER_LEN = 45.0  # the side's taper from the wrist rest's height into the rim, behind the pocket's front
+FOOT_D, FOOT_DEEP = 9.4, 1.0  # the old dimples were 9 x 1
 BUMPER_D, BUMPER_DEEP = 12.2, 1.2  # optional recesses for 12 mm rubber bumpers, underside
 SEG = 48
 
@@ -105,34 +105,6 @@ def section(w, h, y):
     return m.transform(np.array([[1, 0, 0, 0], [0, 0, 1, y], [0, 1, 0, 0]], float))
 
 
-def side_taper(repo, x0, W, py0):
-    """The raised side walls: flat at the wrist rest's height behind the pocket's front, then a smooth
-    (smoothstep) fall into the original rim's own top, so the side has no step. Built as a profile in
-    (y, z) extruded across the tray."""
-    orig = trimesh.load(os.path.join(repo, "original-tray.stl"))
-    xs = x0 + 1.1  # inside the rim's wall
-
-    def otop(y):
-        sec = orig.section(plane_origin=[0.0, y, 0.0], plane_normal=[0.0, 1.0, 0.0])
-        if sec is None:
-            return 0.0
-        v = sec.vertices
-        near = v[np.abs(v[:, 0] - xs) < 0.8]
-        return float(near[:, 2].max()) if len(near) else 0.0
-
-    y_flat, y_end = py0, py0 + TAPER_LEN
-    pts = [(py0 - 5, -1.0), (py0 - 5, TOP)]
-    n = int((y_end - y_flat) / 1.0)
-    for i in range(1, n + 1):
-        y = y_flat + (y_end - y_flat) * i / n
-        w = smooth((y - y_flat) / (y_end - y_flat))
-        pts.append((y, TOP + (otop(y) - TOP) * w))
-    pts += [(y_end + 2.0, otop(y_end + 2.0)), (y_end + 2.0, -1.0)]
-    pts = pts[::-1] if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) < 0 else pts
-    sec = CrossSection([[(float(a), float(b)) for a, b in pts]]).extrude(W + 2)
-    return sec.transform(np.array([[0, 0, 1, x0 - 1], [1, 0, 0, 0], [0, 1, 0, 0]], float))
-
-
 def wrist_rest(x_mid, y_front, W):
     """The lofted slab: unions of hulls of thin sections 1 mm apart."""
     ys = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5] + [float(v) for v in range(4, int(WRIST))] + [WRIST - 0.02]
@@ -166,13 +138,15 @@ def build(repo):
     for fx, fy in feet:
         p = rect(fx - PAD / 2, fx + PAD / 2, fy - PAD / 2, fy + PAD / 2, PAD_R) ^ outer_cs
         pads = p if pads is None else pads + p
-    pad_m = pads.extrude(RAISE + 5.0)  # top at the old floor height + 10 = 15 (flat: no dimple notches)
+    pad_m = pads.extrude(RAISE + 5.0)  # top at the old floor height + 10 = 15
+    for fx, fy in feet:
+        pad_m -= cyl(FOOT_D / 2, RAISE + 5.0 - FOOT_DEEP, RAISE + 6, fx, fy)
 
     y_front = py0 - WRIST
     rest = wrist_rest(cx, y_front, W)
     # the side walls are raised to the wrist rest's height until the original's own sloping
     # wall top passes it (about 30 mm behind the pocket's front), so there is no step between them
-    fill = ring.extrude(TOP) ^ side_taper(repo, x0, W, py0)
+    fill = ring.extrude(TOP) ^ Manifold.cube((W + 2, 62.0 - py0 + 30, 40)).translate((x0 - 1, py0 - 5, -1))
     body = wall + upper + pad_m + rest + fill
     # open the pocket front above the old front wall's top, as the old tray was
     body -= Manifold.cube((px1 - px0, RELIEF + 0.5, 20)).translate((px0, py0 - RELIEF, LIP_TOP))
