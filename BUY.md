@@ -72,21 +72,23 @@ The bar's own files, fit check and printing notes are in `lightbar/README.md`.
 
 ## Headphone hanger (under the desk), order with the above
 
-Full list with what each part does: `headphones/guide/README.md`, chapter 2. Electrokit, checked 2026-12-05 (v2, the puck):
+**v4, the box (2026-12-09).** Full list with what each part does: `headphones/guide/README.md`, chapter 2.
+Electrokit, checked 2026-12-09:
 
 | Part | Qty | Electrokit | kr |
 |---|---|---|---|
 | Stepper 28BYJ-48 5 V with ULN2003A driver board | 1 | `41014801` | 59 |
+| Bearing SKF 608-2Z (8 × 22 × 7; only 4 in stock) | 2 | `41024551` | 55 each |
+| Capacitive touch button TTP223B, 14 × 14 mm (the plain one, not the LED one) | 1 | `41016201` | 28 |
 | Hall switch A3144 (bare, SIP-3, runs on 5 V; buy 2, one spare) | 1 | `41035744` | 11 |
 | Seeed XIAO ESP32C3 (U.FL antenna in the bag) | 1 | `41024000` | 109 |
-| Micro switch D2F-01F, no lever (only if the knob's spare D2FC is gone) | 1 | `41018198` | 13.50 |
-| Screw PH M3×10 (2 motor, 3 hold the underside) | 5 | `41010773` | 0.75 each |
-| Nut M3 | 2 | `41010787` | 0.50 each |
+| Screw PH M3×10 (the motor's ears, self-tap into the posts) | 2 | `41010773` | 0.75 each |
 | Jumper wires 10 × female/female 15 cm | 1 | `41035553` | 22 |
 
-About **220 kr**. Hardware store: an **M3×6 grub screw** (set screw) + 1.5 mm hex key, **3 × 4×40 countersunk wood
-screws**, ~1 mm self-adhesive **felt**, 5-minute **epoxy**. Already have: the spare 6810-ZZ, a Ø5 × 2 magnet, thin
-wire, a USB charger (5 V 1 A) and a long USB-C cable.
+About **340 kr**. Hardware store: **M8 × 35 hex bolt** (fully threaded, DIN 933), **M8 nut**, **M8 washer**
+(Ø16), **3 × M3 × 12 countersunk** (DIN 7991), **4 × 4×50** and **2 × 4×20 countersunk wood screws**, ~1 mm
+self-adhesive **felt**. Already have: 3 M3 heat-set inserts (the knob's), a Ø5 × 2 magnet, thin wire, CA glue, a
+USB charger (5 V 1 A) and a long USB-C cable. Not needed any more: the 6810, the D2F switch, the grub screw, epoxy.
 
 ## Order list by store
 

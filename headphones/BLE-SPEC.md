@@ -28,7 +28,7 @@ Notified on every change of state/presence/manual, and 4× a second while moving
 
 ### Command, `…0103`: write, write without response (1 byte)
 
-`1` out, `2` in, `3` toggle (same as the hub button), `4` home (find the magnet again).
+`1` out, `2` in, `3` toggle (same as touching the bottom), `4` home (find the magnet again).
 1–3 count as a press: presence is ignored until you next leave the desk.
 
 ### Config, `…0104`: read, write (6 bytes), saved across power loss

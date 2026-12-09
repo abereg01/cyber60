@@ -1,12 +1,12 @@
 // Headphone hanger under the desk, Seeed XIAO ESP32C3. 28BYJ-48 via a ULN2003A board, Hall home sensor,
-// mouse switch in the hub (press = swing in/out), and the light bar's presence over BLE (its BTHome broadcast).
+// TTP223 touch sensor behind the bottom (touch = swing in/out), and the light bar's presence over BLE (its BTHome broadcast).
 // Protocol: ../BLE-SPEC.md. Logic (host-tested): hanger.h.
 #include <Arduino.h>
 #include <NimBLEDevice.h>
 #include <Preferences.h>
 #include "hanger.h"
 
-#define FW_VERSION "0.1.0"
+#define FW_VERSION "0.2.0"
 #define UUID(n) "6c7b" n "-8a3e-4f5e-9d2b-4c1ee1b0a001"
 static const char* LIGHTBAR_UUID = UUID("0001");
 static const char* SVC_UUID = UUID("0101");
@@ -18,7 +18,7 @@ static const char* INFO_UUID = UUID("0105");
 // XIAO ESP32C3 pins. D0 (GPIO2), D8 (GPIO8) and D9 (GPIO9) are strapping pins: left free.
 static const uint8_t COIL[4] = {D1, D2, D3, D4};   // -> ULN2003A IN1..IN4
 #define PIN_HALL D5                                 // <- A3144 OUT (open collector, on 5 V)
-#define PIN_BTN D10                                 // <- switch NO (COM to GND), internal pull-up
+#define PIN_BTN D10                                 // <- TTP223 OUT (push-pull, active HIGH; module on 3V3, never 5 V)
 static const uint8_t HALF[8] = {0b0001, 0b0011, 0b0010, 0b0110, 0b0100, 0b1100, 0b1000, 0b1001};
 static const uint32_t PRESENCE_TIMEOUT_MS = 90000;  // no light bar advert this long = presence unknown (stay put)
 
@@ -112,7 +112,7 @@ void setup() {
     for (int i = 0; i < 4; i++) pinMode(COIL[i], OUTPUT);
     coilsOff();
     pinMode(PIN_HALL, INPUT_PULLUP); // the A3144 only pulls down: the pull-up keeps the pin at 3V3, never 5 V
-    pinMode(PIN_BTN, INPUT_PULLUP);
+    pinMode(PIN_BTN, INPUT_PULLDOWN); // reads "not touched" if the sensor is unplugged
     Serial.begin(115200);
     Serial.setTimeout(30);          // a half-typed line must not stall the motor for long
 
@@ -172,7 +172,7 @@ void loop() {
     }
 
     // 2. button (debounced, acts on press)
-    bool btn = digitalRead(PIN_BTN) == LOW;
+    bool btn = digitalRead(PIN_BTN) == HIGH;
     if (btn != btnWas && now - btnMs > 30) {
         btnWas = btn; btnMs = now;
         if (btn) ctl.press();

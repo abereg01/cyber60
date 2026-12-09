@@ -511,7 +511,7 @@ def dock():
 # =====================================================================  HEADPHONE HANGER
 def headphones_overview():
     s = SVG(1240, 750, "Hörlurshängaren: hela kopplingen")
-    s.text(20, 58, "Allt sitter i basen under bordet. Röd = +5 V, svart = GND, blå/grön/gul/lila = motorns fyra styrsignaler.", 14, color="#444")
+    s.text(20, 58, "Korten sitter på botten, A3144:an i överdelen. Röd = +5 V, orange = 3,3 V, svart = GND, blå/grön/gul/lila = motorns styrsignaler.", 14, color="#444")
     # ULN2003A board
     board(s, 60, 90, 240, 250, "ULN2003A-kortet", "följer med motorn", fill="#eefaf2", stroke="#2b9348")
     u5 = pin(s, 300, 145, "+ (5–12 V)", "r"); ug = pin(s, 300, 170, "−", "r")
@@ -527,16 +527,16 @@ def headphones_overview():
     board(s, 520, 110, 200, 300, "XIAO ESP32C3", "USB-C uppåt, sett ovanifrån")
     left = ["D0", "D1", "D2", "D3", "D4", "D5", "D6"]; right = ["5V", "GND", "3V3", "D10", "D9", "D8", "D7"]
     xl = {n: pin(s, 520, 170 + i * 30, n, "l", used=n in ("D1", "D2", "D3", "D4", "D5")) for i, n in enumerate(left)}
-    xr = {n: pin(s, 720, 170 + i * 30, n, "r", used=n in ("5V", "GND", "D10")) for i, n in enumerate(right)}
+    xr = {n: pin(s, 720, 170 + i * 30, n, "r", used=n in ("5V", "GND", "3V3", "D10")) for i, n in enumerate(right)}
     s.rect(590, 96, 60, 22, fill="#c9ced6", stroke="#555", sw=1.5, r=4); s.text(620, 112, "USB-C", 11, "middle")
     s.text(620, 395, "U.FL: antennen MÅSTE sitta i", 12, "middle", color="#b00", italic=True)
     # bare A3144 Hall switch (SIP-3), face down in the floor
-    board(s, 280, 470, 190, 160, "A3144 (Hall)", "41035744, textsidan nedåt", fill="#fff4f0", stroke="#b5452b")
+    board(s, 280, 470, 190, 160, "A3144 (Hall)", "41035744, i överdelen, textsidan nedåt", fill="#fff4f0", stroke="#b5452b")
     hd = pin(s, 470, 530, "3 OUT", "r"); hp = pin(s, 470, 560, "1 VCC", "r"); hg = pin(s, 470, 590, "2 GND", "r")
     s.text(375, 650, "benen räknas från vänster, textsidan mot dig", 12, "middle", color="#b00", italic=True)
-    # mouse switch
-    board(s, 940, 470, 240, 150, "Mikrobrytaren", "i navet, under knappen", fill="#f3f0fb", stroke="#7b2cbf")
-    sc = pin(s, 940, 530, "COM", "l"); pin(s, 940, 560, "NC", "l", used=False); sn = pin(s, 940, 590, "NO", "l")
+    # TTP223B touch module, pad side down on the cover
+    board(s, 940, 470, 240, 150, "TTP223B (touch)", "41016201, platt sida nedåt i botten", fill="#f3f0fb", stroke="#7b2cbf")
+    tv = pin(s, 940, 530, "VCC", "l"); sn = pin(s, 940, 560, "I/O", "l"); sc = pin(s, 940, 590, "GND", "l")
     # power to the ULN board, over the top
     s.wire([xr["5V"], (760, 170), (760, 88), (340, 88), (340, u5[1]), u5], COL["5v"])
     s.wire([xr["GND"], (775, 200), (775, 74), (325, 74), (325, ug[1]), ug], COL["gnd"])
@@ -551,14 +551,15 @@ def headphones_overview():
     s.add(f'<circle cx="760" cy="170" r="5" fill="{COL["5v"]}"/>')
     s.wire([xr["GND"], (820, 200), (820, hg[1]), hg], COL["gnd"])
     s.add(f'<circle cx="775" cy="200" r="5" fill="{COL["gnd"]}"/>')
-    s.label(640, 553, "Hall 10 cm, på 5 V (A3144 vill ha 4,5–24 V)", COL["5v"], 11)
-    # switch
+    s.label(640, 553, "Hall 15 cm (överdel till botten), på 5 V", COL["5v"], 11)
+    # touch: 3V3 (never 5 V: its output goes straight to D10), I/O to D10, GND
+    s.wire([xr["3V3"], (845, 230), (845, tv[1]), tv], "#f08c00")
     s.wire([xr["D10"], (860, 260), (860, sn[1]), sn], "#0f9d9a")
     s.wire([(820, 200), (880, 200), (880, sc[1]), sc], COL["gnd"])
     s.add(f'<circle cx="820" cy="200" r="5" fill="{COL["gnd"]}"/>')
-    s.label(1000, 450, "brytaren 12 cm", "#0f9d9a", 11)
-    s.text(20, 700, "Ström: en USB-laddare (5 V, minst 1 A) i XIAO:ns egen USB-C genom hålet i basen. 5V-stiftet matar motorkortet och A3144:an. OUT drar bara ner till GND (D5:s pull-up håller 3,3 V).", 13, color="#444")
-    s.text(20, 722, "D0, D8 och D9 styr hur C3:an startar: lämna dem fria. Mikrobrytaren: COM till GND, NO till D10 (XIAO:ns inbyggda pull-up).", 13, color="#444")
+    s.label(1000, 450, "touch 9 cm", "#0f9d9a", 11)
+    s.text(20, 700, "Ström: en USB-laddare (5 V, minst 1 A) i XIAO:ns egen USB-C genom hålet i bakväggen. 5V-stiftet matar motorkortet och A3144:an. OUT drar bara ner till GND (D5:s pull-up håller 3,3 V).", 13, color="#444")
+    s.text(20, 722, "D0, D8 och D9: lämna fria. Touch: VCC till 3V3 (aldrig 5 V), I/O till D10. Rör inte botten när USB sätts i: den kalibrerar sig då.", 13, color="#444")
     s.save(f"{ROOT}/headphones/guide/img/koppling-hangare.svg")
 
 
