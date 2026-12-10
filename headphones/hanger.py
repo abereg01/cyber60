@@ -365,17 +365,17 @@ def spacer():
 
 
 # ── bought parts (stand-ins) ─────────────────────────────────────────────────────────────────────────────
-def bearings():
+def bearings(tops=(Z_B1T, Z_B2T)):
     """608-2RS stand-ins: steel rings and 7 balls (Ø3.97); the rubber seals are seals()."""
     def one(z1):
         z0 = z1 - B_W
         m = annulus(B_ID / 2 + 0.02, 5.5, z0 + 0.02, z1 - 0.02) + annulus(9.5, B_OD / 2 - 0.02, z0 + 0.02, z1 - 0.02)
         return m + union([Manifold.sphere(1.98, 24).translate((*at_deg(7.5, i * 360 / 7), z0 + B_W / 2)) for i in range(7)])
-    return one(Z_B1T) + one(Z_B2T)
+    return union([one(z1) for z1 in tops])
 
 
-def seals():
-    return union([annulus(5.55, 9.45, z, z + 0.5) for z1 in (Z_B1T, Z_B2T) for z in (z1 - B_W + 0.3, z1 - 0.8)])
+def seals(tops=(Z_B1T, Z_B2T)):
+    return union([annulus(5.55, 9.45, z, z + 0.5) for z1 in tops for z in (z1 - B_W + 0.3, z1 - 0.8)])
 
 
 def bolt_parts():
@@ -529,6 +529,9 @@ def main():
             tm(m).export(os.path.join(adir, f"{n}-{p}.stl"))
     for n, m in world.items():
         tm(m).export(os.path.join(adir, f"{n}.stl"))
+    for i, z1 in enumerate((Z_B1T, Z_B2T), 1):  # one by one, for the exploded view
+        tm(bearings((z1,))).export(os.path.join(adir, f"bearings{i}.stl"))
+        tm(seals((z1,))).export(os.path.join(adir, f"seals{i}.stl"))
 
     # ── print files, each the way it prints (no supports), scaled for the printer's shrink like the knob's ──
     pdir = os.path.join(out, "print")
@@ -680,15 +683,19 @@ def write_specs(out, fixed_names, world_names):
             {"name": "bearings", "dir": [0.35, -1.0, 0.3], "zoom": 0.2, "target": [0.0, 0.0, -24.0], "ground": False,
              "section": {"normal": [0.0, 1.0, 0.0], "at": 0.0}}]),
     }
-    # exploded: down the axis in the order it goes together (the nut goes in from the desk side)
+    # exploded: down the axis in the order it goes together (the nut goes in from the desk side; the upper
+    # bearing into the gear's side, the spacer and the lower bearing into the tube's end)
     ex = {"nut": 30, "shell": 0, "shell_screws": 0, "hall": 0, "motor": -45, "motor_cover": -45, "screws": -60,
-          "pinion": -30, "rotor": -90, "magnet": -90, "inserts": -90, "bearings": -90, "seals": -90, "spacer": -90, "washer": -135,
-          "bolt": -150, "cover": -190, "xiao": -190, "xiao_parts": -190, "uln": -190, "uln_parts": -190, "ttp": -190,
-          "ttp_parts": -190, "antenna": -190, "arm": -230, "felt": -230, "arm_screws": -255, "wood_screws": -280}
+          "pinion": -30, "bearings1": -55, "seals1": -55, "rotor": -90, "magnet": -90, "inserts": -90,
+          "spacer": -119, "bearings2": -125, "seals2": -125, "washer": -131, "bolt": -175,
+          "cover": -215, "xiao": -215, "xiao_parts": -215, "uln": -215, "uln_parts": -215, "ttp": -215,
+          "ttp_parts": -215, "antenna": -215, "arm": -255, "felt": -255, "arm_screws": -280, "wood_screws": -330}
     parts = [{"file": a + f"{n}.stl", "color": COLOURS[n], "offset": [0, 0, ex[n]]} for n in fixed_names if n in ex]
+    parts += [{"file": a + f"{n}{i}.stl", "color": COLOURS[n], "offset": [0, 0, ex[f"{n}{i}"]]}
+              for n in ("bearings", "seals") for i in (1, 2)]
     parts += [{"file": a + f"{n}-park.stl", "color": COLOURS[n], "offset": [0, 0, ex[n]]} for n in moving_names]
     specs["exploded"] = dict(common, size=[1500, 1500], shadow=260, parts=parts, views=[
-        {"name": "exploded", "dir": [-0.5, -1.0, 0.42], "zoom": 0.85, "target": [10.0, 10.0, -125.0], "ground": False}])
+        {"name": "exploded", "dir": [-0.5, -1.0, 0.42], "zoom": 0.88, "target": [10.0, 10.0, -168.0], "ground": False}])
     for k, s in specs.items():
         with open(os.path.join(out, f"spec-{k}.json"), "w") as f:
             json.dump(s, f)

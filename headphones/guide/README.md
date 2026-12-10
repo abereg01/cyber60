@@ -103,7 +103,7 @@ vänster.
 
 ![Botten ovanifrån: XIAO:n bak (USB-C mot hålet i bakväggen), motorkortet fram till vänster, antennen fram, touch-sensorn till höger, kanten runt om](img/inside.png)
 
-![Isärplockad: muttern, överdelen, motorn, rotorn med lagren, bulten, botten med korten, armen och träskruvarna](img/exploded.png)
+![Isärplockad i den ordning den sätts ihop: muttern, överdelen, motorn, övre lagret, rotorn, distansen, nedre lagret, brickan, bulten, botten med korten, armen och skruvarna](img/exploded.png)
 
 ---
 
