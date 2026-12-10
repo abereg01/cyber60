@@ -96,10 +96,15 @@ RING_OD = 90.0  # 94 until 12-03 (the steel channel left); 90 covers the top rin
 RING_H = 16.0
 RING_LIFT = 1.5  # gap between the base top and the ring (a press at the edge tips the ring down ~1.3)
 RING_GAP = 0.6  # ring bore ↔ bezel
-# The ring's TOP is its own print, dimple up (ironed), glued onto the body (printed upside down: smooth
-# side, clean magnet holes and bearing seat). 3 pieces of 1.75 filament line them up.
+# The ring's TOP is its own print, dimple up (ironed), glued onto the body (printed upside down: flat joint
+# face, no supports). 3 loose printed KEYS in pockets in both joint faces line them up while the glue sets
+# (owner 12-10: the poles on the body stopped it printing upside down). A key is KEY_GAP shorter than its two
+# pockets together, so a sagged pocket ceiling can't hold the cap off the body.
 CAP_T = 4.0
-POLE_D, POLE_L = 2.6, 3.0  # 3 printed poles on the ring body (printed upright), into 3 holes in the cap
+KEY_L, KEY_W = 6.0, 3.0              # along the ring, across it
+KEY_IN_BODY, KEY_IN_CAP = 2.5, 1.5   # pocket depths
+KEY_GAP = 0.6
+KEY_ANGLES = (10.0, 130.0, 250.0)
 DIMPLE_D, DIMPLE_DEPTH = 15.0, 2.2
 DIMPLE_ANGLE = -50.0  # degrees from +x: front right
 KNURL_N, KNURL_W, KNURL_DEPTH = 84, 1.1, 0.5
@@ -117,7 +122,12 @@ PARTS_W, PARTS_H = 30.0, 2.0  # small parts on the back (ASSUMED); the tall ones
 HEADER_Y = -18.68  # the 8-pin socket's row, 2.54 pitch, centred in x; its plug hangs down through the post
 STANDOFFS = ((0.0, 20.5), (13.75, -14.7), (-13.75, -14.7))  # 3 x M2 standoffs, 3.5 long, on the back
 USB_H = 3.2  # the board's USB-C below its back (side view, ~)
-PCB_PADS = (45.0, 135.0, 225.0, 315.0)  # the bezel holds the board on 4 pads, clear of the parts, USB-C and header
+# The bezel holds the board on 3 narrow pads that reach PAD_IN under its edge. Placed from the owner's photos
+# (12-10) where the board's back edge is bare: seen from the back with the header at 12 o'clock, at 12 (past the
+# header), 3 (beside the red part) and half past 7 (on the little round hole beside BAT). The 4 pads at 45° steps
+# (12-08) all landed on the 4 small silver parts at the edge (PWR, BOOT and the two by the USB-C).
+PCB_PADS = (350.0, 270.0, 132.0)
+PAD_W, PAD_IN = 3.5, 1.8
 BEZEL_RIM = 1.9  # its bottom ends 0.8 inside the bearing's shield
 
 # Bearing 6810-ZZ (metal shields, not 2RS rubber seals: those drag). On its side faces only Ø50.6–54.7 (inner
@@ -127,26 +137,40 @@ CRUSH_N, CRUSH_D = 8, 1.6  # crush ribs on the bearing seat (the headphone hange
 BRG_IN_EDGE, BRG_OUT_EDGE = 54.7, 61.6
 POST_ID = 46.0
 
-# Press: the plate (+ post, bearing, ring, screen) sits on 4 springs that push its flange up against the top
+# Press: the plate (+ post, bearing, ring, screen) sits on springs that push its flange up against the top
 # ring, so a light touch moves nothing. ONE switch in the middle clicks wherever you press: the plate tips
 # about its far edge. Until 12-03 it rested on 3 mouse switches: its own weight nearly pressed them, and
 # when it rocked each one clicked on its own.
 PLATE_D, PLATE_T = 87.0, 3.0  # 84 until 12-03
 PLATE_PLAY = 0.25  # total side play in the top ring (0.8 designed, 0.9 measured until 12-03)
-PRESS_STOP = 0.5   # centre travel before the plate lands on the 2 stops beside the switch
-# The stops are pins (Ø3.5) that go 1.0 up into 2 holes in the plate's bottom face: they index it (owner 12-08).
-# The back pin is 2 mm off-axis, so the plate can only go on one way round.
+# The 12-08 plate is kept: it still has 2 index holes (for pins the mid frame no longer has) and 4 spring cups
+# at r 37.8, ±71.25° / ±108.75°. The new springs stay clear of the holes, or stand right under a cup.
 PIN_D, PIN_IN = 3.5, 1.0
 PINS = ((0.0, -6.6), (-2.0, 6.6))
-# The steel springs sit 3.5 mm under the ring's magnets: at ±71.25° (and mirrored) their pulls cancel
-# (4 cos(24 θ) = 0), so turning the ring doesn't feel notchy.
-SPRING_A, SPRING_R = 71.25, 37.8
-SPRINGS = tuple((sx * SPRING_R * math.cos(math.radians(SPRING_A)), sy * SPRING_R * math.sin(math.radians(SPRING_A)))
-                for sy in (1, -1) for sx in (1, -1))
-SPRING_OD, SPRING_FREE = 7.0, 12.5  # kit spring 7 x 12.5
-SPRING_CUP, PILLAR_CUP = 1.0, 3.0   # cup depth under the plate / in the pillar (deep: holds it while assembling)
-SPRING_K = 0.4     # N/mm per spring (d 0.5 wire, ESTIMATED: 0.3–0.55)
-SHIM_T, SHIMS = 0.6, 2  # printed shims under each spring tune the force; SHIMS = the default stack
+OLD_CUPS = tuple((sx * 37.8 * math.cos(math.radians(71.25)), sy * 37.8 * math.sin(math.radians(71.25)))
+                 for sy in (1, -1) for sx in (1, -1))
+OLD_CUP_D, OLD_CUP_T = 7.0 + 0.4 + HOLE_ADD, 1.0
+# Springs (owner 12-10): the 7 x 12.5 kit springs were far too stiff. Now keyboard (MX) switch springs in a ring of
+# cups in the mid frame, pushing straight up on the plate's flat underside. Fit as many as feel right. Pairs:
+# the two holes of a pair are 22.5° or 37.5° apart (x 24 magnets = 540° or 900°: half a magnet pitch out of step),
+# so the ring magnets' pull on one spring cancels its partner's: fit both of a pair and turning stays smooth.
+SPRING_OD = 5.2      # keyboard spring, ASSUMED (measure yours; the cup prints SPRING_OD + 0.3)
+SPRING_CUP = 3.0     # cup depth in the 3.5 mid frame
+SPRING_FREE, SPRING_K = 16.0, 0.075  # ESTIMATED: a 45 g MX spring (0.30 N in a switch at rest, +0.075 N/mm)
+# (radius, angle, angle): the free spots between the TMAG, the DRV board, the wires and the old plate's cups (a
+# scan of every angle, 12-10). Pair 2 and 7 stand right under the old cups: their frame cups are OLD_CUP_T
+# shallower, so every spring stands at the same length. Pair numbers 1-8 = the order here (PRINT-TEST.md).
+SPRING_PAIRS = ((32.0, 11.0, 48.5), (37.8, 71.25, 108.75), (39.5, 82.0, 119.5), (39.5, 98.0, 135.5),
+                (39.5, 184.0, 221.5), (39.5, 196.0, 233.5), (37.8, 251.25, 288.75), (39.5, 278.5, 301.0))
+SPRINGS = tuple((r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
+                for r, *pair in SPRING_PAIRS for a in pair)
+
+
+def in_old_cup(x, y):
+    return min(math.dist((x, y), c) for c in OLD_CUPS) < 0.5
+# No stop pins (owner 12-10): the plate goes down until the switch's plunger bottoms out. The switch sits sunk
+# in the frame, so its body never reaches the plate's pocket (the plate is no longer indexed and may turn a bit).
+PRESS_STOP = 0.65  # centre travel: the plunger's last 0.65 once the grub is set (in to the click, back 1/2 turn)
 
 # Magnets (ring underside) + the TMAG5273 under them
 MAG_N, MAG_D, MAG_T, MAG_AT = 24, 5.03, 2.0, 36.0  # 5.03 measured
@@ -166,7 +190,8 @@ DRV_AT = (-26.0, 12.0)  # DRV2605L board on the mid frame, long side along x
 # 7.35 and operating at 6.9 ± 0.2 above the body's base, pretravel 0.3 ± 0.2, overtravel ≥ 0.2, 0.44–0.74 N.
 SW_L, SW_W, SW_H = 12.94, 5.93, 6.5  # owner's measurements (12-08)
 SW_FREE, SW_OP, SW_PLUNGER = 7.35, 6.9, 4.45
-SW_PED = 0.5  # the pedestal it stands on: its pins (3.5) end inside the frame's slot
+SW_SINK = 0.5  # its base sits this far down in the frame (12-08: on a 0.5 pedestal); its pins end 0.5 under the frame
+SW_RIM = 2.0   # depth of its pocket (12-08: 1.0 and 0.3 play a side: it fell out). Now a push fit
 GRUB_L = 5.0  # M3 x 5 set screw (grub screw) in the plate's bridge, over the plunger: turn it to set the click
 
 # LRA: Vybronics VG1040003D, Ø10 x 4.05, a flex tab 5.7 wide x 0.63 sticks out 3.9 past the edge (pads on it).
@@ -223,8 +248,7 @@ Z_TOP = BASE_H  # base top = press plate top
 Z_PLATE0 = Z_TOP - PLATE_T
 Z_DECK0 = Z_DECK_U
 Z_MID0, Z_MID1 = 12.5, 16.0  # mid frame, 3.5 thick (2.0 sagged ~0.1 mm per N under the stops)
-PILLAR_Z1 = 14.5 + DECK_RAISE  # spring pillar tops (inside the mid frame's holes)
-Z_SW0 = Z_MID1 + SW_PED  # the switch's base
+Z_SW0 = Z_MID1 - SW_SINK  # the switch's base
 Z_BAR1 = Z_TOP + 3.5     # top of the bridge over the switch (the grub screw's thread)
 Z_RING0 = Z_TOP + RING_LIFT
 Z_RING1 = Z_RING0 + RING_H
@@ -345,7 +369,7 @@ def tmag_at():
 
 
 def base():
-    """The TRAY: floor, walls up to the top ring, corner bosses, 4 spring pillars, the steel box, the pogo boss."""
+    """The TRAY: floor, walls up to the top ring, corner bosses, the battery pocket, the steel box, the pogo boss."""
     wf, wd = base_width(FLOOR) - 2 * WALL, base_width(Z_DECK_U) - 2 * WALL
     cavity = Manifold.batch_hull([rr_slab(wf, corner_r(wf) - WALL, FLOOR),
                                   rr_slab(wd, corner_r(wd) - WALL, Z_DECK_U + 1.0)])
@@ -364,9 +388,6 @@ def base():
     # the steel box: walls round it; the mid frame is its lid
     x0, x1, y0, y1 = STEEL_BOX
     m += box(x0 - 1.2, x1 + 1.2, y0 - 1.2, y1 + 1.2, FLOOR - 0.01, Z_MID0 - 0.2) - box(x0, x1, y0, y1, FLOOR, Z_MID0)
-    for x, y in SPRINGS:  # pillars up through the mid frame; each spring stands in the cup on top
-        m += cyl(SPRING_OD + 2.4, FLOOR - 0.01, PILLAR_Z1, x, y, seg=48)
-        m -= cyl(hole(SPRING_OD, 0.4), PILLAR_Z1 - PILLAR_CUP, PILLAR_Z1 + 1, x, y, seg=48)
     for sx in (-1, 1):  # corner bosses: the screws come up through them from the bottom
         for sy in (-1, 1):
             m += cyl(8.4, FLOOR - 0.01, Z_MID0, CORNER * sx, CORNER * sy, seg=48)
@@ -406,24 +427,20 @@ def sw_body_x():
 
 
 def mid_frame():
-    """Carries the switch (on a pedestal, pins down into a slot), its 2 stops and the DRV2605L board (pinned).
-    Clamped at the corners between the tray's bosses and the top ring's bosses; the spring pillars pass through."""
+    """Carries the switch (sunk in a pocket, pins down into a slot), the ring of spring cups and the DRV2605L
+    board (pinned). Clamped at the corners between the tray's bosses and the top ring's bosses."""
     m = rr_prism(92, 92, 12, Z_MID0, Z_MID1)
     m -= box(-5, 5, -49, -43, Z_MID0 - 1, Z_MID1 + 1)  # notch at the front: charging wires from the floor
     m -= box(-10, 10, -16, -9, Z_MID0 - 1, Z_MID1 + 1)  # wires up to the board (under the plate's window)
-    for x, y in SPRINGS:
-        m -= cyl(SPRING_OD + 3.4, Z_MID0 - 1, Z_MID1 + 1, x, y, seg=48)
-        # a low collar: a loose wire on the frame can't slide into the hole and catch in the spring (wiring.py)
-        m += annulus((SPRING_OD + 3.4) / 2, (SPRING_OD + 3.4) / 2 + 1.2, Z_MID1 - 0.01, Z_MID1 + 1.5).translate((x, y, 0))
+    for x, y in SPRINGS:  # blind cups, 0.5 of floor under them
+        m -= cyl(hole(SPRING_OD, 0.3), Z_MID1 - SPRING_CUP + OLD_CUP_T * in_old_cup(x, y), Z_MID1 + 1, x, y, seg=32)
     bx0, bx1 = sw_body_x()
-    ped = box(bx0 - 1.5, bx1 + 1.5, -SW_W / 2 - 1.5, SW_W / 2 + 1.5, Z_MID1 - 0.01, Z_SW0 + 1.0)
-    ped -= box(bx0 - 0.3, bx1 + 0.3, -SW_W / 2 - 0.3, SW_W / 2 + 0.3, Z_SW0, Z_SW0 + 2)  # locating rim; glue it
-    m += ped
+    sl, sw = hole(SW_L, 0.05) / 2, hole(SW_W, 0.05) / 2  # prints 0.05 over the switch: a push fit
     pc = (bx0 + bx1) / 2
+    m += box(pc - sl - 1.5, pc + sl + 1.5, -sw - 1.5, sw + 1.5, Z_MID1 - 0.01, Z_SW0 + SW_RIM)  # the rim
+    m -= box(pc - sl, pc + sl, -sw, sw, Z_SW0, Z_SW0 + SW_RIM + 1)
     m -= box(pc - 6.0, pc + 6.0, -1.3, 1.3, Z_MID0 - 1, Z_SW0 + 0.1)  # pin slot, open below: solder there
     m -= box(pc - 2.0, pc + 2.0, -12.0, -1.0, Z_MID0 - 1, Z_MID0 + 1.0)  # groove underneath: its wires
-    for px, py in PINS:  # stops: the plate's holes reach the pin tops after PRESS_STOP (the switch overtravels 0.2 only)
-        m += cyl(PIN_D, Z_MID1 - 0.01, Z_PLATE0 + PIN_IN, px, py, seg=32)
     dx, dy = DRV_AT  # the DRV2605L board fully sunk, parts up, on 4 pins (1.5 above it: melt them over)
     m -= ada_board(dx, dy, 0, Z_MID1 - ADA_T, 0.2, Z_MID1 + 1)
     m += ada_pins(dx, dy, 0, Z_MID1 - ADA_T - 0.01, Z_MID1 + 1.5)
@@ -449,7 +466,7 @@ def plate():
     sl, sh = hole(SW_L, 0.2) / 2, hole(SW_W, 0.2) / 2  # the switch's pocket: body + 0.2 play (was 0.6 a side)
     m -= box((bx0 + bx1) / 2 - sl, (bx0 + bx1) / 2 + sl, -sh, sh, Z_PLATE0 - 1, Z_TOP + 0.01)
     for px, py in PINS:  # the plate's index holes: 0.1 smaller than the pins' sum (pretty much no play)
-        m -= cyl(hole(PIN_D, -0.1), Z_PLATE0 - 1, Z_PLATE0 + PIN_IN + PRESS_STOP, px, py, seg=32)
+        m -= cyl(hole(PIN_D, -0.1), Z_PLATE0 - 1, Z_PLATE0 + PIN_IN + 0.5, px, py, seg=32)
     m += box(-3.5, 3.5, -SW_W / 2 - 2.6, SW_W / 2 + 2.6, Z_TOP - 0.01, Z_BAR1)  # the bridge
     m -= cyl(2.6, Z_PLATE0 - 1, Z_BAR1 + 1, seg=24)  # the grub screw cuts its own thread here
     lx, ly = LRA_AT
@@ -458,8 +475,8 @@ def plate():
     m -= cyl(lra_hole, Z_TOP - 1.5, Z_BAR1 + 5, lx, ly, seg=48)  # 1.5 into the floor
     m -= box(lx, lx + LRA_D / 2 + 4.5, ly - 3.1, ly + 3.1, Z_TOP - 1.5, Z_BAR1 + 5)  # its flex tab + pads
     m -= cyl(3.2, Z_PLATE0 - 1, Z_TOP + 1, lx + LRA_D / 2 + 4.5, ly + 1.5, seg=24)  # LRA wires down to the DRV
-    for x, y in SPRINGS:
-        m -= cyl(hole(SPRING_OD, 0.4), Z_PLATE0 - 1, Z_PLATE0 + SPRING_CUP, x, y, seg=48)
+    for x, y in OLD_CUPS:  # unused since 12-10 (the springs push on the flat underside)
+        m -= cyl(OLD_CUP_D, Z_PLATE0 - 1, Z_PLATE0 + OLD_CUP_T, x, y, seg=48)
     x, y, a = tmag_at()
     m -= ada_board(x, y, a, Z_PLATE0 - 1, 0.2, Z_PLATE0 + TMAG_POCKET)
     m += ada_pins(x, y, a, Z_PLATE0, Z_PLATE0 + TMAG_POCKET + 0.01)
@@ -468,15 +485,18 @@ def plate():
     return m
 
 
-def ring_poles(d, z0, z1):
-    """3 poles (or holes, d = hole()) on the ring's joint face, between the body and the cap."""
+def ring_keys(play, z0, z1):
+    """The 3 keys across the ring's joint (or, with play > 0, their pockets)."""
     r = (RING_BORE / 2 + RING_OD / 2) / 2
-    return union([polar(cyl(d, z0, z1, seg=20), r, a) for a in (10.0, 130.0, 250.0)])
+    k = box(-KEY_W / 2, KEY_W / 2, -KEY_L / 2, KEY_L / 2, z0, z1)
+    if play:
+        k = box(-hole(KEY_W, play) / 2, hole(KEY_W, play) / 2, -hole(KEY_L, play) / 2, hole(KEY_L, play) / 2, z0, z1)
+    return union([polar(k, r, a) for a in KEY_ANGLES])
 
 
 def ring():
-    """The ring's BODY. Printed upside down. The bearing's outer race presses in from below against 8 crush
-    ribs up to a ledge (on its metal, past the shield); 24 magnets in the underside."""
+    """The ring's BODY. Printed upside down (the joint face on the bed). The bearing's outer race presses in
+    from below up to a ledge (on its metal, past the shield); 24 magnets in the underside; 3 key pockets on top."""
     ro, rb, z0, z1 = RING_OD / 2, RING_BORE / 2, Z_RING0, Z_CAP0
     rs = hole(BRG_OD, -0.25) / 2  # the seat: 64.9 for the 64.97 bearing (owner: 65.45 let it spin and rock)
     rl = 63.0 / 2  # the ledge reaches in to here: outer race metal only (Ø61.6–64.4)
@@ -487,11 +507,11 @@ def ring():
                 .rotate((0, 0, i * 360 / KNURL_N)) for i in range(KNURL_N)])
     m -= union([polar(cyl(hole(MAG_D), z0 - 0.01, z0 + MAG_T + 0.2, seg=32), MAG_AT, i * 360 / MAG_N)
                 for i in range(MAG_N)])
-    return m
+    return m - ring_keys(0.1, z1 - KEY_IN_BODY, z1 + 0.01)
 
 
 def ring_cap():
-    """The ring's TOP: dimple up, ironed. Glued onto the body; 3 holes take the body's poles."""
+    """The ring's TOP: dimple up, ironed. Glued onto the body; 3 key pockets underneath."""
     ro, rb, z0, z1 = RING_OD / 2, RING_BORE / 2, Z_CAP0, Z_RING1
     m = revolve([(rb + 0.5, z0), (ro - 0.5, z0), (ro, z0 + 0.5), (ro, z1 - 1.2), (ro - 1.2, z1),
                  (rb + 0.6, z1), (rb, z1 - 0.6), (rb, z0 + 0.5)])
@@ -500,16 +520,18 @@ def ring_cap():
     ang = math.radians(DIMPLE_ANGLE)
     m -= Manifold.sphere(rs, 96).translate(
         (DIMPLE_AT * math.cos(ang), DIMPLE_AT * math.sin(ang), z1 + rs - DIMPLE_DEPTH))
-    m -= ring_poles(hole(POLE_D, 0.3), z0 - 0.01, z0 + POLE_L + 0.5)
-    return m
+    return m - ring_keys(0.1, z0 - 0.01, z0 + KEY_IN_CAP)
 
 
 def bezel():
     """Holds the glass and rests the board on its ledge. Its flat bottom sits on the bearing's inner race
     (Ø50.6–54.3, metal only) and the post top: glued there, it locks the bearing down."""
     m = annulus(GLASS_SEAT / 2, BEZEL_OD / 2, Z_BRG1, Z_BEZEL1)
-    pad = annulus(PCB_D / 2 - 0.6, GLASS_SEAT / 2 + 0.01, Z_BRG1, Z_PCB0) ^ box(0, 30, -4.0, 4.0, Z_BRG1 - 1, Z_PCB0 + 1)
-    return m + union([pad.rotate((0, 0, a)) for a in PCB_PADS])
+    pad = annulus(PCB_D / 2 - PAD_IN, GLASS_SEAT / 2 + 0.01, Z_BRG1, Z_PCB0) ^ box(0, 30, -PAD_W / 2, PAD_W / 2, Z_BRG1 - 1, Z_PCB0 + 1)
+    m += union([pad.rotate((0, 0, a)) for a in PCB_PADS])
+    # relief for the USB-C (it reaches past the board's edge, 23.8): it can't catch the wall; it also marks
+    # which way round the board goes and lines up with the post's USB notch when gluing
+    return m - box(-GLASS_SEAT / 2 - 1.0, -15.0, -5.5, 5.5, Z_BRG1 - 1, Z_PCB0 + 0.5)
 
 
 def dock_matrix():
@@ -698,8 +720,7 @@ def magnets(pole):
 def steel():
     """The 3 mm balls in their box at the back of the tray (drawn as a block)."""
     x0, x1, y0, y1 = STEEL_BOX
-    m = box(x0 + 0.1, x1 - 0.1, y0 + 0.1, y1 - 0.1, FLOOR + 0.05, Z_MID0 - 0.4)
-    return m - union([cyl(SPRING_OD + 2.6, FLOOR, Z_MID0, x, y, seg=48) for x, y in SPRINGS])
+    return box(x0 + 0.1, x1 - 0.1, y0 + 0.1, y1 - 0.1, FLOOR + 0.05, Z_MID0 - 0.4)
 
 
 def switch():
@@ -720,16 +741,16 @@ def grub():
 
 
 def springs():
-    """4 compression springs (7 x 12.5 kit springs), cup to cup, drawn as tubes."""
-    z0, z1 = PILLAR_Z1 - PILLAR_CUP + SHIMS * SHIM_T + 0.02, Z_PLATE0 + SPRING_CUP - 0.02
-    return union([annulus(SPRING_OD / 2 - 1.0, SPRING_OD / 2 - 0.05, z0, z1).translate((x, y, 0)) for x, y in SPRINGS])
+    """Keyboard springs, one in every cup (fit fewer to taste), from the cup floor to the plate: drawn as tubes."""
+    z0, z1 = Z_MID1 - SPRING_CUP + 0.02, Z_PLATE0 - 0.02
+    return union([annulus(SPRING_OD / 2 - 0.6, SPRING_OD / 2 - 0.05, z0, z1, seg=32)
+                  .translate((x, y, OLD_CUP_T * in_old_cup(x, y))) for x, y in SPRINGS])
 
 
-def dowels():
-    """The 3 poles: printed with the ring body, standing up from its joint face."""
-    r = (RING_BORE / 2 + RING_OD / 2) / 2
-    return union([polar(cyl(POLE_D, Z_CAP0 - 0.01, Z_CAP0 + POLE_L, seg=16), r, a)
-                  for a in (10.0, 130.0, 250.0)])
+def keys():
+    """The 3 loose keys, resting in the body's pockets (KEY_GAP short: the gap is in the cap's pockets)."""
+    z0 = Z_CAP0 - KEY_IN_BODY + 0.02
+    return ring_keys(0, z0, z0 + KEY_IN_BODY + KEY_IN_CAP - KEY_GAP)
 
 
 def header_plug():
@@ -822,7 +843,7 @@ COLOURS = {  # Shoko: white caps, slate 5425 C, aqua 2975 C
     "glass": "#08090b", "panel": "#15181c", "pcb": "#1b1e22", "pcb_parts": "#3b4650",
     "plate": "#62808f", "mid_frame": "#a9b4bc", "bearing": "#cfd3d7", "steel": "#7b8188",
     "magnets_n": "#c4575b", "magnets_s": "#4d7db5", "battery": "#c9d0d6", "switch": "#26272b",
-    "ring_cap": "#f4f5f3", "grub": "#5d6166", "springs": "#b9c0c6", "dowels": "#e8e2c8",
+    "ring_cap": "#f4f5f3", "grub": "#5d6166", "springs": "#b9c0c6", "keys": "#e8e2c8",
     "drv2605": "#1f2d3a", "lra": "#9aa1a8", "tmag": "#2d6cb5", "usb_c": "#d9dadc", "feet": "#2b2d31",
 }
 
@@ -831,7 +852,7 @@ EXPLODE = {
     "feet": -46, "screws": -26, "base": 0, "usb_c": 0, "pogo_pads": -10, "knob_magnets": -10, "steel": 20,
     "battery": 34, "diode": 34, "mid_frame": 60, "switch": 60, "drv2605": 60, "springs": 74, "inserts": 98,
     "plate": 88, "lra": 88, "tmag": 88, "grub": 100, "base_top": 112, "bearing": 146, "magnets_n": 158,
-    "magnets_s": 158, "ring": 172, "dowels": 186, "ring_cap": 196, "bezel": 214, "header_plug": 204,
+    "magnets_s": 158, "ring": 172, "keys": 186, "ring_cap": 196, "bezel": 214, "header_plug": 204,
     "pcb_parts": 234, "pcb": 234, "panel": 234, "glass": 234,
 }
 
@@ -854,25 +875,25 @@ def press_info(parts):
         + 52 + 20 + MAG_N * 0.3 + 2.5  # 6810-ZZ, screen board, magnets, LRA + TMAG
     w = w_g * 0.00981
     f_sw = 0.6  # the switch's operating force
-    rf, stop_r = FLANGE_R, 6.6
-
-    def length(n):  # installed spring length with n shims
-        return (Z_PLATE0 + SPRING_CUP) - (PILLAR_Z1 - PILLAR_CUP + n * SHIM_T)
+    rf = FLANGE_R
+    length = Z_PLATE0 - (Z_MID1 - SPRING_CUP)  # installed spring length
+    one = SPRING_K * (SPRING_FREE - length)  # preload per spring
 
     def force(n, r):  # press at radius r: the plate tips about the flange's far edge
-        pre = len(SPRINGS) * SPRING_K * (SPRING_FREE - length(n))
-        return round((pre - w + f_sw) * rf / (rf + r), 1)
+        return round((n * one - w + f_sw) * rf / (rf + r), 1)
 
-    low = PRESS_STOP * rf / (rf + stop_r)  # centre travel when the near stop lands (press over a stop)
     return {
         "floating_part_g (ring, plate, bearing, screen…)": round(w_g),
-        "spring_preload_N (default shims)": round(len(SPRINGS) * SPRING_K * (SPRING_FREE - length(SHIMS)), 1),
-        "installed_spring_length_mm (default shims)": round(length(SHIMS), 1),
-        "press_to_click_N by shims under each spring (centre, dimple, ring edge)":
-            {n: [force(n, 0), force(n, DIMPLE_AT), force(n, RING_OD / 2)] for n in range(5)},
-        "centre_travel_at_the_stops_mm": [round(low, 2), PRESS_STOP],
-        "click_before_the_stop_mm (grub: in until it clicks on the stops, then 1/4 turn)": 0.125,
-        "ring_edge_drop_at_the_stops_mm (must be < RING_LIFT)":
+        "installed_spring_length_mm": round(length, 1),
+        "preload_per_spring_N (ESTIMATED, 45 g MX spring)": round(one, 2),
+        "spring_cups": len(SPRINGS),
+        "fewest_springs_that_hold_the_weight": math.ceil(w / one),
+        "press_to_click_N by springs fitted (centre, dimple, ring edge)":
+            {n: [force(n, 0), force(n, DIMPLE_AT), force(n, RING_OD / 2)]
+             for n in range(math.ceil(w / one) + 1, len(SPRINGS) + 1)},
+        "centre_travel_until_the_switch_bottoms_mm": PRESS_STOP,
+        "click_after_mm (grub: in until it clicks, then back 1/2 turn)": 0.25,
+        "ring_edge_drop_when_bottomed_mm (must be < RING_LIFT)":
             round(PRESS_STOP * (rf + RING_OD / 2) / rf, 2),
         "ring_lift_mm": RING_LIFT,
         "tmag_chip_to_magnets_mm": round(Z_RING0 - (Z_PLATE0 + TMAG_POCKET - ADA_T - 0.6), 1),
@@ -888,7 +909,7 @@ def main():
     parts = {"base": base(), "mid_frame": mid_frame(), "plate": plate(), "ring": ring(), "bezel": bezel(),
              **screen_parts(), "bearing": bearing(), "steel": steel(), "magnets_n": magnets(0),
              "magnets_s": magnets(1), "switch": switch(), "drv2605": drv2605(), "lra": lra(),
-             "ring_cap": ring_cap(), "grub": grub(), "springs": springs(), "dowels": dowels(),
+             "ring_cap": ring_cap(), "grub": grub(), "springs": springs(), "keys": keys(),
              "tmag": tmag(), "battery": battery(), "usb_c": usb_c(), "feet": feet(), "pogo_pads": pogo_pads(),
              "knob_magnets": knob_magnets(), "header_plug": header_plug(), "base_top": base_top(),
              "inserts": inserts(), "screws": screws(), "diode": diode()}
@@ -916,13 +937,13 @@ def main():
         "knob-top-ring": parts["base_top"].rotate((180, 0, 0)),          # its top face on the bed
         "knob-mid-frame": parts["mid_frame"],
         "knob-press-plate": parts["plate"],
-        "knob-ring": parts["ring"] + parts["dowels"],       # upright: the 3 poles stand up from the joint face
+        "knob-ring": parts["ring"].rotate((180, 0, 0)),     # upside down: the joint face on the bed, no supports
         "knob-ring-cap": parts["ring_cap"],                   # dimple up: iron the top
         "knob-bezel": parts["bezel"],
         "dock": st,                                # standing, as it lives: the 45-degree slot is open at the top
         "dock-lid": dock_parts["dock_lid"],
-        "knob-spring-shims": union([cyl(SPRING_OD, 0, SHIM_T, 9.0 * (i % 4), 9.0 * (i // 4), seg=48)
-                                    for i in range(16)]),  # 4 per spring; SHIMS of them to start with
+        "knob-ring-keys": union([box(0, KEY_L, 0, KEY_W, 0, KEY_IN_BODY + KEY_IN_CAP - KEY_GAP).translate((0, 5.0 * i, 0))
+                                 for i in range(4)]),  # 3 + a spare, flat on the bed
     }
     overhang = {}
     grow = 1 / (1 - HOLE_SCALE)  # the printer's shrink, measured (see hole())
@@ -943,7 +964,7 @@ def main():
     def apart(p, q):
         return any(bbs[p][i + 3] < bbs[q][i] or bbs[q][i + 3] < bbs[p][i] for i in range(3))
 
-    meant = {("base_top", "inserts"), ("inserts", "screws"), ("ring", "bearing"), ("dowels", "ring")}  # melted in; screwed in; crush ribs
+    meant = {("base_top", "inserts"), ("inserts", "screws"), ("ring", "bearing")}  # melted in; screwed in; press fit
     checks = {}
     for i, p in enumerate(names):
         for q in names[i + 1:]:
@@ -1103,7 +1124,7 @@ def write_specs(out, names, info, wire_names=()):
     PLATE = ["springs", "plate", "tmag", "lra", "grub"]
     WIRES_UP = ["qwiic_1", "qwiic_2", "int_wire", "lra_wires", "bat_lead"]
     TOP = ["base_top", "inserts"]
-    RING = ["ring", "bearing", "magnets_n", "magnets_s", "dowels", "ring_cap"]
+    RING = ["ring", "bearing", "magnets_n", "magnets_s", "keys", "ring_cap"]
     SCREEN = ["glass", "panel", "pcb", "pcb_parts"]
     above = {"dir": [-0.62, -1.0, 0.85], "zoom": 0.9}
     below = {"dir": [0.35, -0.6, -1.0], "zoom": 0.85, "ground": False}
@@ -1139,8 +1160,8 @@ def write_specs(out, names, info, wire_names=()):
         # 10 the ring body from below: bearing, 24 magnets
         ("steg-10", [P("ring"), P("bearing", (0, 0, -18)), P("magnets_n", (0, 0, -9)), P("magnets_s", (0, 0, -9))],
          {"dir": [0.35, -0.65, -1.0], "zoom": 0.85, "ground": False}),
-        # 11 the top onto the body: its 3 holes go over the body's 3 poles, glue
-        ("steg-11", [P("ring"), P("bearing"), P("magnets_n"), P("magnets_s"), P("dowels"),
+        # 11 the top onto the body: 3 keys in the pockets, glue
+        ("steg-11", [P("ring"), P("bearing"), P("magnets_n"), P("magnets_s"), P("keys"),
                      P("ring_cap", (0, 0, 20))], above),
         # 12 the ring onto the post
         ("steg-12", [P(n) for n in DONE] + [P(n, (0, 0, 30)) for n in RING], above),

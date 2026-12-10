@@ -384,7 +384,7 @@ def build():
 
 # ── the check ───────────────────────────────────────────────────────────────
 
-MOVING = {"plate", "tmag", "lra", "grub", "bearing", "ring", "ring_cap", "magnets_n", "magnets_s", "dowels", "bezel",
+MOVING = {"plate", "tmag", "lra", "grub", "bearing", "ring", "ring_cap", "magnets_n", "magnets_s", "keys", "bezel",
           "glass", "panel", "pcb", "pcb_parts", "header_plug"}
 
 
@@ -494,7 +494,7 @@ def build_parts():
     parts = {"base": K.base(), "base_top": K.base_top(), "mid_frame": K.mid_frame(), "plate": K.plate(),
              "ring": K.ring(), "ring_cap": K.ring_cap(), "bezel": K.bezel(), **K.screen_parts(), "bearing": K.bearing(),
              "steel": K.steel(), "magnets_n": K.magnets(0), "magnets_s": K.magnets(1), "switch": K.switch(),
-             "drv2605": K.drv2605(), "lra": K.lra(), "grub": K.grub(), "springs": K.springs(), "dowels": K.dowels(),
+             "drv2605": K.drv2605(), "lra": K.lra(), "grub": K.grub(), "springs": K.springs(), "keys": K.keys(),
              "tmag": K.tmag(), "battery": K.battery(), "usb_c": K.usb_c(), "feet": K.feet(), "pogo_pads": K.pogo_pads(),
              "knob_magnets": K.knob_magnets(), "header_plug": K.header_plug(), "inserts": K.inserts(),
              "screws": K.screws(), "diode": K.diode()}

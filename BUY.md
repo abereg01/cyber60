@@ -30,7 +30,7 @@ the row here, not how many (so it's 1 sensor, 1 LRA and 1 haptic driver).
 | 13 | Magnets for the dock: 2 in the dock + 2 in the knob | 4 | — | **Your own strong magnets**; measure them first. The model has Ø10 × 3 mm in the dock and steel discs in the knob | 0 |
 | 14 | Magnetic charging connector, one part stays in the knob | 1 | `magnetic pogo connector 2 pin` or `magnetic USB C adapter` | You're picking one; its measurements set the pockets | 20–60 |
 | 15 | USB-C breakout board (5 V in) | 1 | `USB-C breakout board 5V` | For the back of the dock | 10–20 |
-| 16 | Compression springs ~7 × 12.5 mm, wire 0.5 | 4 | Electrokit 41024579 (79 kr) or Biltema 2000064323 "Fjädrar 200 st" | Both assortments include 7 × 12.5. They carry the floating part (about 140 g) and preload the plate | 79–100 |
+| 16 | Keyboard (MX) switch springs | 6–16 | **Have** | Since 12-10 (the 7 × 12.5 kit springs were far too stiff). They carry the floating part (about 150 g); the count sets the press force | 0 |
 | 17 | Grub screw M3 × 5, flat end | 1 | hardware store | Self-taps into the plate's bridge; sets the click point | 10 |
 | 18 | 5-minute epoxy | 1 | Biltema / Clas Ohlson | Bearing into the ring and onto the post, bezel on the post. Not CA near the bearing (it wicks into the balls) | 40 |
 
