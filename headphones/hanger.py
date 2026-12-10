@@ -46,12 +46,16 @@ from knob import HOLE_ADD, HOLE_SCALE, annulus, box, ccw, cyl, hole, rr_outline,
 SEG = 160
 
 # ── Parameters (change, rerun build.sh, look at report.json and the renders) ─────────────────────────────
-# Where it goes: the owner's desk 1600 x 800, sits in the middle; the hub 430 right of the middle, 82 in from
-# the front edge. The arm reaches the saddle 55 past the edge when out.
+# Where it goes: the owner's desk 1600 x 800, sits in the middle; the hub 430 right of the middle, 60-100 in from
+# the front edge (owner, 2026-12-10). Modelled at 100, the far end: the band then clears the edge by 25 when out.
 DESK_W, DESK_D, DESK_T = 1600.0, 800.0, 25.0
-PIVOT = (430.0, -318.0)
+HUB_IN = 100.0
+PIVOT = (430.0, -DESK_D / 2 + HUB_IN)
 ARM_OUT, ARM_PARK = -90.0, 20.0  # out = straight towards you; parked = 110° round, towards the right side
-ARM_R = 137.0  # hub axis to the middle of the saddle
+# Momentum 4, measured by the owner: band 33 wide, 19 thick; 110 front to back (the cups). Inner radius assumed.
+BAND_W, BAND_T, BAND_IN_R, PHONES_DEPTH = 33.0, 19.0, 79.0, 110.0
+EDGE_FREE = 25.0  # the band's inner edge past the desk's edge when out (owner: 2-3 cm)
+ARM_R = HUB_IN + EDGE_FREE + BAND_W / 2  # hub axis to the middle of the saddle
 STOP_EXTRA = 4.0  # the swing check goes this far past out and parked
 
 # The box
@@ -90,9 +94,9 @@ INSERT_D, INSERT_L, INSERT_R = 4.0, 5.5, 15.0  # M3 heat-set inserts in the roto
 ARM_SCREWS = (90.0, 200.0, 320.0)  # not evenly spaced: the arm goes on one way only (the magnet is in the rotor)
 REG = 1.5  # the rotor's end sits this deep in the arm's hub (centres it)
 
-# Saddle: the band (Momentum 4 stand-in: ~30 wide, inner radius ~79) lies across the arm's end
+# Saddle: the band lies across the arm's end, between two lips
 SAD_R = 80.0  # convex top, follows the band
-SAD_W, SAD_L = 28.0, 48.0  # across the arm / between the lips
+SAD_W, SAD_L = 28.0, BAND_W + 5.0  # across the arm / between the lips (owner: no more than 40)
 LIP_IN, LIP_OUT, LIP_T = 5.0, 4.0, 3.5  # lip heights above the apex; thickness
 FELT_T = 1.0
 HUB_R = 25.0  # the arm's hub; the arm tapers from it to the saddle
@@ -112,7 +116,7 @@ SHELL_SCREWS = ((-35.0, 30.0), (-35.0, -30.0))  # 4 x 20 wood screws through the
 
 COLOURS = {
     "shell": "#d4d5d1", "cover": "#d9dad6", "rotor": "#eceeea", "arm": "#f4f5f3", "pinion": "#e4e6e2",
-    "spacer": "#e4e6e2", "bearings": "#cfd3d7", "bolt": "#8c9196", "nut": "#8c9196", "washer": "#9aa0a6",
+    "spacer": "#e4e6e2", "bearings": "#cfd3d7", "seals": "#1f2124", "bolt": "#8c9196", "nut": "#8c9196", "washer": "#9aa0a6",
     "motor": "#c3c8cd", "motor_cover": "#3b6fb6", "magnet": "#aeb4ba", "felt": "#4a4d52",
     "xiao": "#20262c", "xiao_parts": "#c7cacd", "uln": "#2f6b3a", "uln_parts": "#22252a", "hall": "#26272b",
     "ttp": "#b3262d", "ttp_parts": "#22252a", "antenna": "#c58b2a", "screws": "#8c9196", "arm_screws": "#8c9196",
@@ -362,9 +366,16 @@ def spacer():
 
 # ── bought parts (stand-ins) ─────────────────────────────────────────────────────────────────────────────
 def bearings():
+    """608-2RS stand-ins: steel rings and 7 balls (Ø3.97); the rubber seals are seals()."""
     def one(z1):
-        return annulus(B_ID / 2 + 0.02, B_OD / 2 - 0.02, z1 - B_W + 0.02, z1 - 0.02)
+        z0 = z1 - B_W
+        m = annulus(B_ID / 2 + 0.02, 5.5, z0 + 0.02, z1 - 0.02) + annulus(9.5, B_OD / 2 - 0.02, z0 + 0.02, z1 - 0.02)
+        return m + union([Manifold.sphere(1.98, 24).translate((*at_deg(7.5, i * 360 / 7), z0 + B_W / 2)) for i in range(7)])
     return one(Z_B1T) + one(Z_B2T)
+
+
+def seals():
+    return union([annulus(5.55, 9.45, z, z + 0.5) for z1 in (Z_B1T, Z_B2T) for z in (z1 - B_W + 0.3, z1 - 0.8)])
 
 
 def bolt_parts():
@@ -456,8 +467,9 @@ def felt_local():
 
 def phones_local():
     """Momentum 4 stand-in: the band's inside rests on the felt; cups across the arm."""
-    band_r, band_t, band_w = 85.0, 12.0, 30.0
-    cup, cup_x, cup_z = (16.0, 31.0, 39.0), 75.0, -42.0
+    band_t, band_w = BAND_T, BAND_W
+    band_r = BAND_IN_R + band_t / 2  # the band's middle
+    cup, cup_x, cup_z = (16.0, PHONES_DEPTH / 2, 39.0), 75.0, -42.0
     sec = CrossSection.circle(1.0, 48).scale((band_t / 2, band_w / 2)).translate((band_r, 0))
     m = Manifold.revolve(sec, 96, 180.0).rotate((90, 0, 0))
     for s in (1, -1):
@@ -505,7 +517,7 @@ def main():
     metal, blue = motor()
     sc, wood, sh = screws()
     bolt, nut, washer = bolt_parts()
-    fixed = {"shell": shell(), "cover": cover(), "bearings": bearings(), "spacer": spacer(), "bolt": bolt, "nut": nut,
+    fixed = {"shell": shell(), "cover": cover(), "bearings": bearings(), "seals": seals(), "spacer": spacer(), "bolt": bolt, "nut": nut,
              "washer": washer, "motor": metal, "motor_cover": blue, "screws": sc, "wood_screws": wood,
              "shell_screws": sh, **boards()}
     poses = {"out": pose(ARM_OUT), "park": pose(ARM_PARK)}
@@ -594,6 +606,7 @@ def main():
         x, y = PIVOT[0] + r * math.cos(math.radians(deg)), PIVOT[1] + r * math.sin(math.radians(deg))
         return {"x_from_middle": round(x), "in_front_of_edge": round(-DESK_D / 2 - y)}
 
+    parked_behind = poses["park"]["phones"].bounding_box()[1] - (-HUB_IN)  # the edge is at y = -HUB_IN from the hub
     spacing = (Z_B1T + Z_B1B) / 2 - (Z_B2T + Z_B2B) / 2
     info = {
         "checks": checks,
@@ -612,6 +625,9 @@ def main():
                          "head's bottom above the arm's bottom_mm": round(Z_HEADB - Z_A0, 1)},
         "swing_deg": ARM_PARK - ARM_OUT,
         "saddle": {"out": at(ARM_OUT, ARM_R), "parked": at(ARM_PARK, ARM_R)},
+        "headphones_mm": {"band's top below the desk": round(-(Z_A1 + FELT_T + BAND_T), 1),
+                          "band's inner edge past the desk's edge, out (hub 100 / 60 in)": [EDGE_FREE, EDGE_FREE + HUB_IN - 60],
+                          "front-most point behind the edge, parked (hub 100 / 60 in)": [round(parked_behind), round(parked_behind - HUB_IN + 60)]},
         "gears": {"ratio": round(Z_RING / Z_PIN, 3), "module": MODULE, "centre_distance_mm": round(CD, 2),
                   "steps_per_deg (firmware)": round(STEPS_PER_DEG, 3),
                   "steps_for_the_swing": round(STEPS_PER_DEG * (ARM_PARK - ARM_OUT))},
@@ -660,11 +676,13 @@ def write_specs(out, fixed_names, world_names):
         "cutaway": dict(common, size=[1500, 1000], shadow=160, parts=hanger("park", phones=False, skip=(
             "xiao", "xiao_parts", "uln", "uln_parts", "antenna", "ttp", "ttp_parts")), views=[
             {"name": "cutaway", "dir": [0.12, -1.0, 0.1], "zoom": 0.42, "target": [-12.0, 0.0, -24.0], "ground": False,
+             "section": {"normal": [0.0, 1.0, 0.0], "at": 0.0}},
+            {"name": "bearings", "dir": [0.35, -1.0, 0.3], "zoom": 0.2, "target": [0.0, 0.0, -24.0], "ground": False,
              "section": {"normal": [0.0, 1.0, 0.0], "at": 0.0}}]),
     }
     # exploded: down the axis in the order it goes together (the nut goes in from the desk side)
     ex = {"nut": 30, "shell": 0, "shell_screws": 0, "hall": 0, "motor": -45, "motor_cover": -45, "screws": -60,
-          "pinion": -30, "rotor": -90, "magnet": -90, "inserts": -90, "bearings": -90, "spacer": -90, "washer": -135,
+          "pinion": -30, "rotor": -90, "magnet": -90, "inserts": -90, "bearings": -90, "seals": -90, "spacer": -90, "washer": -135,
           "bolt": -150, "cover": -190, "xiao": -190, "xiao_parts": -190, "uln": -190, "uln_parts": -190, "ttp": -190,
           "ttp_parts": -190, "antenna": -190, "arm": -230, "felt": -230, "arm_screws": -255, "wood_screws": -280}
     parts = [{"file": a + f"{n}.stl", "color": COLOURS[n], "offset": [0, 0, ex[n]]} for n in fixed_names if n in ex]

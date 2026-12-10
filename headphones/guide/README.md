@@ -8,11 +8,11 @@ går på **två kullager 608** på en fast **M8-bult**, en liten stegmotor (**28
 driver den via ett kugghjul, och en **XIAO ESP32C3** lyssnar på ljuslisten över
 Bluetooth.
 
-![Armen ute: hörlurarna hänger 5,5 cm framför bordskanten, till höger om dig](img/desk-out.png)
+![Armen ute: bygeln hänger fritt framför bordskanten, till höger om dig](img/desk-out.png)
 
 | Ute (du sitter där) | Inne (du har gått) |
 |---|---|
-| ![Från stolen: hörlurarna hänger vid bordskanten](img/chair-out.png) | ![Från stolen: armen parkerad under bordet, nästan osynlig](img/chair-parked.png) |
+| ![Från stolen: hörlurarna hänger vid bordskanten](img/chair-out.png) | ![Från stolen: armen parkerad under bordet, hörlurarna bredvid bordsbenet](img/chair-parked.png) |
 
 **Läget (2026-12-09, version 4, "lådan"):** modellen är klar och kontrollerad i
 datorn: inga delar går in i varandra, armen och hörlurarna krockar inte med något
@@ -32,7 +32,7 @@ så kuggingreppet behöver inte ställas. **Priset: 47 mm under bordet i ställe
 35** (lådan 36, ett mellanrum, armen 9).
 
 **Antaget, mät dina egna:** ULN-kortets storlek (29 × 21 mm, från Electrokits
-ritning), Momentum 4:ans bygel (cirka 30 mm bred, inre radie ~79 mm) och bordsbenen
+ritning), bygelns inre radie (~79 mm; bredden 33, tjockleken 19 och 110 mm fram till bak har du mätt) och bordsbenen
 (70 mm breda, 72 cm från mitten). Bordsbenen spelar roll: prova svängen i kapitel 8
 innan du borrar.
 
@@ -97,6 +97,8 @@ vänster.
 
 ![Snitt: motorn och drevet till vänster, kugghjulet överst, bulten genom de två lagren, armen under botten](img/cutaway.png)
 
+![Närbild i snitt: bulten, de två kullagren 608-2RS med distansen emellan, rotorn runt dem och armen under](img/bearings.png)
+
 ![Underifrån utan botten: motorn på sina två fästen, drevet, kugghjulet, hörntornen, armen på rotorn](img/gears.png)
 
 ![Botten ovanifrån: XIAO:n bak (USB-C mot hålet i bakväggen), motorkortet fram till vänster, antennen fram, touch-sensorn till höger, kanten runt om](img/inside.png)
@@ -112,14 +114,17 @@ vänster.
 | Del | Antal | Art.nr | ca kr | Kommentar |
 |---|---|---|---|---|
 | Stegmotor 28BYJ-48 med drivkort ULN2003A | 1 | 41014801 | 59 | 5 V-versionen. Kortet följer med |
-| Kullager **SKF 608-2Z** (8 × 22 × 7) | 2 | 41024551 | 55 st | Bara 4 i lager. 2Z = plåtskydd. Tvätta **inte** ur fettet: lite tröghet dämpar motorns glapp |
 | Kapacitiv touchknapp **TTP223B**, 14 × 14 mm | 1 | 41016201 | 28 | Den utan LED. Från början "momentan, aktiv hög": rör inga byglar |
 | Hall-sensor **A3144** (naken, tre ben) | 1 | 41035744 | 11 | Köp gärna 2: den är liten och lätt att tappa. Går på 5 V |
 | Seeed XIAO ESP32C3 | 1 | 41024000 | 109 | Antennen (U.FL) följer med i påsen: den **måste** sitta i |
 | Skruv PH M3×10 | 2 | 41010773 | 0,75 st | Motorns öron, skär sina egna gängor i fästena |
 | Kopplingskabel 10 st hona/hona 15 cm | 1 | 41035553 | 22 | Sex av dem till motorkortet (stiften på kortet) |
 
-Cirka **340 kr**.
+Cirka **230 kr** (beställt 2026-12-10).
+
+**Amazon:** kullager **608-2RS** (8 × 22 × 7, gummitätade), ett 20-pack. Det är billiga lager: snurra
+några mellan fingrarna och ta de två som går jämnast, utan att skrapa eller hacka. Tvätta **inte** ur fettet:
+lite tröghet dämpar motorns glapp.
 
 **Järnhandeln** (Biltema, Clas Ohlson, Bauhaus):
 
@@ -167,7 +172,7 @@ filerna har redan skrivarens 0,6 % (samma som rattens).
 | `hanger-shell.stl` | Överdelen: tak och väggar | PLA eller PETG, grå | 114 × 90 × 34 | Bordssidan mot plattan, väggarna uppåt. Taket över mutterns ficka är en kort bro |
 | `hanger-cover.stl` | Botten med vaggorna | PLA eller PETG, grå | 113 × 89 × 7 | Undersidan mot plattan: det är ytan du ser och rör. Texturerad PEI ger en jämn matt yta |
 | `hanger-rotor.stl` | Rotorn: kugghjul och rör med båda lagersätena | **PETG**, vit | 82 × 82 × 35 | Kugghjulets ovansida mot plattan, röret uppåt (filen ligger så) |
-| `hanger-arm.stl` | Armen med sadel | **PETG**, vit | 191 × 50 × 14 | Undersidan mot plattan, sadelns kanter uppåt |
+| `hanger-arm.stl` | Armen med sadel | **PETG**, vit | 190 × 50 × 14 | Undersidan mot plattan, sadelns kanter uppåt |
 | `hanger-pinion.stl` | Drevet | **PETG**, vit | 27 × 27 × 6 | Platt |
 | `hanger-spacer.stl` | Distansen mellan lagren | PETG, vit | 12 × 12 × 11 | Stående. Skriv ut den med drevet |
 
@@ -341,7 +346,8 @@ bordet är ner mot bänken.
 3. [ ] **Magneten** i fickan i kugghjulets ovansida, **märkta sidan uppåt** (mot
        taket). En droppe snabblim.
 4. [ ] **Övre lagret** i kugghjulets sida: pressa rakt, bara på **ytterringen**
-       (hylsan eller skruvstycket), tills det tar stopp mot den sneda kanten.
+       (hylsan eller skruvstycket), aldrig på gummitätningen, tills det tar stopp mot den
+       sneda kanten.
 5. [ ] **Distansen** ner i rörets mitt.
 6. [ ] **Nedre lagret** i rörets ände på samma sätt, tills det tar stopp mot kanten
        inne i röret. Distansen ligger nu löst mellan lagren.
@@ -391,11 +397,13 @@ bordet är ner mot bänken.
 
 ## 8. Skruva upp den under bordet
 
-**Platsen** (bordet 160 × 80 cm, du sitter i mitten): navet **8 cm in från
+**Platsen** (bordet 160 × 80 cm, du sitter i mitten): navet **6–10 cm in från
 framkanten** och **37 cm från bordets högra kant** (43 cm höger om mitten).
-Lådans framkant hamnar då knappt 4 cm från bordets framkant och dess högra kant
-32,5 cm från bordets högra kant. Ute hänger hörlurarna 5,5 cm framför kanten, mitt
-framför navet. Inne ligger de 13 cm in under bordet, längre åt höger.
+Armen är gjord för 10 cm (bilderna): ute är bygeln då 2,5 cm fri från kanten, inne
+sticker inget ut (hörlurarna är som närmast 5,4 cm innanför kanten). Vid 6 cm är
+bygeln 6,5 cm fri ute, men inne bara 1,4 cm innanför kanten: **8–10 cm** är bäst.
+Lådans framkant hamnar 5,5 cm (vid 10) från bordets framkant och dess högra kant
+32,5 cm från bordets högra kant.
 
 ![Snett underifrån: armen parkerad under bordet, hörlurarna längre åt höger](img/desk-parked.png)
 
@@ -490,7 +498,7 @@ fodralets magnet sitter så att lurarna stängs av när de hänger.
 | Touch reagerar av sig själv | Trådarna till den ligger mot motorns kabel | Lägg dem isär. Dra ur och sätt i USB |
 | "no word from the light bar" | Ljuslistens flagga 2 av, eller avstånd | Kapitel 10. Kolla att antennen sitter i XIAO:n |
 | Armen åker ut fast du inte sitter där | Ljuslistens radar | Ställ in ljuslistens zon (dess guide, kapitel 11) |
-| Hörlurarna glider av sadeln | Bygeln smalare än antaget | Tjockare filt på sadelns sidor |
+| Hörlurarna glider av sadeln | Sadeln är 38 mm mellan kanterna för en 33 mm bygel | Tjockare filt på sadelns sidor |
 
 **Bilderna** görs om från källorna: `headphones/build.sh` (modellen och
 renderingarna) och `python3 tools/diagrams.py` (kopplingsbilden).

@@ -78,14 +78,14 @@ Electrokit, checked 2026-12-09:
 | Part | Qty | Electrokit | kr |
 |---|---|---|---|
 | Stepper 28BYJ-48 5 V with ULN2003A driver board | 1 | `41014801` | 59 |
-| Bearing SKF 608-2Z (8 × 22 × 7; only 4 in stock) | 2 | `41024551` | 55 each |
 | Capacitive touch button TTP223B, 14 × 14 mm (the plain one, not the LED one) | 1 | `41016201` | 28 |
 | Hall switch A3144 (bare, SIP-3, runs on 5 V; buy 2, one spare) | 1 | `41035744` | 11 |
 | Seeed XIAO ESP32C3 (U.FL antenna in the bag) | 1 | `41024000` | 109 |
 | Screw PH M3×10 (the motor's ears, self-tap into the posts) | 2 | `41010773` | 0.75 each |
 | Jumper wires 10 × female/female 15 cm | 1 | `41035553` | 22 |
 
-About **340 kr**. Hardware store: **M8 × 35 hex bolt** (fully threaded, DIN 933), **M8 nut**, **M8 washer**
+About **230 kr** (ordered 2026-12-10). **Amazon:** 608-2RS bearings (8 × 22 × 7, rubber seals), a 20-pack:
+use the 2 that spin smoothest. Hardware store: **M8 × 35 hex bolt** (fully threaded, DIN 933), **M8 nut**, **M8 washer**
 (Ø16), **3 × M3 × 12 countersunk** (DIN 7991), **4 × 4×50** and **2 × 4×20 countersunk wood screws**, ~1 mm
 self-adhesive **felt**. Already have: 3 M3 heat-set inserts (the knob's), a Ø5 × 2 magnet, thin wire, CA glue, a
 USB charger (5 V 1 A) and a long USB-C cable. Not needed any more: the 6810, the D2F switch, the grub screw, epoxy.

@@ -39,12 +39,23 @@
  "saddle": {
   "out": {
    "x_from_middle": 430,
-   "in_front_of_edge": 55
+   "in_front_of_edge": 42
   },
   "parked": {
-   "x_from_middle": 559,
-   "in_front_of_edge": -129
+   "x_from_middle": 563,
+   "in_front_of_edge": -148
   }
+ },
+ "headphones_mm": {
+  "band's top below the desk": 17.6,
+  "band's inner edge past the desk's edge, out (hub 100 / 60 in)": [
+   25.0,
+   65.0
+  ],
+  "front-most point behind the edge, parked (hub 100 / 60 in)": [
+   54,
+   14
+  ]
  },
  "gears": {
   "ratio": 3.25,
@@ -56,7 +67,7 @@
  "torque_Nm": {
   "motor (datasheet, >)": 0.034,
   "at the arm": 0.111,
-  "headphones' weight x reach (the bearings take this, not the motor)": 0.4
+  "headphones' weight x reach (the bearings take this, not the motor)": 0.42
  },
  "wires_mm": {
   "TTP223 OUT / VCC / GND -> D10 / 3V3 / GND": 90,
@@ -101,7 +112,7 @@
   },
   "hanger-arm": {
    "size_mm": [
-    190.6,
+    190.1,
     50.3,
     14.0
    ],
