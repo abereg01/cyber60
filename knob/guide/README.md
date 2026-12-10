@@ -251,19 +251,21 @@ knapp bottnar, 0,65 mm efter viloläget.
 16 koppar i mellanramen och trycker mot plattans plana undersida. Kopparna hör ihop **två och två**
 (8 par, se bilden): sätt alltid **båda fjädrarna i ett par**. Ringens magneter drar lite i stålet,
 och i ett par tar dragen ut varandra, så ringen går jämnt när du snurrar. Sprid paren runt
-ratten, till exempel par 1, 2, 5 och 8. Från modellen (en 45 g-fjäder antagen, ca 0,43 N var):
+ratten, till exempel par 1, 2, 5 och 8. **Båda fjädrarna i ett par ska ha samma vikt**; mellan paren
+kan du blanda vikter för att finjustera.
 
-| Fjädrar | Mitt på skärmen | Fingergropen | Ringens kant |
+Fjädrarna är 14,4 mm långa och 3,85 breda. I ratten står de 10,3 mm långa och trycker ungefär
+halva sin vikt (uppskattning). Kraften för ett klick mitt på skärmen:
+
+| Fjädrar | 45 g | 62 g | 80 g |
 |---|---|---|---|
-| 4 | bär knappt vikten | | |
-| 6 (3 par) | 1,7 N | 1,0 N | 0,9 N |
-| **8 (4 par, börja här)** | **2,6 N** | **1,4 N** | **1,3 N** |
-| 10 | 3,4 N | 1,9 N | 1,7 N |
-| 12 | 4,3 N | 2,4 N | 2,1 N |
-| 16 | 6,0 N | 3,3 N | 3,0 N |
+| 6 (3 par) | för få | 1,0 N | 1,6 N |
+| **8 (4 par, börja här)** | 1,0 N | **1,6 N** | 2,4 N |
+| 12 | 1,9 N | 2,9 N | 4,0 N |
+| 16 | 2,8 N | 4,1 N | 5,6 N |
 
-Förra versionen gav 4,3 N mitt på. Är dina fjädrar korta (12–13 mm fria) trycker var och en bara
-hälften så mycket: då behövs fler. Med för få ligger plattan inte uppe mot toppringen (den glappar).
+Färre än 7 (45 g), 5 (62 g) eller 4 (80 g) bär inte plattan: den glappar. Vid fingergropen krävs
+ungefär 55 % av kraften mitt på, vid ringens kant 50 %. Förra versionen gav 4,3 N mitt på.
 
 ![Fjäderparen](../img/spring-pairs.png)
 

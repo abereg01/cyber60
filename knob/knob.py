@@ -154,9 +154,11 @@ OLD_CUP_D, OLD_CUP_T = 7.0 + 0.4 + HOLE_ADD, 1.0
 # cups in the mid frame, pushing straight up on the plate's flat underside. Fit as many as feel right. Pairs:
 # the two holes of a pair are 22.5° or 37.5° apart (x 24 magnets = 540° or 900°: half a magnet pitch out of step),
 # so the ring magnets' pull on one spring cancels its partner's: fit both of a pair and turning stays smooth.
-SPRING_OD = 5.2      # keyboard spring, ASSUMED (measure yours; the cup prints SPRING_OD + 0.3)
+SPRING_OD = 3.85     # the owner's keyboard springs (12-10); the cup prints SPRING_OD + 0.3
 SPRING_CUP = 3.0     # cup depth in the 3.5 mid frame
-SPRING_FREE, SPRING_K = 16.0, 0.075  # ESTIMATED: a 45 g MX spring (0.30 N in a switch at rest, +0.075 N/mm)
+SPRING_FREE = 14.4   # owner, 12-10 (free length; the same for every weight)
+SPRING_G = 62        # a spring's rated weight (g): about its force at bottom-out in a switch, ~8 mm compressed
+SPRING_K = SPRING_G * 0.00981 / 8.0  # N/mm, ESTIMATED from the rating
 # (radius, angle, angle): the free spots between the TMAG, the DRV board, the wires and the old plate's cups (a
 # scan of every angle, 12-10). Pair 2 and 7 stand right under the old cups: their frame cups are OLD_CUP_T
 # shallower, so every spring stands at the same length. Pair numbers 1-8 = the order here (PRINT-TEST.md).
@@ -885,7 +887,7 @@ def press_info(parts):
     return {
         "floating_part_g (ring, plate, bearing, screen…)": round(w_g),
         "installed_spring_length_mm": round(length, 1),
-        "preload_per_spring_N (ESTIMATED, 45 g MX spring)": round(one, 2),
+        f"preload_per_spring_N (ESTIMATED, {SPRING_G} g spring)": round(one, 2),
         "spring_cups": len(SPRINGS),
         "fewest_springs_that_hold_the_weight": math.ceil(w / one),
         "press_to_click_N by springs fitted (centre, dimple, ring edge)":

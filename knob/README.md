@@ -20,8 +20,8 @@ still to buy (springs, grub screw, epoxy). Swedish build guide: [`knob/guide/`](
 >   scaled up 0.6 % in x/y and `hole()` adds 0.15. The ring's bearing seat has crush ribs; the post is a
 >   slide fit (pressing the bearing on would push through its balls), both epoxied.
 > - **Press (12-10):** keyboard (MX) springs in 16 cups in the 3.5 mm mid frame carry the floating part and
->   hold the plate's flange up against the top ring. Force = how many you fit: 8 springs ≈ 2.6 N at the
->   screen centre (45 g springs assumed). The cups come in 8 pairs 22.5° / 37.5° apart, so the ring
+>   hold the plate's flange up against the top ring. Force = how many you fit: 8 × 62 g springs ≈ 1.6 N at the
+>   screen centre (springs 3.85 × 14.4, estimate). The cups come in 8 pairs 22.5° / 37.5° apart, so the ring
 >   magnets' pull on a pair cancels (fit both). **One** D2FC sunk in a push-fit pocket in the centre; an
 >   M3 × 5 grub screw in the plate presses it: in until it clicks, then out ½ turn. No stop pins: the
 >   plate goes down until the plunger bottoms (0.65).

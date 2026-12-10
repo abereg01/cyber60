@@ -5,7 +5,7 @@ Print these, one each, from `print/`. Do not scale them or add shrink/hole compe
 | File | What changed |
 |---|---|
 | `knob-tray.stl` | The 4 spring pillars are gone (the springs now stand in the mid frame). Nothing else. |
-| `knob-mid-frame.stl` | A ring of **16 cups for keyboard springs** (Ø5.5 printed, 3 mm deep). The 4 big spring holes, their collars and the 2 stop pins are gone. The switch now sits **0.5 mm down in a 2 mm deep pocket**, 0.05 mm over its size (12.94 × 5.93): a push fit. |
+| `knob-mid-frame.stl` | A ring of **16 cups for keyboard springs** (Ø4.15 printed for your 3.85 springs, 3 mm deep). The 4 big spring holes, their collars and the 2 stop pins are gone. The switch now sits **0.5 mm down in a 2 mm deep pocket**, 0.05 mm over its size (12.94 × 5.93): a push fit. |
 | `knob-ring.stl` | **Print UPSIDE DOWN again** (the file lies that way): joint face on the bed, no supports. No poles; 3 key pockets (6.1 × 3.1, 2.5 deep) in the joint face. |
 | `knob-ring-cap.stl` | 3 key pockets (1.5 deep) instead of the pole holes. Print as before: joint face on the bed, dimple up. |
 | `knob-ring-keys.stl` | **New**: 4 keys 6 × 3 × 3.4 (3 + a spare). Flat. A key is 0.6 shorter than its two pockets together, so a sagged pocket ceiling can't hold the cap off. |
@@ -19,17 +19,19 @@ Fit them **in pairs**: both holes with the same number (picture). The ring's mag
 
 ![Spring pairs](img/spring-pairs.png)
 
-Model estimate (a 45 g MX spring assumed, about 0.43 N each at the installed 10.3 mm):
+Your springs: 14.4 mm long, 3.85 wide. In the knob each stands at 10.3 mm and pushes about half its rated
+weight (estimate). Force to click at the screen centre:
 
-| Springs | Screen centre | Dimple | Ring edge |
+| Springs | 45 g | 62 g | 80 g |
 |---|---|---|---|
-| 4 | only just holds the weight | | |
-| 6 | 1.7 N | 1.0 N | 0.9 N |
-| **8 (start)** | **2.6 N** | **1.4 N** | **1.3 N** |
-| 12 | 4.3 N | 2.4 N | 2.1 N |
-| 16 | 6.0 N | 3.3 N | 3.0 N |
+| 6 | too few | 1.0 N | 1.6 N |
+| **8 (start)** | 1.0 N | **1.6 N** | 2.4 N |
+| 12 | 1.9 N | 2.9 N | 4.0 N |
+| 16 | 2.8 N | 4.1 N | 5.6 N |
 
-Test print 3 was 4.3 N at the centre. If your springs are short (12-13 mm free) each pushes about half as hard, so you need more. If even 16 is too few or too many, give me the free length and the outside diameter of one: the cup depth and width are one number each.
+The fewest springs that hold the plate up: 7 (45 g), 5 (62 g), 4 (80 g). Test print 3 was 4.3 N. At the dimple it
+takes about 55 % of the centre force, at the ring edge 50 %. **Both springs of a pair must be the same weight**
+(the cancelling needs two equal springs); you can mix weights between pairs to fine-tune.
 
 ## Click (no stop pins any more)
 
