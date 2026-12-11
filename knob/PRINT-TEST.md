@@ -10,7 +10,7 @@ Print these, one each, from `print/`. Do not scale them or add shrink/hole compe
 | `knob-ring-cap.stl` | 3 key pockets (1.5 deep) instead of the pole holes. Print as before: joint face on the bed, dimple up. |
 | `knob-ring-keys.stl` | **New**: 4 keys 6 × 3 × 3.4 (3 + a spare). Flat. A key is 0.6 shorter than its two pockets together, so a sagged pocket ceiling can't hold the cap off. |
 | `knob-press-plate.stl` | **Reprint (12-11):** 3 small tabs on top of the post (4 wide, 1.2 high) that the bezel drops onto. Nothing else changed. |
-| `knob-bezel*.stl` | **Four bezels to try** (A ring, B standoffs, C cone, D 3 pads): see *Bezel* below. Each has 3 slots in its bottom for the post's tabs. |
+| `knob-bezel.stl` | **Bezel A** (your pick) with the ledge wider at your 4 marks, and 3 slots in its bottom for the post's tabs: see *Bezel* below. |
 
 Not changed, do not reprint: `knob-top-ring.stl`, `dock.stl`, `dock-lid.stl`. `knob-spring-shims.stl` is gone (the spring count is the tuning now).
 
@@ -38,27 +38,21 @@ takes about 55 % of the centre force, at the ring edge 50 %. **Both springs of a
 
 With the ring untouched: grub screw in until the switch clicks, then **out ½ turn**. No click at rest, click after about 0.25 mm. The plate now goes down until the switch's plunger bottoms out (0.65 mm). The switch sits 0.5 mm lower than before, so its body never reaches the plate's pocket even if the plate turns a little (nothing indexes it now).
 
-## Bezel: four to try (they print in minutes)
+## Bezel: A, with 4 wider spots (12-11)
 
-![Where each bezel touches the board](img/bezel-options.png)
+`knob-bezel.stl` is now bezel A, your pick: one ledge right round, 1.0 mm under the board's edge, broken only where a part sits. Where you drew in orange, the ledge now reaches further under the board, as far as the parts allow (seen from the back, header at 12 o'clock):
 
-Your two new photos were matched to the model through the 3 standoffs (to about 0.3 mm), and every part near the board's back edge was measured: BOOT, PWR, both mics, the red chip, BAT, SPK, the header's ends. Each bezel below keeps clear of all of them (the model's clash check says 0 for every one). Green in the picture = where it touches your board.
+| Where | Ledge reaches in to | Limited by |
+|---|---|---|
+| 12 o'clock, above the header | 1.8 mm from the board's edge (was 1.0) | the header's socket, about 1.6 mm further in |
+| Between BOOT and the red part (about 2 o'clock) | 3.0 mm | the antenna socket further in, BOOT and the red part either side |
+| Below the USB-C, above MIC1 | 2.2 mm | the USB-C relief, MIC1, the small parts further in |
+| Over the little round hole between MIC1 and BAT | 2.2 mm | the small parts further in, MIC1, BAT |
 
-| File | How it holds the board |
-|---|---|
-| `knob-bezel-A-ring.stl` | **A: ring.** One ledge right round the edge, 1.0 mm under it, broken only where a part sits. The board can sit 0.5 mm off-centre and still rest everywhere. |
-| `knob-bezel-B-standoffs.stl` | **B: standoffs.** The two standoffs by the header drop into holes (3.8 for the 3.5 standoffs), plus a ledge piece either side of the third. Goes in only one way round, can't slide. |
-| `knob-bezel-C-cone.stl` | **C: cone** (your idea). The wall narrows at 45° to 46.08 right where the board's bottom edge is: the board centres itself and sits on its own edge all round. |
-| `knob-bezel.stl` | **D: 3 pads**, today's earlier version, for comparison. |
+The ledge presses on the round hole and on the DN/DP and SDA/SCL pads: all flat, nothing soldered there.
 
-All four keep the glass seat as it is (it fits) and the USB-C relief.
+Your photo also suggests the board sits about 1 mm off-centre in the glass, shifted towards the BAT/MIC1 side, which A ignores. That's why there's a gap between the ledge and the board at the top and on the right.
 
-**Bezel on the post (12-11):** the post's 3 tabs fit 3 slots in the bezel's bottom, 0.15 mm play a side. They are spaced unevenly, so the bezel only drops on one way round: centred, with its USB-C relief over the post's USB notch. Turn it until it drops, try it dry, then epoxy. The cardboard strips aren't needed any more. On the old press plate (no tabs) the new bezels still sit flat; they just don't lock.
+**Bezel on the post:** the post's 3 tabs fit 3 slots in the bezel's bottom, 0.15 mm play a side. They are spaced unevenly, so the bezel only drops on one way round: centred, with its USB-C relief over the post's USB notch. Turn it until it drops, try it dry, then epoxy. On the old press plate (no tabs) it still sits flat; it just doesn't lock.
 
-**Putting the screen in:** turn it until the USB-C is over the dark recess you can see at the bottom of the wall, then let it drop. If it stays up, it's turned wrong: turn it, don't push.
-
-**What to tell me per bezel:** does it drop in by itself, does the glass sit flush (0.2 below the rim) all round, does it rock when you press an edge, and can you get it out again (it has to come out for flashing).
-
-**If B won't go in:** the standoffs are bigger than 3.5: give me their diameter. **If B or C rocks or holds one side up while A doesn't:** the board isn't centred under the glass on your module, which A ignores and B and C don't. Then I offset them.
-
-Screws in the standoffs would hold best, but the screws would sit under the board inside the post, where you can't reach them once the bezel is glued.
+**Putting the screen in:** turn it until the USB-C is over the dark recess you can see at the bottom of the wall, then let it drop. If it stays up, it's turned wrong: turn it, don't push. **If the board won't sit flat at one of the 4 wider spots,** a part is there after all: shave that spot back with a knife and tell me which one.

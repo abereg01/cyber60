@@ -122,21 +122,16 @@ PARTS_W, PARTS_H = 30.0, 2.0  # small parts on the back (ASSUMED); the tall ones
 HEADER_Y = -18.68  # the 8-pin socket's row, 2.54 pitch, centred in x; its plug hangs down through the post
 STANDOFFS = ((0.0, 20.5), (13.75, -14.7), (-13.75, -14.7))  # 3 x M2 standoffs, 3.5 long, on the back
 USB_H = 3.2  # the board's USB-C below its back (side view, ~)
-# The bezel holds the board on 3 narrow pads that reach PAD_IN under its edge. Placed from the owner's photos
-# (12-10) where the board's back edge is bare: seen from the back with the header at 12 o'clock, at 12 (past the
-# header), 3 (beside the red part) and half past 7 (on the little round hole beside BAT). The 4 pads at 45° steps
-# (12-08) all landed on the 4 small silver parts at the edge (PWR, BOOT and the two by the USB-C).
-PCB_PADS = (350.0, 270.0, 132.0)
-PAD_W, PAD_IN = 3.5, 1.8
-# Bezel test round (12-10 evening): the owner's two photos fitted to the 3 standoffs (to ~0.3 mm) place the parts
-# at the board's back edge (edge_parts()). Three more ways to hold the board, printed side by side to pick from:
-# A "ring": one ledge right round, 1.0 under the edge; B "standoffs": the two standoffs by the header drop into
-# holes, a ledge piece either side of the third; C "cone": a 45° cone the board's bottom edge sits in (owner's idea).
-# Each skips EDGE_NOTCHES (model angle, half-width): BOOT, PWR, MIC1, MIC2, the header's ends, SPK, BAT.
-PCB_FIT = 46.08  # owner's calipers, 12-10
+# The bezel holds the board on a LEDGE right round, 1.0 under its edge (owner's pick of the 12-10 test round: A
+# beat 3 pads, standoff holes and a cone). The two 12-10 photos, fitted to the 3 standoffs (~0.3 mm), place the
+# parts at the board's back edge (edge_parts()); the ledge skips them: EDGE_NOTCHES (model angle, half-width) =
+# BOOT, PWR, MIC1, MIC2, the header's ends, SPK, BAT. TONGUES (owner 12-11, marked on a photo of A with the board
+# in): where the back is bare a bit further in, the ledge reaches further under the board (from, to, inner r):
+# past the header (its socket's edge ~1.6 in from there), between BOOT and the red part, between MIC1 and the
+# USB-C (the USB relief trims it), and over the little round hole between BAT and MIC1.
 LEDGE_IN = 22.0
 EDGE_NOTCHES = ((-34, 9), (34, 9), (147.6, 8), (-146, 8), (-117, 5), (-63, 5), (62, 8), (114, 11))
-BEZEL_STYLE = "pads"  # knob-bezel.stl; the test round prints knob-bezel-A-ring / -B-standoffs / -C-cone too
+TONGUES = ((-94, -72, 21.2), (-24, -9, 20.0), (158, 166, 20.8), (126, 138, 20.8))
 BEZEL_RIM = 1.9  # its bottom ends 0.8 inside the bearing's shield
 # Bezel ↔ post register (owner 12-11: on the flat post top the bezel slid and turned while gluing). 3 tabs on the
 # post top drop into 3 slots in the bezel's bottom: it goes on centred, and only one way round (uneven spacing),
@@ -548,30 +543,16 @@ def wedge(deg, half, z0, z1, r=40.0):
     return CrossSection([ccw(pts)]).extrude(z1 - z0).translate((0, 0, z0))
 
 
-def bezel(style=BEZEL_STYLE):
+def bezel():
     """Holds the glass and rests the board on its ledge. Its flat bottom sits on the bearing's inner race
     (Ø50.6–54.3, metal only) and the post top: glued there, it locks the bearing down."""
     seat = GLASS_SEAT / 2 + 0.01
     m = annulus(GLASS_SEAT / 2, BEZEL_OD / 2, Z_BRG1, Z_BEZEL1)
-    if style == "pads":
-        pad = annulus(PCB_D / 2 - PAD_IN, seat, Z_BRG1, Z_PCB0) ^ box(0, 30, -PAD_W / 2, PAD_W / 2, Z_BRG1 - 1, Z_PCB0 + 1)
-        m += union([pad.rotate((0, 0, a)) for a in PCB_PADS])
-    else:
-        free = STANDOFFS  # standoffs that pass a round clearance
-        if style == "ring":
-            s = annulus(LEDGE_IN, seat, Z_BRG1, Z_PCB0)
-        elif style == "cone":  # the board's bottom edge (PCB_FIT) sits on it at Z_PCB0
-            rc = hole(PCB_FIT, 0) / 2
-            s = revolve([(rc - 0.4, Z_BRG1), (seat, Z_BRG1), (seat, Z_PCB0 + seat - rc), (rc - 0.4, Z_PCB0 - 0.4)])
-        else:  # "standoffs"
-            s = annulus(LEDGE_IN, seat, Z_BRG1, Z_PCB0) ^ wedge(90, 10, Z_BRG1 - 1, Z_PCB0 + 1)
-            for x, y in STANDOFFS[1:]:
-                r, a = math.hypot(x, y), math.degrees(math.atan2(y, x))
-                tab = (box(r, 30, -2.7, 2.7, Z_BRG1, Z_PCB0) + cyl(5.4, Z_BRG1, Z_PCB0, r, 0, seg=32)).rotate((0, 0, a))
-                s += (tab ^ cyl(2 * seat, Z_BRG1 - 1, Z_PCB0 + 1)) - cyl(hole(3.5, 0.3), Z_BRG1 - 1, Z_PCB0 + 1, x, y, seg=32)
-            free = STANDOFFS[:1]
-        s -= union([wedge(a, w, Z_BRG1 - 1, Z_PCB0 + 2) for a, w in EDGE_NOTCHES + tuple((a, 6) for a in TAB_ANGLES)])
-        m += s - union([cyl(3.5 + 1.0, Z_BRG1 - 1, Z_PCB0 + 0.01, x, y, seg=32) for x, y in free])
+    s = annulus(LEDGE_IN, seat, Z_BRG1, Z_PCB0)
+    s += union([annulus(r, LEDGE_IN + 0.5, Z_BRG1, Z_PCB0) ^ wedge((t0 + t1) / 2, (t1 - t0) / 2, Z_BRG1 - 1, Z_PCB0 + 1)
+                for t0, t1, r in TONGUES])
+    s -= union([wedge(a, w, Z_BRG1 - 1, Z_PCB0 + 2) for a, w in EDGE_NOTCHES + tuple((a, 6) for a in TAB_ANGLES)])
+    m += s - union([cyl(3.5 + 1.0, Z_BRG1 - 1, Z_PCB0 + 0.01, x, y, seg=32) for x, y in STANDOFFS])
     # relief for the USB-C (it reaches past the board's edge, 23.8): it can't catch the wall; it also marks
     # which way round the board goes and lines up with the post's USB notch when gluing
     w = hole(TAB_W, 0.3) / 2  # 0.15 a side round the post's tabs
@@ -747,6 +728,7 @@ def screen_parts():
         "pcb": cyl(PCB_D, Z_PCB0, Z_MOD0),
         "pcb_parts": box(-PARTS_W / 2, PARTS_W / 2, -PARTS_W / 2, PARTS_W / 2, Z_PARTS0, Z_PCB0)
         - union([cyl(5.4, Z_PARTS0 - 1, Z_PCB0 + 1, x, y) for x, y in STANDOFFS])  # bare round each standoff (photos)
+        - (annulus(20.0, 30.0, Z_PARTS0 - 1, Z_PCB0 + 1) ^ wedge(132, 7, Z_PARTS0 - 1, Z_PCB0 + 1))  # bare: the round hole by BAT
         + union([cyl(3.5, Z_PCB0 - 3.5, Z_PCB0, x, y, seg=6) for x, y in STANDOFFS])
         + box(-9.5, -3.5, 16.0, 20.5, Z_PCB0 - 4.0, Z_PCB0) + box(3.0, 9.0, 16.0, 20.5, Z_PCB0 - 4.0, Z_PCB0)  # BAT, SPK
         + box(-23.8, -16.5, -4.5, 4.5, Z_PCB0 - USB_H, Z_PCB0)  # the board's USB-C
@@ -996,7 +978,6 @@ def main():
         "knob-ring": parts["ring"].rotate((180, 0, 0)),     # upside down: the joint face on the bed, no supports
         "knob-ring-cap": parts["ring_cap"],                   # dimple up: iron the top
         "knob-bezel": parts["bezel"],
-        **{f"knob-bezel-{k}": bezel(st) for k, st in (("A-ring", "ring"), ("B-standoffs", "standoffs"), ("C-cone", "cone"))},
         "dock": st,                                # standing, as it lives: the 45-degree slot is open at the top
         "dock-lid": dock_parts["dock_lid"],
         "knob-ring-keys": union([box(0, KEY_L, 0, KEY_W, 0, KEY_IN_BODY + KEY_IN_CAP - KEY_GAP).translate((0, 5.0 * i, 0))
@@ -1029,12 +1010,6 @@ def main():
                 v = round((parts[p] ^ parts[q]).volume(), 2)
                 if v:
                     checks[f"{p} vs {q}"] = v
-    for k in ("ring", "standoffs", "cone"):  # the bezel test round: each one against everything else
-        bz = bezel(k)
-        for q in names:
-            v = round((bz ^ parts[q]).volume(), 2) if q != "bezel" else 0
-            if v:
-                checks[f"bezel-{k} vs {q}"] = v
     knob_all = union([parts[n].transform(M) for n in parts])
     for n, m in dock_parts.items():
         checks[f"{n} vs docked knob"] = round((m ^ knob_all).volume(), 2)

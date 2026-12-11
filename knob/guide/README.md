@@ -464,7 +464,7 @@ ovanför basen limmas till **en enhet**: du ska kunna lyfta hela ratten i ringen
 | Lagret på stolpen | Innerringen **glider** på stolpen (8 ribbor, 0,1 mm spel) ner mot stolpens ansats, **epoxi** på stolpens övre del. Tryck aldrig: kraften skulle gå genom kulorna |
 | Ringens topp | 3 utskrivna nycklar i fickor i båda skarvytorna + lim mot kroppen |
 | Ramen runt skärmen | **Epoxi bara mot stolpens topp.** Stolpens 3 tappar går upp i 3 spår i ramens undersida, så ramen hamnar centrerad och rätt vriden (den passar bara åt ett håll). Den vilar på lagrets innerring, *ovanpå* lagret, inte i det, och håller lagret och ringen kvar på stolpen |
-| Skärmkortet | Vilar på 3 smala klackar i ramen (bara där kortets kant är tom), glaset i ramens kant, USB-C:n i ramens urtag; några punkter varmlim (eller silikon) i kanten så det går att ta loss |
+| Skärmkortet | Vilar på en kant runt om i ramen, 1 mm in under kortet och bredare på 4 ställen (avbruten där kortet har delar vid kanten), glaset i ramens kant, USB-C:n i ramens urtag; några punkter varmlim (eller silikon) i kanten så det går att ta loss |
 | **Dockan:** XIAO:n | Ligger i sin ficka **på locket**: locket håller den, fickans väggar tar emot när du sätter i och drar ur kabeln. Inget lim |
 | Dockan: säkringen | I spåret, under locket |
 | Dockan: lock | 2 skruvar M3 × 6 i gänginsatser, under de bakre fötterna |
@@ -548,7 +548,7 @@ Delarna som svävar i bilden är de du sätter i just då, och de kommer från d
     ![Steg 13](img/steg-13.png)
 14. [ ] **Skärmen:** 8-poliga kontakten i kortets hylslist (kapitel 10), batteriet i kortets
     batterikontakt, kortet ner i ramen. Kortets USB-C (på baksidan) ska ner i **urtaget i stolpens topp**:
-    USB-C:n i ramens urtag, kortet plant på ramens 3 klackar. Några punkter varmlim i kanten.
+    USB-C:n i ramens urtag, kortet plant på ramens kant. Några punkter varmlim i kanten.
     Kortets USB-C går inte att nå när ratten är ihop: ratten laddas i dockan (eller via
     breakoutkortet i basens baksida), och för att flasha om kortet lyfter du ur skärmen.
     ![Steg 14](img/steg-14.png)
