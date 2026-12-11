@@ -32,7 +32,7 @@ still to buy (springs, grub screw, epoxy). Swedish build guide: [`knob/guide/`](
 >   them. The ring shrank from Ø94 to Ø90.
 > - **One unit:** the bearing's outer race is pressed + epoxied into the ring under a ledge, and its inner
 >   race slides onto the post and is epoxied. The bezel rests on the inner race and is glued to the post
->   top only (it sits *on* the bearing, not in it). The ring can't be lifted off.
+>   top only (it sits *on* the bearing, not in it); 3 tabs on the post top key it, centred and one way round. The ring can't be lifted off.
 > - **Ring printing:** the body prints upside down; the top 4 mm (with the dimple) is a separate cap,
 >   printed dimple up and ironed, glued on with 3 filament dowels.
 > - **Floor:** 3 mm (was 2), so the bottom magnets leave a skin.

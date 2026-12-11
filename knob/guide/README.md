@@ -428,7 +428,7 @@ krymp- eller hålkompensering ("shrinkage compensation", "hole horizontal expans
 | `knob-tray.stl` | Basen (tråget) | Golv nedåt. 3 mm golv nu |
 | `knob-top-ring.stl` | Toppringen, **inga hål ovanpå** | Ovansidan mot plattan, klackarna uppåt |
 | `knob-mid-frame.stl` | Mellanramen | Platt. 16 fjäderkoppar, brytarens ficka (tryckpassning) |
-| `knob-press-plate.stl` | Pressplattan + stolpen | Flänsen nedåt. **Samma färg som basen** (den syns i springan under ringen) |
+| `knob-press-plate.stl` | Pressplattan + stolpen | Flänsen nedåt. 3 små tappar på stolpens topp. **Samma färg som basen** (den syns i springan under ringen) |
 | `knob-ring.stl` | Ringens kropp | **Upp och ner** (filen ligger så): skarvytan mot plattan, lagersätet uppåt. Vit |
 | `knob-ring-cap.stl` | Ringens topp med fingergropen | **Gropen uppåt**. Variabel lagerhöjd (0,08 mm) för de översta 2,4 mm, annars syns gropen som trappsteg, och **strykning (ironing)** av toppen. Vit |
 | `knob-ring-keys.stl` | 4 nycklar till ringens skarv (3 + 1 reserv) | Platt |
@@ -463,7 +463,7 @@ ovanför basen limmas till **en enhet**: du ska kunna lyfta hela ratten i ringen
 | Lagret i ringen | Pressas in i ringens säte (8 krossribbor) upp mot kanten, **epoxi** runt ytterringen. Kanten ligger bara mot ytterringens metall |
 | Lagret på stolpen | Innerringen **glider** på stolpen (8 ribbor, 0,1 mm spel) ner mot stolpens ansats, **epoxi** på stolpens övre del. Tryck aldrig: kraften skulle gå genom kulorna |
 | Ringens topp | 3 utskrivna nycklar i fickor i båda skarvytorna + lim mot kroppen |
-| Ramen runt skärmen | **Epoxi bara mot stolpens topp** (dess 3 klackar). Den vilar på lagrets innerring, *ovanpå* lagret, inte i det, och håller lagret och ringen kvar på stolpen |
+| Ramen runt skärmen | **Epoxi bara mot stolpens topp.** Stolpens 3 tappar går upp i 3 spår i ramens undersida, så ramen hamnar centrerad och rätt vriden (den passar bara åt ett håll). Den vilar på lagrets innerring, *ovanpå* lagret, inte i det, och håller lagret och ringen kvar på stolpen |
 | Skärmkortet | Vilar på 3 smala klackar i ramen (bara där kortets kant är tom), glaset i ramens kant, USB-C:n i ramens urtag; några punkter varmlim (eller silikon) i kanten så det går att ta loss |
 | **Dockan:** XIAO:n | Ligger i sin ficka **på locket**: locket håller den, fickans väggar tar emot när du sätter i och drar ur kabeln. Inget lim |
 | Dockan: säkringen | I spåret, under locket |
@@ -541,10 +541,10 @@ Delarna som svävar i bilden är de du sätter i just då, och de kommer från d
     klickar, och sedan **ut ½ varv**. Nu: inget klick i vila, klick efter ca 0,25 mm tryck. Testa mitt på
     stolpen, vid ringens kant runt hela varvet, och snurra ringen: ett klick per tryck, inget klick när
     du snurrar. Klickar den inte vid kanten: ⅛ varv in. Klickar den av sig själv: ⅛ varv ut.
-    **Ramen** på stolpen, med **urtaget i ramens kant över stolpens USB-urtag**: epoxi **bara på stolpens
-    topp** under ramen, aldrig på lagret.
-    Centrera ramen i ringens öppning med 3 remsor kartong (ca 0,5 mm, t.ex. ett visitkort) i springan
-    runt den, tills epoxin härdat. Ta bort remsorna.
+    **Ramen** på stolpen: vrid den tills den faller ner över stolpens **3 tappar**. Den passar bara åt ett
+    håll, och då ligger **urtaget i ramens kant över stolpens USB-urtag**. Prova torrt först. Sedan epoxi
+    **bara på stolpens topp** under ramen, aldrig på lagret. Tapparna håller den centrerad och på plats
+    medan epoxin härdar.
     ![Steg 13](img/steg-13.png)
 14. [ ] **Skärmen:** 8-poliga kontakten i kortets hylslist (kapitel 10), batteriet i kortets
     batterikontakt, kortet ner i ramen. Kortets USB-C (på baksidan) ska ner i **urtaget i stolpens topp**:

@@ -9,9 +9,10 @@ Print these, one each, from `print/`. Do not scale them or add shrink/hole compe
 | `knob-ring.stl` | **Print UPSIDE DOWN again** (the file lies that way): joint face on the bed, no supports. No poles; 3 key pockets (6.1 × 3.1, 2.5 deep) in the joint face. |
 | `knob-ring-cap.stl` | 3 key pockets (1.5 deep) instead of the pole holes. Print as before: joint face on the bed, dimple up. |
 | `knob-ring-keys.stl` | **New**: 4 keys 6 × 3 × 3.4 (3 + a spare). Flat. A key is 0.6 shorter than its two pockets together, so a sagged pocket ceiling can't hold the cap off. |
-| `knob-bezel*.stl` | **Four bezels to try** (A ring, B standoffs, C cone, D 3 pads): see *Bezel* below. Glued to the post as before, with the USB-C relief over the post's USB notch. |
+| `knob-press-plate.stl` | **Reprint (12-11):** 3 small tabs on top of the post (4 wide, 1.2 high) that the bezel drops onto. Nothing else changed. |
+| `knob-bezel*.stl` | **Four bezels to try** (A ring, B standoffs, C cone, D 3 pads): see *Bezel* below. Each has 3 slots in its bottom for the post's tabs. |
 
-Not changed, do not reprint: `knob-press-plate.stl` (its 4 old spring cups and 2 pin holes stay unused; 2 spring pairs stand right under the old cups), `knob-top-ring.stl`, `dock.stl`, `dock-lid.stl`. `knob-spring-shims.stl` is gone (the spring count is the tuning now).
+Not changed, do not reprint: `knob-top-ring.stl`, `dock.stl`, `dock-lid.stl`. `knob-spring-shims.stl` is gone (the spring count is the tuning now).
 
 ## Springs
 
@@ -51,6 +52,8 @@ Your two new photos were matched to the model through the 3 standoffs (to about 
 | `knob-bezel.stl` | **D: 3 pads**, today's earlier version, for comparison. |
 
 All four keep the glass seat as it is (it fits) and the USB-C relief.
+
+**Bezel on the post (12-11):** the post's 3 tabs fit 3 slots in the bezel's bottom, 0.15 mm play a side. They are spaced unevenly, so the bezel only drops on one way round: centred, with its USB-C relief over the post's USB notch. Turn it until it drops, try it dry, then epoxy. The cardboard strips aren't needed any more. On the old press plate (no tabs) the new bezels still sit flat; they just don't lock.
 
 **Putting the screen in:** turn it until the USB-C is over the dark recess you can see at the bottom of the wall, then let it drop. If it stays up, it's turned wrong: turn it, don't push.
 

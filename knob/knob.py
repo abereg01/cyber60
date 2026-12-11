@@ -138,6 +138,12 @@ LEDGE_IN = 22.0
 EDGE_NOTCHES = ((-34, 9), (34, 9), (147.6, 8), (-146, 8), (-117, 5), (-63, 5), (62, 8), (114, 11))
 BEZEL_STYLE = "pads"  # knob-bezel.stl; the test round prints knob-bezel-A-ring / -B-standoffs / -C-cone too
 BEZEL_RIM = 1.9  # its bottom ends 0.8 inside the bearing's shield
+# Bezel ↔ post register (owner 12-11: on the flat post top the bezel slid and turned while gluing). 3 tabs on the
+# post top drop into 3 slots in the bezel's bottom: it goes on centred, and only one way round (uneven spacing),
+# with its USB relief over the post's USB notch. The tabs stand where the board's back edge is bare (photos 12-10),
+# 0.4 under the board, outboard of every part.
+TAB_ANGLES = (17.0, 200.0, 258.0)
+TAB_W, TAB_R0, TAB_UP = 4.0, 23.4, 1.2  # width, inner radius, height above the post top
 
 # Bearing 6810-ZZ (metal shields, not 2RS rubber seals: those drag). On its side faces only Ø50.6–54.7 (inner
 # race) and Ø61.6–64.4 (outer race) are metal; the shields lie between and must not be touched (FAG/SKF data).
@@ -473,6 +479,8 @@ def plate():
     win = box(-12.0, 12.0, -30.0, -12.5, Z_PLATE0 - 1, Z_TOP + 1) ^ cyl(POST_ID - 0.02, Z_PLATE0 - 2, Z_TOP + 2)
     m -= win  # the header plug and every wire to the board go through here
     m -= box(-27.0, -15.5, -5.5, 5.5, Z_PCB0 - USB_H - 0.5, Z_POST1 + 1)  # notch for the board's USB-C
+    tab = annulus(TAB_R0, BRG_ID / 2 - 0.05, Z_POST1 - 0.01, Z_POST1 + TAB_UP) ^ box(0, 30, -TAB_W / 2, TAB_W / 2, Z_POST1 - 1, Z_POST1 + TAB_UP + 1)
+    m += union([tab.rotate((0, 0, a)) for a in TAB_ANGLES])  # the bezel's register (the bearing slides over them)
     bx0, bx1 = sw_body_x()
     sl, sh = hole(SW_L, 0.2) / 2, hole(SW_W, 0.2) / 2  # the switch's pocket: body + 0.2 play (was 0.6 a side)
     m -= box((bx0 + bx1) / 2 - sl, (bx0 + bx1) / 2 + sl, -sh, sh, Z_PLATE0 - 1, Z_TOP + 0.01)
@@ -562,10 +570,13 @@ def bezel(style=BEZEL_STYLE):
                 tab = (box(r, 30, -2.7, 2.7, Z_BRG1, Z_PCB0) + cyl(5.4, Z_BRG1, Z_PCB0, r, 0, seg=32)).rotate((0, 0, a))
                 s += (tab ^ cyl(2 * seat, Z_BRG1 - 1, Z_PCB0 + 1)) - cyl(hole(3.5, 0.3), Z_BRG1 - 1, Z_PCB0 + 1, x, y, seg=32)
             free = STANDOFFS[:1]
-        s -= union([wedge(a, w, Z_BRG1 - 1, Z_PCB0 + 2) for a, w in EDGE_NOTCHES])
+        s -= union([wedge(a, w, Z_BRG1 - 1, Z_PCB0 + 2) for a, w in EDGE_NOTCHES + tuple((a, 6) for a in TAB_ANGLES)])
         m += s - union([cyl(3.5 + 1.0, Z_BRG1 - 1, Z_PCB0 + 0.01, x, y, seg=32) for x, y in free])
     # relief for the USB-C (it reaches past the board's edge, 23.8): it can't catch the wall; it also marks
     # which way round the board goes and lines up with the post's USB notch when gluing
+    w = hole(TAB_W, 0.3) / 2  # 0.15 a side round the post's tabs
+    slot = annulus(TAB_R0 - 1.0, hole(BRG_ID - 0.1, 0.3) / 2, Z_BRG1 - 1, Z_POST1 + TAB_UP + 0.3) ^ box(0, 30, -w, w, Z_BRG1 - 2, Z_PCB0)
+    m -= union([slot.rotate((0, 0, a)) for a in TAB_ANGLES])
     return m - box(-GLASS_SEAT / 2 - 1.0, -15.0, -5.5, 5.5, Z_BRG1 - 1, Z_PCB0 + 0.5)
 
 

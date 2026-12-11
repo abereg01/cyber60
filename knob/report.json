@@ -157,7 +157,7 @@
    "size_mm": [
     90.9,
     90.9,
-    11.4
+    12.6
    ],
    "steep_overhang_mm2": 732.9
   },
@@ -183,7 +183,7 @@
     53.2,
     8.6
    ],
-   "steep_overhang_mm2": 13.5
+   "steep_overhang_mm2": 22.2
   },
   "knob-bezel-A-ring": {
    "size_mm": [
@@ -191,7 +191,7 @@
     53.2,
     8.6
    ],
-   "steep_overhang_mm2": 13.5
+   "steep_overhang_mm2": 22.2
   },
   "knob-bezel-B-standoffs": {
    "size_mm": [
@@ -199,7 +199,7 @@
     53.2,
     8.6
    ],
-   "steep_overhang_mm2": 13.5
+   "steep_overhang_mm2": 22.2
   },
   "knob-bezel-C-cone": {
    "size_mm": [
@@ -207,7 +207,7 @@
     53.2,
     8.6
    ],
-   "steep_overhang_mm2": 23.7
+   "steep_overhang_mm2": 32.5
   },
   "dock": {
    "size_mm": [
